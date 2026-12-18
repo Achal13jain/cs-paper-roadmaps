@@ -19,7 +19,7 @@
 
 > Filter papers by level, expand concise explanations inline, and save progress on every standalone roadmap page.
 >
-> Every roadmap also has its own shareable URL — e.g. [`/roadmaps/llm-transformers/`](https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/llm-transformers/) — so you can link someone straight to one field.
+> Every roadmap also has its own shareable URL (e.g. [`/roadmaps/llm-transformers/`](https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/llm-transformers/)) so you can link someone straight to one field.
 
 <br/>
 
@@ -27,7 +27,7 @@
 
 ## How to Use This
 
-Each roadmap is structured as a series of field-specific levels — **start at your current knowledge level** and read forward. Level labels live in [`papers.yml`](papers.yml), because "Level 4" means different things in LLMs, databases, programming languages, and computational biology.
+Each roadmap is structured as a series of field-specific levels: **start at your current knowledge level** and read forward. Level labels live in [`papers.yml`](papers.yml), because "Level 4" means different things in LLMs, databases, programming languages, and computational biology.
 
 Every paper entry includes:
 
@@ -37,7 +37,7 @@ Every paper entry includes:
 | **Why read this** | How it fits into the broader field and why it matters |
 | **Prerequisites** | What to read first so you're not lost |
 | **Key takeaway** | The single insight you should walk away with |
-| **Link** | Always arXiv or open-access — never paywalled |
+| **Link** | Always arXiv or open-access (never paywalled) |
 
 ### What makes this different
 
@@ -49,9 +49,9 @@ The lists prioritize durable conceptual understanding over chasing every new rel
 
 ## Minimum Viable Reading Paths
 
-Don't have time to read everything? Each roadmap has a curated **minimum viable reading path** — the papers that give you 80% of the understanding with 30% of the effort.
+Don't have time to read everything? Each roadmap has a curated **minimum viable reading path**: the papers that give you 80% of the understanding with 30% of the effort.
 
-**Example — LLMs & Transformers:**
+**Example: LLMs & Transformers**
 
 ```
 [04] Attention Is All You Need  →  [06] GPT-1  →  [08] GPT-2  →  [10] GPT-3
@@ -103,7 +103,7 @@ cs-paper-roadmaps/
 ├── index.html                        ← auto-generated; do NOT edit manually
 ├── roadmaps/<id>/index.html          ← auto-generated shareable page per roadmap
 ├── sitemap.xml / robots.txt          ← auto-generated
-├── papers.yml                        ← single source of truth — EDIT THIS
+├── papers.yml                        ← single source of truth (EDIT THIS)
 ├── CONTRIBUTING.md
 ├── EDITORIAL_POLICY.md                ← inclusion, ordering, and review standard
 ├── CHANGELOG.md / ROADMAP.md           ← releases and product direction
@@ -139,7 +139,7 @@ Contributions are very welcome. If you know a paper that belongs in a roadmap, a
 2. Edit `papers.yml`
 3. Add the paper in the correct roadmap and level
 4. Fill in `tldr`, `why`, `prerequisites`, and `key_takeaway`
-5. Open a PR with the title: `[Add Paper] Field — Paper Title`
+5. Open a PR with the title: `[Add Paper] Field: Paper Title`
 
 **Useful local commands:**
 
@@ -150,7 +150,7 @@ make dev           # serve the generated site at http://localhost:8080
 ```
 
 **Rules:**
-- Links must point to arXiv, the author's page, or another open-access source — **never a paywall**
+- Links must point to arXiv, the author's page, or another open-access source (**never a paywall**)
 - One paper per PR keeps reviews fast
 - Papers must be peer-reviewed or widely cited in the field
 - Do not edit `index.html` in paper PRs; it is generated from `papers.yml`
@@ -163,7 +163,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide.
 
 **Why not just use Semantic Scholar / Papers With Code?**
 
-Those are great for discovery. This is for *sequenced learning* — knowing what to read *in what order* and *why* each paper matters before you open it.
+Those are great for discovery. This is for *sequenced learning*: knowing what to read, *in what order*, and *why* each paper matters before you open it.
 
 **Are these the only important papers?**
 
@@ -175,7 +175,7 @@ No. It is a curated learning resource, not a news feed. New papers are added whe
 
 **Can I use this for a university course or reading group?**
 
-Absolutely. All content is under CC BY 4.0 — you can use, adapt, and share it with attribution.
+Absolutely. All content is under CC BY 4.0, so you can use, adapt, and share it with attribution.
 
 ---
 
@@ -183,7 +183,7 @@ Absolutely. All content is under CC BY 4.0 — you can use, adapt, and share it 
 
 All bibliographic information (titles, authors, dates) and links are factual and not subject to copyright. All original commentary, TL;DRs, and descriptions in this repository are licensed under [CC BY 4.0](LICENSE-CONTENT).
 
-All linked papers remain the intellectual property of their respective authors and publishers. This repository contains no paper content — only links and original commentary.
+All linked papers remain the intellectual property of their respective authors and publishers. This repository contains no paper content, only links and original commentary.
 
 ---
 
