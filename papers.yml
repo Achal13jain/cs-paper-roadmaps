@@ -1,7 +1,7 @@
 roadmaps:
 - id: llm-transformers
   title: LLMs & Transformers
-  description: From the first dense word vectors to frontier reasoning models — the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.
+  description: 'From the first dense word vectors to frontier reasoning models: the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.'
   icon: 🧠
   timeline: 2013 – 2025
   last_reviewed: '2026-09-17'
@@ -39,7 +39,7 @@ roadmaps:
     date: Jan 2013
     link: https://arxiv.org/abs/1301.3781
     tldr: Learns dense word vectors via Skip-gram and CBOW objectives over huge text corpora.
-    why: The seed paper for distributed semantic representations — every embedding-based system traces back here.
+    why: The seed paper for distributed semantic representations; every embedding-based system traces back here.
     prerequisites:
     - Basic neural networks
     - softmax classification
@@ -53,7 +53,7 @@ roadmaps:
     date: Oct 2014
     link: https://nlp.stanford.edu/pubs/glove.pdf
     tldr: Factorises the global word co-occurrence matrix to learn vectors that capture linear semantic structure.
-    why: The other half of the embedding canon — useful contrast to Word2Vec's local-context approach.
+    why: The other half of the embedding canon, offering a useful contrast to Word2Vec's local-context approach.
     prerequisites:
     - Word2Vec
     - matrix factorisation
@@ -150,7 +150,7 @@ roadmaps:
     institution: Meta AI
     date: Jul 2019
     link: https://arxiv.org/abs/1907.11692
-    tldr: Trains BERT longer, on more data, with bigger batches and no NSP — and beats every BERT variant.
+    tldr: Trains BERT longer, on more data, with bigger batches and no NSP, beating every BERT variant.
     why: A masterclass in how much pretraining hyperparameters matter.
     prerequisites:
     - BERT
@@ -196,7 +196,7 @@ roadmaps:
     prerequisites:
     - GPT-2
     - basic statistics
-    key_takeaway: Loss falls as a power law in compute — and the exponent tells you exactly how to spend it.
+    key_takeaway: Loss falls as a power law in compute, and the exponent tells you exactly how to spend it.
     minimum_viable_path: false
   - id: 13
     level: 4
@@ -223,7 +223,7 @@ roadmaps:
     prerequisites:
     - GPT-3
     - scaling laws
-    key_takeaway: Some abilities appear suddenly and only at scale — they aren't visible at smaller sizes.
+    key_takeaway: Some abilities appear suddenly and only at scale; they aren't visible at smaller sizes.
     minimum_viable_path: false
   - id: 15
     level: 5
@@ -233,7 +233,7 @@ roadmaps:
     date: Mar 2022
     link: https://arxiv.org/abs/2203.02155
     tldr: Fine-tunes GPT-3 with supervised demonstrations and PPO against a learned reward model (RLHF).
-    why: The recipe that turned a raw language model into a usable assistant — the real ChatGPT precursor.
+    why: 'The recipe that turned a raw language model into a usable assistant: the real ChatGPT precursor.'
     prerequisites:
     - GPT-3
     - basic RL (policy gradients)
@@ -251,7 +251,7 @@ roadmaps:
     prerequisites:
     - InstructGPT
     - RLHF
-    key_takeaway: You can train safety using the model itself as the labeler — if the principles are explicit.
+    key_takeaway: You can train safety using the model itself as the labeler, provided the principles are explicit.
     minimum_viable_path: false
   - id: 17
     level: 5
@@ -279,7 +279,7 @@ roadmaps:
     prerequisites:
     - GPT-3
     - Chinchilla
-    key_takeaway: A well-trained 7B model can rival GPT-3 — open weights matter.
+    key_takeaway: A well-trained 7B model can rival GPT-3; open weights matter.
     minimum_viable_path: true
   - id: 19
     level: 6
@@ -289,7 +289,7 @@ roadmaps:
     date: Jul 2023
     link: https://arxiv.org/abs/2307.09288
     tldr: Successor to LLaMA, with full RLHF chat variants, more pretraining data, and a permissive license.
-    why: The first commercially-usable competitive open model — a watershed for industry adoption.
+    why: The first commercially-usable competitive open model, making it a watershed for industry adoption.
     prerequisites:
     - LLaMA
     - InstructGPT
@@ -335,7 +335,7 @@ roadmaps:
     prerequisites:
     - GPT-3
     - few-shot prompting
-    key_takeaway: Letting the model show its work makes it correct more often — and only at scale.
+    key_takeaway: Letting the model show its work makes it correct more often, though only at scale.
     minimum_viable_path: true
   - id: 23
     level: 7
@@ -345,7 +345,7 @@ roadmaps:
     date: Oct 2022
     link: https://arxiv.org/abs/2210.03629
     tldr: Interleaves chain-of-thought with tool calls, letting the model think and act in alternating steps.
-    why: The conceptual spine of every "agent" framework — read this before any agent paper.
+    why: The conceptual spine of every "agent" framework; read this before any agent paper.
     prerequisites:
     - Chain-of-Thought
     - basic API/tool concepts
@@ -373,7 +373,7 @@ roadmaps:
     date: Mar 2022
     link: https://arxiv.org/abs/2203.11171
     tldr: Sample many CoT trajectories and majority-vote the final answer, instead of greedy decoding.
-    why: A simple, free win on top of any CoT model — and the conceptual ancestor of test-time scaling.
+    why: A simple, free win on top of any CoT model, and the conceptual ancestor of test-time scaling.
     prerequisites:
     - Chain-of-Thought
     key_takeaway: Many noisy answers can be aggregated into one good answer.
@@ -421,14 +421,14 @@ roadmaps:
     key_takeaway: Optimising for memory bandwidth, not FLOPs, is the right move on modern GPUs.
     minimum_viable_path: false
   - id: 29
-    level: 8
+    level: 6
     title: The Llama 3 Herd of Models
     authors: Llama Team
     institution: Meta AI
     date: Jul 2024
     link: https://arxiv.org/abs/2407.21783
     tldr: A detailed engineering report on training Llama 3 (8B, 70B, 405B) on 15T tokens.
-    why: The most thorough open description of a frontier-grade training run — the new state of the art for open weights.
+    why: The most thorough open engineering description of a frontier-grade training run, covering data curation, infra, and post-training at 405B scale.
     prerequisites:
     - Llama 2
     - Chinchilla
@@ -442,7 +442,7 @@ roadmaps:
     date: Jan 2021
     link: https://arxiv.org/abs/2101.03961
     tldr: Routes each token to a single expert FFN, training trillion-parameter sparse models with dense-model stability.
-    why: The paper that made mixture-of-experts practical at scale — read it before Mixtral or any modern MoE.
+    why: The paper that made mixture-of-experts practical at scale; read it before Mixtral or any modern MoE.
     prerequisites:
     - T5
     - scaling laws
@@ -456,7 +456,7 @@ roadmaps:
     date: Jun 2022
     link: https://arxiv.org/abs/2206.07682
     tldr: Catalogues abilities that appear abruptly at scale rather than improving smoothly.
-    why: Frames the central scientific puzzle of scaling — and the debate over whether emergence is real or a metric artefact.
+    why: Frames the central scientific puzzle of scaling, and the debate over whether emergence is real or a metric artefact.
     prerequisites:
     - Scaling laws
     - GPT-3
@@ -469,12 +469,12 @@ roadmaps:
     institution: OpenAI
     date: Mar 2023
     link: https://arxiv.org/abs/2303.08774
-    tldr: Reports GPT-4's capabilities, evals, and safety work — while withholding architecture and training details.
+    tldr: Reports GPT-4's capabilities, evals, and safety work, while withholding architecture and training details.
     why: A milestone in capability and a turning point in (non-)openness; also introduces predictable-scaling loss forecasts.
     prerequisites:
     - GPT-3
     - InstructGPT
-    key_takeaway: Frontier performance became predictable from small-scale runs — and frontier papers stopped disclosing how.
+    key_takeaway: Frontier performance became predictable from small-scale runs, and frontier papers stopped disclosing how.
     id: 32
     minimum_viable_path: false
   - level: 6
@@ -526,7 +526,7 @@ roadmaps:
     date: Jan 2025
     link: https://arxiv.org/abs/2501.12948
     tldr: Pure RL on verifiable rewards elicits long chain-of-thought reasoning, distilled into open models.
-    why: The open counterpart to o1-style reasoning models — made test-time-compute training reproducible.
+    why: The open counterpart to o1-style reasoning models; it made test-time-compute training reproducible.
     prerequisites:
     - Chain-of-Thought
     - PPO/GRPO
@@ -550,7 +550,7 @@ roadmaps:
     minimum_viable_path: false
 - id: computer-vision
   title: Computer Vision
-  description: From hand-engineered convnets on MNIST to general-purpose vision foundation models — the network designs, the loss functions, and the diffusion processes that built modern visual AI.
+  description: 'From hand-engineered convnets on MNIST to general-purpose vision foundation models: the network designs, the loss functions, and the diffusion processes that built modern visual AI.'
   icon: 👁️
   timeline: 1998 – 2023
   last_reviewed: '2026-09-17'
@@ -599,7 +599,7 @@ roadmaps:
     date: Sep 2012
     link: https://papers.nips.cc/paper/4824-imagenet-classification-with-deep-convolutional-neural-networks.pdf
     tldr: A deep CNN with ReLU, dropout, and dual-GPU training crushes ImageNet 2012 by a 10-point margin.
-    why: The landmark result that accelerated deep learning adoption in vision — the moment deep learning took over computer vision.
+    why: 'The landmark result that accelerated deep learning adoption in vision: the moment deep learning took over computer vision.'
     prerequisites:
     - LeNet
     - basic CUDA awareness
@@ -698,7 +698,7 @@ roadmaps:
     why: A clean lesson in how one architectural idea (RoI pooling) can collapse a whole pipeline.
     prerequisites:
     - R-CNN
-    key_takeaway: Compute features once, then crop them — don't re-run the CNN per proposal.
+    key_takeaway: Compute features once, then crop them; don't re-run the CNN per proposal.
     minimum_viable_path: false
   - id: 10
     level: 2
@@ -721,7 +721,7 @@ roadmaps:
     date: Jun 2015
     link: https://arxiv.org/abs/1506.02640
     tldr: Treats detection as a single regression problem from image to bounding boxes and classes.
-    why: The other branch of the detection family — single-stage, fast, deployable.
+    why: 'The other branch of the detection family: single-stage, fast, deployable.'
     prerequisites:
     - CNN basics
     key_takeaway: Sometimes you should just predict the answer directly.
@@ -762,7 +762,7 @@ roadmaps:
     date: May 2015
     link: https://arxiv.org/abs/1505.04597
     tldr: A symmetric encoder–decoder with skip connections that fuses low-level detail and high-level context.
-    why: Far more than a medical paper — U-Net is the backbone of modern diffusion models too.
+    why: Far more than a medical paper; U-Net is the backbone of modern diffusion models too.
     prerequisites:
     - FCN
     key_takeaway: Symmetric encoder–decoder with skips is a remarkably general architecture.
@@ -828,7 +828,7 @@ roadmaps:
     date: Oct 2020
     link: https://arxiv.org/abs/2010.11929
     tldr: Splits an image into patches, treats them as tokens, and feeds them into a vanilla Transformer encoder.
-    why: The convergence point of NLP and vision — proves convolutions aren't architecturally necessary.
+    why: The convergence point of NLP and vision; it proves convolutions aren't architecturally necessary.
     prerequisites:
     - Transformer
     - ResNet
@@ -915,7 +915,7 @@ roadmaps:
     prerequisites:
     - DDPM
     - VAE
-    key_takeaway: Don't diffuse pixels — diffuse a small, perceptually-equivalent latent representation.
+    key_takeaway: Don't diffuse pixels; diffuse a small, perceptually-equivalent latent representation.
     minimum_viable_path: false
   - id: 26
     level: 7
@@ -939,11 +939,11 @@ roadmaps:
     date: Apr 2023
     link: https://arxiv.org/abs/2304.02643
     tldr: A promptable segmentation foundation model trained on 1B masks across 11M images.
-    why: The "major breakthrough moment" for segmentation — a single model that segments anything from any prompt.
+    why: 'The "major breakthrough moment" for segmentation: a single model that segments anything from any prompt.'
     prerequisites:
     - ViT
     - segmentation basics
-    key_takeaway: Foundation models work in vision too — given the right task and a billion labels.
+    key_takeaway: Foundation models work in vision too, given the right task and a billion labels.
     minimum_viable_path: true
   - id: 28
     level: 7
@@ -953,11 +953,11 @@ roadmaps:
     date: Apr 2023
     link: https://arxiv.org/abs/2304.07193
     tldr: A self-supervised ViT trained on a curated 142M image dataset producing all-purpose features.
-    why: The strongest pure-vision foundation model — a counterpoint to CLIP's language-supervised approach.
+    why: The strongest pure-vision foundation model, offering a counterpoint to CLIP's language-supervised approach.
     prerequisites:
     - ViT
     - self-supervised learning
-    key_takeaway: You can build vision foundation models without text — careful data and self-supervision suffice.
+    key_takeaway: You can build vision foundation models without text; careful data and self-supervision suffice.
     minimum_viable_path: false
   - level: 5
     title: Masked Autoencoders Are Scalable Vision Learners (MAE)
@@ -966,7 +966,7 @@ roadmaps:
     date: Nov 2021
     link: https://arxiv.org/abs/2111.06377
     tldr: Masks 75% of image patches and reconstructs them with an asymmetric encoder-decoder ViT.
-    why: Brought BERT-style masked pretraining to vision — now a default self-supervised recipe.
+    why: Brought BERT-style masked pretraining to vision; it is now a default self-supervised recipe.
     prerequisites:
     - ViT
     - BERT
@@ -984,7 +984,7 @@ roadmaps:
     prerequisites:
     - ResNet
     - Swin Transformer
-    key_takeaway: Attribute gains carefully — recipes and architectures are easy to conflate.
+    key_takeaway: Attribute gains carefully; recipes and architectures are easy to conflate.
     id: 30
     minimum_viable_path: false
   - level: 7
@@ -994,7 +994,7 @@ roadmaps:
     date: Mar 2020
     link: https://arxiv.org/abs/2003.08934
     tldr: Encodes a scene as an MLP mapping 5D coordinates to colour and density, rendered by ray marching.
-    why: Founded neural 3D representation — a whole subfield traces to this paper.
+    why: Founded neural 3D representation; a whole subfield traces to this paper.
     prerequisites:
     - Volume rendering basics
     - MLPs
@@ -1008,7 +1008,7 @@ roadmaps:
     date: Aug 2023
     link: https://arxiv.org/abs/2308.04079
     tldr: Represents scenes as millions of optimised anisotropic 3D Gaussians, rasterised in real time.
-    why: Displaced NeRF for many practical uses within a year — a lesson in explicit vs implicit representations.
+    why: 'Displaced NeRF for many practical uses within a year: a lesson in explicit vs implicit representations.'
     prerequisites:
     - NeRF
     - rasterisation basics
@@ -1017,7 +1017,7 @@ roadmaps:
     minimum_viable_path: false
 - id: reinforcement-learning
   title: Reinforcement Learning
-  description: From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning — the policies, values, and self-play recipes that built modern decision-making systems.
+  description: 'From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning: the policies, values, and self-play recipes that built modern decision-making systems.'
   icon: 🎯
   timeline: 1957 – 2024
   last_reviewed: '2026-09-17'
@@ -1052,11 +1052,11 @@ roadmaps:
     date: Aug 1988
     link: http://incompleteideas.net/papers/sutton-88-with-erratum.pdf
     tldr: Introduces TD learning, which updates predictions based on later predictions rather than waiting for outcomes.
-    why: The conceptual cornerstone of every value-based RL algorithm — Q-learning, DQN, AlphaGo all build on this.
+    why: The conceptual cornerstone of every value-based RL algorithm; Q-learning, DQN, AlphaGo all build on this.
     prerequisites:
     - Calculus
     - Markov chains
-    key_takeaway: Bootstrapping — learning a guess from a guess — is the central trick of value-based RL.
+    key_takeaway: Bootstrapping (learning a guess from a guess) is the central trick of value-based RL.
     minimum_viable_path: false
   - id: 2
     level: 0
@@ -1122,7 +1122,7 @@ roadmaps:
     date: Dec 2013
     link: https://arxiv.org/abs/1312.5602
     tldr: A CNN trained with Q-learning, experience replay, and a target network plays Atari from raw pixels.
-    why: The paper that launched deep RL. Read it carefully — every modern algorithm reuses these tricks.
+    why: The paper that launched deep RL. Read it carefully; every modern algorithm reuses these tricks.
     prerequisites:
     - Q-learning
     - AlexNet
@@ -1165,7 +1165,7 @@ roadmaps:
     why: Important practical building block; understanding it sharpens your intuition for replay buffers.
     prerequisites:
     - DQN
-    key_takeaway: Not all transitions teach equally — sample the surprising ones more.
+    key_takeaway: Not all transitions teach equally; sample the surprising ones more.
     minimum_viable_path: false
   - id: 10
     level: 3
@@ -1217,7 +1217,7 @@ roadmaps:
     date: Feb 2015
     link: https://arxiv.org/abs/1502.05477
     tldr: Constrains policy updates to a trust region defined by KL divergence, with monotonic-improvement guarantees.
-    why: The theoretical underpinning of PPO — read TRPO to understand what PPO is approximating.
+    why: The theoretical underpinning of PPO; read TRPO to understand what PPO is approximating.
     prerequisites:
     - Policy gradient
     - KL divergence
@@ -1231,7 +1231,7 @@ roadmaps:
     date: Jul 2017
     link: https://arxiv.org/abs/1707.06347
     tldr: A simple clipped-objective approximation of TRPO that is far easier to implement and tune.
-    why: The default policy gradient method everywhere — including in RLHF for LLMs.
+    why: The default policy gradient method everywhere, including in RLHF for LLMs.
     prerequisites:
     - TRPO
     - basic optimisation
@@ -1288,7 +1288,7 @@ roadmaps:
     date: Oct 2017
     link: https://www.nature.com/articles/nature24270
     tldr: Drops human expert games entirely; learns from random self-play only and surpasses every prior version.
-    why: Pure self-play turns out to be sufficient — and produces better play than human-bootstrapped systems.
+    why: Pure self-play turns out to be sufficient, and it produces better play than human-bootstrapped systems.
     prerequisites:
     - AlphaGo
     key_takeaway: Human data was a crutch, not a foundation.
@@ -1301,7 +1301,7 @@ roadmaps:
     date: Dec 2017
     link: https://arxiv.org/abs/1712.01815
     tldr: A single algorithm masters three games tabula-rasa; no game-specific tricks.
-    why: Generalises AlphaGo Zero into a general algorithm — a pivotal step toward "general" RL.
+    why: 'Generalises AlphaGo Zero into a general algorithm: a pivotal step toward "general" RL.'
     prerequisites:
     - AlphaGo Zero
     key_takeaway: The same algorithm should work for any two-player perfect-information game.
@@ -1314,7 +1314,7 @@ roadmaps:
     date: Nov 2019
     link: https://arxiv.org/abs/1911.08265
     tldr: Learns its own model of the environment dynamics in latent space and plans within it.
-    why: Removes the requirement for a known simulator — model-based RL that actually scales.
+    why: 'Removes the requirement for a known simulator: model-based RL that actually scales.'
     prerequisites:
     - AlphaZero
     key_takeaway: You don't need the real rules of the game if you can learn a useful enough surrogate.
@@ -1341,7 +1341,7 @@ roadmaps:
     date: Jun 2017
     link: https://arxiv.org/abs/1706.03741
     tldr: Learns a reward model from human comparisons of trajectory pairs and optimises it with PPO.
-    why: The conceptual blueprint behind InstructGPT and ChatGPT — read it once, recognise it everywhere.
+    why: The conceptual blueprint behind InstructGPT and ChatGPT; read it once, recognise it everywhere.
     prerequisites:
     - PPO
     - basic preference learning
@@ -1396,7 +1396,7 @@ roadmaps:
     date: Jun 2015
     link: https://arxiv.org/abs/1506.02438
     tldr: An exponentially-weighted advantage estimator trading bias against variance with two knobs.
-    why: The variance-reduction machinery inside PPO implementations — read it to understand what lambda does.
+    why: The variance-reduction machinery inside PPO implementations; read it to understand what lambda does.
     prerequisites:
     - TD learning
     - policy gradient
@@ -1410,7 +1410,7 @@ roadmaps:
     date: Jun 2020
     link: https://arxiv.org/abs/2006.04779
     tldr: Regularises Q-learning to lower-bound values of out-of-distribution actions in fixed datasets.
-    why: The standard baseline for offline RL — the setting where you learn from logs, not interaction.
+    why: 'The standard baseline for offline RL: the setting where you learn from logs, not interaction.'
     prerequisites:
     - Q-learning
     - SAC
@@ -1419,7 +1419,7 @@ roadmaps:
     minimum_viable_path: false
 - id: distributed-systems
   title: Distributed Systems
-  description: From Lamport clocks to globally consistent transactions — the consensus protocols, storage architectures, and coordination primitives that make the cloud actually work.
+  description: 'From Lamport clocks to globally consistent transactions: the consensus protocols, storage architectures, and coordination primitives that make the cloud actually work.'
   icon: ⚡
   timeline: 1978 – 2022
   last_reviewed: '2026-09-17'
@@ -1457,7 +1457,7 @@ roadmaps:
     why: The single most-cited distributed-systems paper. Read it first; everything else assumes it.
     prerequisites:
     - Basic concurrency
-    key_takeaway: You don't need synchronised clocks — only a partial ordering of events.
+    key_takeaway: You don't need synchronised clocks, only a partial ordering of events.
     minimum_viable_path: true
   - id: 2
     level: 0
@@ -1494,7 +1494,7 @@ roadmaps:
     date: Apr 1985
     link: https://groups.csail.mit.edu/tds/papers/Lynch/jacm85.pdf
     tldr: Proves that no deterministic asynchronous algorithm can guarantee consensus if even one process can crash.
-    why: The negative result every consensus designer must know — sets the boundary for what's possible.
+    why: The negative result every consensus designer must know; it sets the boundary for what's possible.
     prerequisites:
     - Distributed algorithms basics
     - asynchronous models
@@ -1508,7 +1508,7 @@ roadmaps:
     date: May 1998
     link: https://lamport.azurewebsites.net/pubs/lamport-paxos.pdf
     tldr: A consensus protocol that tolerates crashes via majority quorums and ordered ballots.
-    why: The bedrock consensus protocol — every modern system either runs Paxos or a Paxos cousin.
+    why: The bedrock consensus protocol; every modern system either runs Paxos or a Paxos cousin.
     prerequisites:
     - FLP
     - majority voting
@@ -1603,7 +1603,7 @@ roadmaps:
     date: Apr 2010
     link: https://www.cs.cornell.edu/projects/ladis2009/papers/lakshman-ladis2009.pdf
     tldr: A wide-column store mixing Bigtable's data model with Dynamo's eventually-consistent ring.
-    why: The pragmatic distillation of two papers everyone reads — Bigtable plus Dynamo.
+    why: 'The pragmatic distillation of two papers everyone reads: Bigtable plus Dynamo.'
     prerequisites:
     - Bigtable
     - Dynamo
@@ -1617,7 +1617,7 @@ roadmaps:
     date: Nov 2006
     link: https://research.google/pubs/the-chubby-lock-service-for-loosely-coupled-distributed-systems/
     tldr: A coarse-grained distributed lock service implemented over Paxos for Google's coordination needs.
-    why: Codifies what a coordination primitive should look like — read this before ZooKeeper.
+    why: Codifies what a coordination primitive should look like; read this before ZooKeeper.
     prerequisites:
     - Paxos
     key_takeaway: A reliable lock service is itself a foundational distributed primitive.
@@ -1698,7 +1698,7 @@ roadmaps:
     date: Oct 2012
     link: https://research.google/pubs/spanner-googles-globally-distributed-database/
     tldr: A globally-distributed SQL database providing externally-consistent transactions via TrueTime.
-    why: The first system to make globally-consistent transactions practical — a watershed in DB design.
+    why: 'The first system to make globally-consistent transactions practical: a watershed in DB design.'
     prerequisites:
     - Bigtable
     - Paxos
@@ -1713,7 +1713,7 @@ roadmaps:
     date: Jun 2012
     link: http://cs.yale.edu/homes/thomson/publications/calvin-sigmod12.pdf
     tldr: A deterministic database that orders all transactions globally before executing them in parallel.
-    why: A fundamentally different approach to transactions than 2PC — worth reading for the contrast.
+    why: A fundamentally different approach to transactions than 2PC; worth reading for the contrast.
     prerequisites:
     - Spanner
     - 2PC
@@ -1739,7 +1739,7 @@ roadmaps:
     institution: Google
     date: Apr 2015
     link: https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/
-    tldr: A decade of lessons from running Google's internal cluster manager — the predecessor to Kubernetes.
+    tldr: 'A decade of lessons from running Google''s internal cluster manager: the predecessor to Kubernetes.'
     why: The most candid production-systems paper of the 2010s; required reading before designing any scheduler.
     prerequisites:
     - Mesos
@@ -1794,7 +1794,7 @@ roadmaps:
     date: Jun 2002
     link: https://lamport.azurewebsites.net/tla/book.html
     tldr: A specification language and model checker for concurrent and distributed algorithms, with worked examples.
-    why: Less a paper than a discipline — distributed bugs become tractable when you can specify them.
+    why: Less a paper than a discipline; distributed bugs become tractable when you can specify them.
     prerequisites:
     - Discrete math
     - first-order logic
@@ -1802,7 +1802,7 @@ roadmaps:
     minimum_viable_path: false
 - id: graph-neural-networks
   title: Graph Neural Networks
-  description: From random-walk embeddings to molecular structure prediction — how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.
+  description: 'From random-walk embeddings to molecular structure prediction: how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.'
   icon: 🕸️
   timeline: 2013 – 2024
   last_reviewed: '2026-09-17'
@@ -1915,7 +1915,7 @@ roadmaps:
     date: Jun 2017
     link: https://arxiv.org/abs/1706.02216
     tldr: Samples and aggregates neighbour features so embeddings generalise to unseen nodes and graphs.
-    why: Lets GNNs work on dynamic and out-of-sample graphs — practically essential.
+    why: Lets GNNs work on dynamic and out-of-sample graphs, making it practically essential.
     prerequisites:
     - GCN
     key_takeaway: Sampled neighbourhoods + learnable aggregators turn GNNs into inductive learners.
@@ -1928,7 +1928,7 @@ roadmaps:
     date: Oct 2017
     link: https://arxiv.org/abs/1710.10903
     tldr: Replaces uniform neighbourhood averaging with attention-weighted aggregation.
-    why: The "attention is all you need" moment for graphs — now a default building block.
+    why: The "attention is all you need" moment for graphs, and now a default building block.
     prerequisites:
     - GCN
     - attention mechanism
@@ -2079,7 +2079,7 @@ roadmaps:
     date: Jul 2021
     link: https://www.nature.com/articles/s41586-021-03819-2
     tldr: A geometry-aware Transformer/GNN hybrid (Evoformer) that predicts protein 3D structure to atomic accuracy.
-    why: A scientific result of historic magnitude — and a master class in domain-aware architecture design.
+    why: A scientific result of historic magnitude, and a master class in domain-aware architecture design.
     prerequisites:
     - Transformers
     - GNNs
@@ -2126,7 +2126,7 @@ roadmaps:
     prerequisites:
     - RL
     - flow-based generative models
-    key_takeaway: Sometimes you want a sampler, not a maximiser — and the math is different.
+    key_takeaway: Sometimes you want a sampler, not a maximiser, and the math is different.
     minimum_viable_path: false
   - level: 3
     title: Relational Inductive Biases, Deep Learning, and Graph Networks
@@ -2138,12 +2138,12 @@ roadmaps:
     why: The best conceptual overview of why graphs are the right abstraction for structured computation.
     prerequisites:
     - MPNN
-    key_takeaway: Architecture choices are inductive-bias choices — and graphs encode composability.
+    key_takeaway: Architecture choices are inductive-bias choices, and graphs encode composability.
     id: 23
     minimum_viable_path: false
 - id: database-systems
   title: Database Systems
-  description: From the relational model to learned indexes — the data structures, transaction protocols, and storage architectures that organise the world's information.
+  description: 'From the relational model to learned indexes: the data structures, transaction protocols, and storage architectures that organise the world''s information.'
   icon: 🗄️
   timeline: 1970 – 2024
   last_reviewed: '2026-09-17'
@@ -2215,7 +2215,7 @@ roadmaps:
     institution: IBM Almaden
     date: Mar 1992
     link: https://cypress.cs.uchicago.edu/cs23030/papers/aries.pdf
-    tldr: Write-ahead logging with redo, undo, and physiological logging — the basis of every modern crash-recovery system.
+    tldr: 'Write-ahead logging with redo, undo, and physiological logging: the basis of every modern crash-recovery system.'
     why: The reference for how databases survive crashes; foundational for storage engineers.
     prerequisites:
     - Two-phase locking
@@ -2312,7 +2312,7 @@ roadmaps:
     date: Aug 2008
     link: https://www.cs.umd.edu/~abadi/papers/pnuts.pdf
     tldr: A geo-replicated database with per-record timeline consistency between strong and eventual.
-    why: A pragmatic middle-ground design between Dynamo and Spanner — clarifies the consistency spectrum.
+    why: A pragmatic middle-ground design between Dynamo and Spanner; it clarifies the consistency spectrum.
     prerequisites:
     - Distributed systems basics
     key_takeaway: Real applications usually want a consistency knob, not a fixed setting.
@@ -2371,7 +2371,7 @@ roadmaps:
     prerequisites:
     - Spanner
     - SQL internals
-    key_takeaway: Most apps want SQL even when they need a distributed KV — so build the SQL layer well.
+    key_takeaway: Most apps want SQL even when they need a distributed KV, so build the SQL layer well.
     minimum_viable_path: false
   - id: 16
     level: 5
@@ -2409,7 +2409,7 @@ roadmaps:
     date: Jun 2019
     link: https://www.duckdb.org/pdf/SIGMOD2019-demo-duckdb.pdf
     tldr: An in-process columnar SQL engine designed for analytical queries on a single machine.
-    why: The "SQLite of analytics" — represents a real movement back toward single-node power.
+    why: 'The "SQLite of analytics": it represents a real movement back toward single-node power.'
     prerequisites:
     - C-Store
     key_takeaway: Most analytical workloads fit on one big modern machine, and shouldn't pay distributed overhead.
@@ -2494,11 +2494,11 @@ roadmaps:
     prerequisites:
     - C-Store
     - query execution basics
-    key_takeaway: You don't have to ditch your row engine — batch mode and column stores can coexist.
+    key_takeaway: You don't have to ditch your row engine; batch mode and column stores can coexist.
     minimum_viable_path: false
 - id: cryptography
   title: Cryptography
-  description: From Shannon's information-theoretic secrecy to post-quantum lattices — the mathematical primitives, security definitions, and protocols that secure modern systems.
+  description: 'From Shannon''s information-theoretic secrecy to post-quantum lattices: the mathematical primitives, security definitions, and protocols that secure modern systems.'
   icon: 🔐
   timeline: 1948 – 2023
   last_reviewed: '2026-09-17'
@@ -2535,7 +2535,7 @@ roadmaps:
     prerequisites:
     - Probability
     - basic information theory
-    key_takeaway: Perfect secrecy requires a key as long as the message — and that's a theorem, not an opinion.
+    key_takeaway: Perfect secrecy requires a key as long as the message, and that's a theorem, not an opinion.
     minimum_viable_path: true
   - id: 2
     level: 1
@@ -2587,7 +2587,7 @@ roadmaps:
     date: Apr 1984
     link: https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf
     tldr: Defines semantic security and shows that deterministic encryption can't achieve it.
-    why: The paper that brought rigour to "what does secure mean" — the start of modern provable security.
+    why: 'The paper that brought rigour to "what does secure mean": the start of modern provable security.'
     prerequisites:
     - RSA
     - basic complexity theory
@@ -2646,7 +2646,7 @@ roadmaps:
     why: A cautionary tale about hash design; useful contrast against SHA-2/SHA-3.
     prerequisites:
     - Basic block cipher constructions
-    key_takeaway: Cryptographic hashes age — every deployed primitive has a shelf life.
+    key_takeaway: Cryptographic hashes age; every deployed primitive has a shelf life.
     minimum_viable_path: false
   - id: 10
     level: 4
@@ -2674,7 +2674,7 @@ roadmaps:
     prerequisites:
     - Linear algebra
     - basic number theory
-    key_takeaway: Hard lattice problems are a sturdy alternative to factoring and discrete log — and may resist quantum attack.
+    key_takeaway: Hard lattice problems are a sturdy alternative to factoring and discrete log, and they may resist quantum attack.
     minimum_viable_path: false
   - id: 12
     level: 4
@@ -2683,12 +2683,12 @@ roadmaps:
     institution: IBM, Stanford
     date: May 2009
     link: https://crypto.stanford.edu/craig/craig-thesis.pdf
-    tldr: The first fully homomorphic encryption scheme — compute on ciphertexts without decrypting.
+    tldr: 'The first fully homomorphic encryption scheme: compute on ciphertexts without decrypting.'
     why: A landmark theoretical result and the seed of modern privacy-preserving computation.
     prerequisites:
     - Lattice-based crypto
     - bootstrapping concept
-    key_takeaway: You can do arbitrary computation on encrypted data — a problem that was open for 30 years.
+    key_takeaway: You can do arbitrary computation on encrypted data, a problem that was open for 30 years.
     minimum_viable_path: false
   - id: 13
     level: 5
@@ -2736,7 +2736,6 @@ roadmaps:
     level: 6
     title: 'Bitcoin: A Peer-to-Peer Electronic Cash System'
     authors: Nakamoto
-    institution: —
     date: Oct 2008
     link: https://bitcoin.org/bitcoin.pdf
     tldr: Combines hash-linked blocks, proof-of-work, and longest-chain consensus into a decentralised ledger.
@@ -2759,7 +2758,7 @@ roadmaps:
     prerequisites:
     - Pairings
     - zero-knowledge proofs
-    key_takeaway: You can verify huge computations in milliseconds — once you accept a trusted setup.
+    key_takeaway: You can verify huge computations in milliseconds, once you accept a trusted setup.
     minimum_viable_path: false
   - id: 18
     level: 6
@@ -2829,11 +2828,11 @@ roadmaps:
     prerequisites:
     - Differential privacy
     - federated learning
-    key_takeaway: Privacy mechanisms compose — and DP is the right composable primitive for federated systems.
+    key_takeaway: Privacy mechanisms compose, and DP is the right composable primitive for federated systems.
     minimum_viable_path: false
 - id: information-retrieval
   title: Information Retrieval
-  description: From tf-idf to neural retrievers — how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.
+  description: 'From tf-idf to neural retrievers: how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.'
   icon: 🔎
   timeline: 1972 – 2024
   last_reviewed: '2026-09-17'
@@ -2864,7 +2863,7 @@ roadmaps:
     date: Oct 1972
     link: https://www.staff.city.ac.uk/~sb317/papers/sparck_jones_72.pdf
     tldr: 'Introduces inverse document frequency: rare terms carry more retrieval weight than common ones.'
-    why: The idf in tf-idf comes from this short paper — IR's foundational quantitative idea.
+    why: 'The idf in tf-idf comes from this short paper: IR''s foundational quantitative idea.'
     prerequisites:
     - Basic statistics
     key_takeaway: How specific a term is matters at least as much as how often it appears.
@@ -2974,7 +2973,7 @@ roadmaps:
     date: Jan 1999
     link: https://www.cs.cornell.edu/home/kleinber/auth.pdf
     tldr: Identifies hubs and authorities via mutually-reinforcing link structure.
-    why: A useful conceptual contrast to PageRank — different framings of "authority on the web".
+    why: 'A useful conceptual contrast to PageRank: different framings of "authority on the web".'
     prerequisites:
     - PageRank
     - eigenvectors
@@ -3085,7 +3084,7 @@ roadmaps:
     date: Jul 2021
     link: https://arxiv.org/abs/2107.05720
     tldr: Produces sparse expansion vectors over the BERT vocabulary, retrievable with classical inverted indexes.
-    why: The most pragmatic neural-IR design — neural quality with infrastructure that already exists.
+    why: 'The most pragmatic neural-IR design: neural quality with infrastructure that already exists.'
     prerequisites:
     - BM25
     - BERT
@@ -3112,7 +3111,7 @@ roadmaps:
     institution: Google Research
     date: Feb 2022
     link: https://arxiv.org/abs/2202.06991
-    tldr: Trains a single Transformer to map queries directly to document identifiers — no retriever, no index.
+    tldr: 'Trains a single Transformer to map queries directly to document identifiers: no retriever, no index.'
     why: A radical reframing of search as pure sequence generation; influence is just starting.
     prerequisites:
     - BERT
@@ -3140,7 +3139,7 @@ roadmaps:
     date: Mar 2016
     link: https://arxiv.org/abs/1603.09320
     tldr: A multi-layer navigable small-world graph giving logarithmic-time approximate nearest-neighbour search.
-    why: The index inside most production vector databases — the other half of dense retrieval.
+    why: 'The index inside most production vector databases: the other half of dense retrieval.'
     prerequisites:
     - Vector space model
     - basic graph algorithms
@@ -3154,7 +3153,7 @@ roadmaps:
     date: Apr 2021
     link: https://arxiv.org/abs/2104.08663
     tldr: An 18-dataset benchmark showing dense retrievers often lose to BM25 out of domain.
-    why: The reality check for neural IR — defines how retrieval generalisation is measured.
+    why: The reality check for neural IR; it defines how retrieval generalisation is measured.
     prerequisites:
     - BM25
     - DPR
@@ -3163,7 +3162,7 @@ roadmaps:
     minimum_viable_path: false
 - id: computer-architecture
   title: Computer Architecture
-  description: From the von Neumann report to AI accelerators and side-channel attacks — the design choices, performance walls, and security boundaries shaping what software actually runs on.
+  description: 'From the von Neumann report to AI accelerators and side-channel attacks: the design choices, performance walls, and security boundaries shaping what software actually runs on.'
   icon: 🖥️
   timeline: 1945 – 2023
   last_reviewed: '2026-09-17'
@@ -3195,7 +3194,7 @@ roadmaps:
     institution: U Pennsylvania
     date: Jun 1945
     link: https://library.si.edu/digital-library/book/firstdraftofrepo00vonn
-    tldr: Describes the stored-program computer architecture — instructions and data in the same memory.
+    tldr: 'Describes the stored-program computer architecture: instructions and data in the same memory.'
     why: Eighty years on, almost every machine you touch is still a von Neumann machine.
     prerequisites:
     - Basic logic and arithmetic
@@ -3221,7 +3220,7 @@ roadmaps:
     institution: Cambridge
     date: Apr 1965
     link: https://ieeexplore.ieee.org/document/4038025
-    tldr: Proposes a small fast "slave memory" between the CPU and main memory — the cache.
+    tldr: 'Proposes a small fast "slave memory" between the CPU and main memory: the cache.'
     why: A single 1965 idea that still shapes every modern processor.
     prerequisites:
     - Memory hierarchy basics
@@ -3290,11 +3289,11 @@ roadmaps:
     date: May 2011
     link: https://riscv.org/technical/specifications/
     tldr: A clean, modular, royalty-free open ISA designed for academic and industrial use.
-    why: The first ISA in decades that's actually open — already reshaping the chip industry.
+    why: The first ISA in decades that's actually open; it is already reshaping the chip industry.
     prerequisites:
     - RISC
     - ISA basics
-    key_takeaway: An ISA can be a public good — and the ecosystem benefits enormously from it.
+    key_takeaway: An ISA can be a public good, and the ecosystem benefits enormously from it.
     minimum_viable_path: false
   - id: 9
     level: 3
@@ -3377,7 +3376,7 @@ roadmaps:
     prerequisites:
     - Computer organisation
     - SIMD
-    key_takeaway: GPUs aren't graphics cards anymore — they're a parallel computing primitive.
+    key_takeaway: GPUs aren't graphics cards anymore; they're a parallel computing primitive.
     minimum_viable_path: false
   - id: 15
     level: 5
@@ -3434,7 +3433,7 @@ roadmaps:
     - Branch prediction
     - caches
     - basic OS
-    key_takeaway: Performance optimisations create observable side channels — even when "no instruction commits".
+    key_takeaway: Performance optimisations create observable side channels, even when "no instruction commits".
     minimum_viable_path: true
   - id: 19
     level: 6
@@ -3494,7 +3493,7 @@ roadmaps:
     minimum_viable_path: false
 - id: computational-biology
   title: Computational Biology
-  description: From dynamic-programming alignment to AlphaFold and protein design — how algorithms went from finding motifs in DNA to predicting and engineering biological structure.
+  description: 'From dynamic-programming alignment to AlphaFold and protein design: how algorithms went from finding motifs in DNA to predicting and engineering biological structure.'
   icon: 🧬
   timeline: 1970 – 2024
   last_reviewed: '2026-09-17'
@@ -3579,7 +3578,7 @@ roadmaps:
     date: Jul 2009
     link: https://academic.oup.com/bioinformatics/article/25/14/1754/225615
     tldr: Indexes the reference genome via the Burrows–Wheeler transform for fast NGS read alignment.
-    why: One of the most-used aligners in modern genomics — the BWT made it possible.
+    why: One of the most-used aligners in modern genomics; the BWT made it possible.
     prerequisites:
     - BLAST
     - suffix arrays
@@ -3621,7 +3620,7 @@ roadmaps:
     date: Oct 2012
     link: https://academic.oup.com/bioinformatics/article/29/1/15/272537
     tldr: A spliced aligner that handles RNA-seq reads spanning exon-exon junctions efficiently.
-    why: The de facto standard RNA-seq aligner — read it before any expression analysis paper.
+    why: The de facto standard RNA-seq aligner; read it before any expression analysis paper.
     prerequisites:
     - BWA
     - basic transcriptomics
@@ -3635,7 +3634,7 @@ roadmaps:
     date: Dec 2014
     link: https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8
     tldr: A statistical framework for differential expression with shrinkage estimators for low-count noise.
-    why: The most-cited paper in modern transcriptomics — methodologically influential beyond its field.
+    why: The most-cited paper in modern transcriptomics; methodologically influential beyond its field.
     prerequisites:
     - Negative binomial distribution
     - basic GLMs
@@ -3649,7 +3648,7 @@ roadmaps:
     date: Feb 2018
     link: https://arxiv.org/abs/1802.03426
     tldr: A dimensionality-reduction algorithm with a manifold-learning theoretical foundation.
-    why: Quietly displaced t-SNE in single-cell biology and elsewhere — a major workflow shift.
+    why: 'Quietly displaced t-SNE in single-cell biology and elsewhere: a major workflow shift.'
     prerequisites:
     - PCA
     - basic topology useful
@@ -3746,7 +3745,7 @@ roadmaps:
     date: Jul 2023
     link: https://www.nature.com/articles/s41586-023-06415-8
     tldr: A diffusion model that generates novel protein backbones for specified geometric constraints.
-    why: The "Stable Diffusion of biology" — generative protein design now actually works.
+    why: 'The "Stable Diffusion of biology": generative protein design now actually works.'
     prerequisites:
     - Diffusion models
     - protein design basics
@@ -3796,7 +3795,7 @@ roadmaps:
     minimum_viable_path: false
 - id: programming-languages
   title: Programming Languages
-  description: From Turing's computable numbers to verified compilers and dependent types — the type theories, semantics, and verification techniques that decide what counts as a correct program.
+  description: 'From Turing''s computable numbers to verified compilers and dependent types: the type theories, semantics, and verification techniques that decide what counts as a correct program.'
   icon: 🧩
   timeline: 1936 – 2023
   last_reviewed: '2026-09-17'
@@ -3833,7 +3832,7 @@ roadmaps:
     prerequisites:
     - Basic logic
     - mathematical maturity
-    key_takeaway: Computation has a universal model — and inherent limits no clever programming can escape.
+    key_takeaway: Computation has a universal model, and inherent limits no clever programming can escape.
     minimum_viable_path: true
   - id: 2
     level: 0
@@ -3842,7 +3841,7 @@ roadmaps:
     institution: Princeton
     date: Apr 1936
     link: https://www.jstor.org/stable/2371045
-    tldr: Introduces the λ-calculus — function abstraction, application, and reduction — as a model of computation.
+    tldr: Introduces the λ-calculus (function abstraction, application, and reduction) as a model of computation.
     why: The conceptual ancestor of every functional language; required to read modern type-theory papers.
     prerequisites:
     - Basic logic
@@ -3924,7 +3923,7 @@ roadmaps:
     institution: Edinburgh
     date: Jan 1982
     link: https://web.cs.wpi.edu/~cs4536/c12/milner-damas_principal_types.pdf
-    tldr: Algorithm W — the type inference algorithm under every ML, Haskell, and Scala compiler.
+    tldr: 'Algorithm W: the type inference algorithm under every ML, Haskell, and Scala compiler.'
     why: The algorithmic backbone of every Hindley–Milner type system in production today.
     prerequisites:
     - Milner type polymorphism
@@ -4054,7 +4053,7 @@ roadmaps:
     prerequisites:
     - Type inference
     - basic logic
-    key_takeaway: Predicate-rich types can be inferred automatically — and that changes who can use them.
+    key_takeaway: Predicate-rich types can be inferred automatically, and that changes who can use them.
     minimum_viable_path: false
   - id: 18
     level: 6
@@ -4101,7 +4100,7 @@ roadmaps:
     minimum_viable_path: false
 - id: ml-systems
   title: Machine Learning Systems
-  description: From mixed-precision arithmetic to trillion-parameter training runs and paged KV caches — the frameworks, parallelism strategies, and serving engines that turn models into products.
+  description: 'From mixed-precision arithmetic to trillion-parameter training runs and paged KV caches: the frameworks, parallelism strategies, and serving engines that turn models into products.'
   icon: ⚙️
   timeline: 2016 – 2023
   last_reviewed: '2026-09-17'
@@ -4130,7 +4129,7 @@ roadmaps:
     date: Oct 2017
     link: https://arxiv.org/abs/1710.03740
     tldr: Trains in FP16 with an FP32 master copy and loss scaling, halving memory with no accuracy loss.
-    why: The numerics recipe under every modern training run — and the reason tensor cores exist.
+    why: The numerics recipe under every modern training run, and the reason tensor cores exist.
     prerequisites:
     - Floating-point representation
     - backprop
@@ -4190,7 +4189,7 @@ roadmaps:
     prerequisites:
     - Compilers basics
     - GPU programming
-    key_takeaway: Kernel optimisation is a search problem — and ML can drive the search.
+    key_takeaway: Kernel optimisation is a search problem, and ML can drive the search.
     id: 5
     minimum_viable_path: false
   - level: 2
@@ -4200,7 +4199,7 @@ roadmaps:
     date: Nov 2018
     link: https://arxiv.org/abs/1811.06965
     tldr: Splits a model into stages across accelerators and pipelines micro-batches through them.
-    why: The canonical pipeline-parallelism paper — one of the three axes of 3D parallelism.
+    why: 'The canonical pipeline-parallelism paper: one of the three axes of 3D parallelism.'
     prerequisites:
     - Data parallelism
     - backprop memory costs
@@ -4233,7 +4232,7 @@ roadmaps:
     - Adam
     - data parallelism
     - mixed precision
-    key_takeaway: Optimizer state, not parameters, dominates training memory — so shard it.
+    key_takeaway: Optimizer state, not parameters, dominates training memory, so shard it.
     minimum_viable_path: true
     id: 8
   - level: 2
@@ -4341,7 +4340,7 @@ roadmaps:
     date: Sep 2023
     link: https://arxiv.org/abs/2309.06180
     tldr: Virtual-memory-style paging for KV caches eliminates fragmentation and boosts serving throughput 2–4×.
-    why: The paper behind vLLM — the default open-source LLM serving engine.
+    why: 'The paper behind vLLM: the default open-source LLM serving engine.'
     prerequisites:
     - Transformer KV cache
     - OS paging
