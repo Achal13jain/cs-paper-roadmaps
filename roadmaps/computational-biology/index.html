@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Computational Biology", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/computational-biology/"}]}, {"@type": "ItemList", "name": "Computational Biology paper roadmap", "description": "From dynamic-programming alignment to AlphaFold and protein design — how algorithms went from finding motifs in DNA to predicting and engineering biological structure.", "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A General Method Applicable to the Search for Similarities (Needleman–Wunsch)", "url": "https://www.sciencedirect.com/science/article/abs/pii/0022283670900574"}, {"@type": "ListItem", "position": 2, "name": "Identification of Common Molecular Subsequences (Smith–Waterman)", "url": "https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm"}, {"@type": "ListItem", "position": 3, "name": "Basic Local Alignment Search Tool (BLAST)", "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022283605803602"}, {"@type": "ListItem", "position": 4, "name": "Profile HMMs for Biological Sequence Analysis (HMMER)", "url": "https://academic.oup.com/bioinformatics/article/14/9/755/259550"}, {"@type": "ListItem", "position": 5, "name": "Fast and Accurate Short Read Alignment with Burrows–Wheeler Transform (BWA)", "url": "https://academic.oup.com/bioinformatics/article/25/14/1754/225615"}, {"@type": "ListItem", "position": 6, "name": "Bowtie: Ultrafast and Memory-Efficient Alignment of Short DNA Sequences", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/gb-2009-10-3-r25"}, {"@type": "ListItem", "position": 7, "name": "Velvet: Algorithms for De Novo Short Read Assembly", "url": "https://genome.cshlp.org/content/18/5/821"}, {"@type": "ListItem", "position": 8, "name": "STAR: Ultrafast Universal RNA-seq Aligner", "url": "https://academic.oup.com/bioinformatics/article/29/1/15/272537"}, {"@type": "ListItem", "position": 9, "name": "Moderated Estimation of Fold Change and Dispersion for RNA-Seq (DESeq2)", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8"}, {"@type": "ListItem", "position": 10, "name": "UMAP: Uniform Manifold Approximation and Projection", "url": "https://arxiv.org/abs/1802.03426"}, {"@type": "ListItem", "position": 11, "name": "Comprehensive Integration of Single-Cell Data (Seurat v3)", "url": "https://www.cell.com/cell/fulltext/S0092-8674(19)30559-8"}, {"@type": "ListItem", "position": 12, "name": "Massively Parallel Digital Transcriptional Profiling of Single Cells (Cell Ranger / 10x)", "url": "https://www.nature.com/articles/ncomms14049"}, {"@type": "ListItem", "position": 13, "name": "Highly Accurate Protein Structure Prediction with AlphaFold", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 14, "name": "Evolutionary-Scale Prediction of Atomic-Level Protein Structure (ESMFold)", "url": "https://www.science.org/doi/10.1126/science.ade2574"}, {"@type": "ListItem", "position": 15, "name": "Accurate Prediction of Protein Structures and Interactions Using a 3-Track Network (RoseTTAFold)", "url": "https://www.science.org/doi/10.1126/science.abj8754"}, {"@type": "ListItem", "position": 16, "name": "Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN", "url": "https://www.science.org/doi/10.1126/science.add2187"}, {"@type": "ListItem", "position": 17, "name": "De Novo Design of Protein Structure and Function with RFdiffusion", "url": "https://www.nature.com/articles/s41586-023-06415-8"}, {"@type": "ListItem", "position": 18, "name": "Transfer Learning Enables Predictions in Network Biology (Geneformer)", "url": "https://www.nature.com/articles/s41586-023-06139-9"}, {"@type": "ListItem", "position": 19, "name": "Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3", "url": "https://www.nature.com/articles/s41586-024-07487-w"}, {"@type": "ListItem", "position": 20, "name": "Language Models Generalize Beyond Natural Proteins", "url": "https://www.science.org/doi/10.1126/science.ado7000"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Computational Biology", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/computational-biology/"}]}, {"@type": "ItemList", "name": "Computational Biology paper roadmap", "description": "From dynamic-programming alignment to AlphaFold and protein design — how algorithms went from finding motifs in DNA to predicting and engineering biological structure.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A General Method Applicable to the Search for Similarities (Needleman–Wunsch)", "url": "https://www.sciencedirect.com/science/article/abs/pii/0022283670900574"}, {"@type": "ListItem", "position": 2, "name": "Identification of Common Molecular Subsequences (Smith–Waterman)", "url": "https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm"}, {"@type": "ListItem", "position": 3, "name": "Basic Local Alignment Search Tool (BLAST)", "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022283605803602"}, {"@type": "ListItem", "position": 4, "name": "Profile HMMs for Biological Sequence Analysis (HMMER)", "url": "https://academic.oup.com/bioinformatics/article/14/9/755/259550"}, {"@type": "ListItem", "position": 5, "name": "Fast and Accurate Short Read Alignment with Burrows–Wheeler Transform (BWA)", "url": "https://academic.oup.com/bioinformatics/article/25/14/1754/225615"}, {"@type": "ListItem", "position": 6, "name": "Bowtie: Ultrafast and Memory-Efficient Alignment of Short DNA Sequences", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/gb-2009-10-3-r25"}, {"@type": "ListItem", "position": 7, "name": "Velvet: Algorithms for De Novo Short Read Assembly", "url": "https://genome.cshlp.org/content/18/5/821"}, {"@type": "ListItem", "position": 8, "name": "STAR: Ultrafast Universal RNA-seq Aligner", "url": "https://academic.oup.com/bioinformatics/article/29/1/15/272537"}, {"@type": "ListItem", "position": 9, "name": "Moderated Estimation of Fold Change and Dispersion for RNA-Seq (DESeq2)", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8"}, {"@type": "ListItem", "position": 10, "name": "UMAP: Uniform Manifold Approximation and Projection", "url": "https://arxiv.org/abs/1802.03426"}, {"@type": "ListItem", "position": 11, "name": "Comprehensive Integration of Single-Cell Data (Seurat v3)", "url": "https://www.cell.com/cell/fulltext/S0092-8674(19)30559-8"}, {"@type": "ListItem", "position": 12, "name": "Massively Parallel Digital Transcriptional Profiling of Single Cells (Cell Ranger / 10x)", "url": "https://www.nature.com/articles/ncomms14049"}, {"@type": "ListItem", "position": 13, "name": "Highly Accurate Protein Structure Prediction with AlphaFold", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 14, "name": "Evolutionary-Scale Prediction of Atomic-Level Protein Structure (ESMFold)", "url": "https://www.science.org/doi/10.1126/science.ade2574"}, {"@type": "ListItem", "position": 15, "name": "Accurate Prediction of Protein Structures and Interactions Using a 3-Track Network (RoseTTAFold)", "url": "https://www.science.org/doi/10.1126/science.abj8754"}, {"@type": "ListItem", "position": 16, "name": "Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN", "url": "https://www.science.org/doi/10.1126/science.add2187"}, {"@type": "ListItem", "position": 17, "name": "De Novo Design of Protein Structure and Function with RFdiffusion", "url": "https://www.nature.com/articles/s41586-023-06415-8"}, {"@type": "ListItem", "position": 18, "name": "Transfer Learning Enables Predictions in Network Biology (Geneformer)", "url": "https://www.nature.com/articles/s41586-023-06139-9"}, {"@type": "ListItem", "position": 19, "name": "Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3", "url": "https://www.nature.com/articles/s41586-024-07487-w"}, {"@type": "ListItem", "position": 20, "name": "Language Models Generalize Beyond Natural Proteins", "url": "https://www.science.org/doi/10.1126/science.ado7000"}]}]}</script>
 </head>
 <body data-roadmap="computational-biology">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>6</b> levels</span>
     <span>Included papers <b>1970 – 2024</b></span>
     <span>MVRP <b>5</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 20</strong> papers read. Progress stays in this browser.</div>
@@ -171,13 +184,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-13">Highly Accurate Protein Structure Prediction with AlphaFold</a></li>
 <li><a href="#paper-16">Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 20 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 20 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Sequence alignment</span>
@@ -197,8 +211,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Dynamic programming basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Optimal sequence alignment is solvable in O(mn) time with a single DP table.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.sciencedirect.com/science/article/abs/pii/0022283670900574" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="A General Method Applicable to the Search for Similarities (Needleman–Wunsch)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.sciencedirect.com/science/article/abs/pii/0022283670900574" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="A General Method Applicable to the Search for Similarities (Needleman–Wunsch)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+General+Method+Applicable+to+the+Search+for+Similarities+%28Needleman%E2%80%93Wunsch%29&amp;paper=A+General+Method+Applicable+to+the+Search+for+Similarities+%28Needleman%E2%80%93Wunsch%29+%28Computational+Biology+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark A General Method Applicable to the Search for Similarities (Needleman–Wunsch) as read"> Mark as read
@@ -220,8 +237,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Needleman–Wunsch</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Local alignment is just global alignment with a non-negativity constraint.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="Identification of Common Molecular Subsequences (Smith–Waterman)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="Identification of Common Molecular Subsequences (Smith–Waterman)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Identification+of+Common+Molecular+Subsequences+%28Smith%E2%80%93Waterman%29&amp;paper=Identification+of+Common+Molecular+Subsequences+%28Smith%E2%80%93Waterman%29+%28Computational+Biology+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark Identification of Common Molecular Subsequences (Smith–Waterman) as read"> Mark as read
@@ -243,8 +263,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Smith–Waterman, basic indexing</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A statistically-grounded heuristic can be the right answer when exact is too slow.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0022283605803602" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="Basic Local Alignment Search Tool (BLAST)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.sciencedirect.com/science/article/abs/pii/S0022283605803602" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="Basic Local Alignment Search Tool (BLAST)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Basic+Local+Alignment+Search+Tool+%28BLAST%29&amp;paper=Basic+Local+Alignment+Search+Tool+%28BLAST%29+%28Computational+Biology+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark Basic Local Alignment Search Tool (BLAST) as read"> Mark as read
@@ -272,8 +295,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BLAST, HMM basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A probabilistic model of a family beats a single best representative.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://academic.oup.com/bioinformatics/article/14/9/755/259550" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="Profile HMMs for Biological Sequence Analysis (HMMER)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://academic.oup.com/bioinformatics/article/14/9/755/259550" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="Profile HMMs for Biological Sequence Analysis (HMMER)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Profile+HMMs+for+Biological+Sequence+Analysis+%28HMMER%29&amp;paper=Profile+HMMs+for+Biological+Sequence+Analysis+%28HMMER%29+%28Computational+Biology+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark Profile HMMs for Biological Sequence Analysis (HMMER) as read"> Mark as read
@@ -301,8 +327,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BLAST, suffix arrays</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A clever string-data structure makes a previously intractable problem trivial.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://academic.oup.com/bioinformatics/article/25/14/1754/225615" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Fast and Accurate Short Read Alignment with Burrows–Wheeler Transform (BWA)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://academic.oup.com/bioinformatics/article/25/14/1754/225615" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Fast and Accurate Short Read Alignment with Burrows–Wheeler Transform (BWA)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Fast+and+Accurate+Short+Read+Alignment+with+Burrows%E2%80%93Wheeler+Transform+%28BWA%29&amp;paper=Fast+and+Accurate+Short+Read+Alignment+with+Burrows%E2%80%93Wheeler+Transform+%28BWA%29+%28Computational+Biology+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Fast and Accurate Short Read Alignment with Burrows–Wheeler Transform (BWA) as read"> Mark as read
@@ -324,8 +353,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BWA, suffix arrays</p></div>
     <div class="p-field"><b>Key takeaway</b><p>There&#x27;s often more than one good way to apply a powerful new data structure.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2009-10-3-r25" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="Bowtie: Ultrafast and Memory-Efficient Alignment of Short DNA Sequences">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://genomebiology.biomedcentral.com/articles/10.1186/gb-2009-10-3-r25" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="Bowtie: Ultrafast and Memory-Efficient Alignment of Short DNA Sequences">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Bowtie%3A+Ultrafast+and+Memory-Efficient+Alignment+of+Short+DNA+Sequences&amp;paper=Bowtie%3A+Ultrafast+and+Memory-Efficient+Alignment+of+Short+DNA+Sequences+%28Computational+Biology+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark Bowtie: Ultrafast and Memory-Efficient Alignment of Short DNA Sequences as read"> Mark as read
@@ -347,8 +379,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Graph algorithms, basic genomics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Genome assembly is an Eulerian path problem on a graph of k-mers.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://genome.cshlp.org/content/18/5/821" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="Velvet: Algorithms for De Novo Short Read Assembly">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://genome.cshlp.org/content/18/5/821" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="Velvet: Algorithms for De Novo Short Read Assembly">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Velvet%3A+Algorithms+for+De+Novo+Short+Read+Assembly&amp;paper=Velvet%3A+Algorithms+for+De+Novo+Short+Read+Assembly+%28Computational+Biology+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark Velvet: Algorithms for De Novo Short Read Assembly as read"> Mark as read
@@ -370,8 +405,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BWA, basic transcriptomics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>RNA-seq needs splice-aware alignment, not just genome-aware alignment.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://academic.oup.com/bioinformatics/article/29/1/15/272537" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="STAR: Ultrafast Universal RNA-seq Aligner">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://academic.oup.com/bioinformatics/article/29/1/15/272537" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="STAR: Ultrafast Universal RNA-seq Aligner">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+STAR%3A+Ultrafast+Universal+RNA-seq+Aligner&amp;paper=STAR%3A+Ultrafast+Universal+RNA-seq+Aligner+%28Computational+Biology+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark STAR: Ultrafast Universal RNA-seq Aligner as read"> Mark as read
@@ -399,8 +437,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Negative binomial distribution, basic GLMs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Empirical-Bayes shrinkage gives stable inferences from noisy count data.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="Moderated Estimation of Fold Change and Dispersion for RNA-Seq (DESeq2)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="Moderated Estimation of Fold Change and Dispersion for RNA-Seq (DESeq2)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Moderated+Estimation+of+Fold+Change+and+Dispersion+for+RNA-Seq+%28DESeq2%29&amp;paper=Moderated+Estimation+of+Fold+Change+and+Dispersion+for+RNA-Seq+%28DESeq2%29+%28Computational+Biology+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark Moderated Estimation of Fold Change and Dispersion for RNA-Seq (DESeq2) as read"> Mark as read
@@ -422,8 +463,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>PCA, basic topology useful</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Better assumptions about the data manifold give better low-dimensional embeddings.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1802.03426" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="UMAP: Uniform Manifold Approximation and Projection">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1802.03426" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="UMAP: Uniform Manifold Approximation and Projection">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+UMAP%3A+Uniform+Manifold+Approximation+and+Projection&amp;paper=UMAP%3A+Uniform+Manifold+Approximation+and+Projection+%28Computational+Biology+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark UMAP: Uniform Manifold Approximation and Projection as read"> Mark as read
@@ -445,8 +489,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>PCA, basic single-cell biology</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Anchor-based integration lets you compare cells across very different experiments.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cell.com/cell/fulltext/S0092-8674(19)30559-8" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="Comprehensive Integration of Single-Cell Data (Seurat v3)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cell.com/cell/fulltext/S0092-8674(19)30559-8" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="Comprehensive Integration of Single-Cell Data (Seurat v3)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Comprehensive+Integration+of+Single-Cell+Data+%28Seurat+v3%29&amp;paper=Comprehensive+Integration+of+Single-Cell+Data+%28Seurat+v3%29+%28Computational+Biology+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark Comprehensive Integration of Single-Cell Data (Seurat v3) as read"> Mark as read
@@ -468,8 +515,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>RNA-seq basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Massive throughput on cells, not just reads, opens new biological questions.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/ncomms14049" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="Massively Parallel Digital Transcriptional Profiling of Single Cells (Cell Ranger / 10x)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/ncomms14049" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="Massively Parallel Digital Transcriptional Profiling of Single Cells (Cell Ranger / 10x)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Massively+Parallel+Digital+Transcriptional+Profiling+of+Single+Cells+%28Cell+Ranger+%2F+10x%29&amp;paper=Massively+Parallel+Digital+Transcriptional+Profiling+of+Single+Cells+%28Cell+Ranger+%2F+10x%29+%28Computational+Biology+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark Massively Parallel Digital Transcriptional Profiling of Single Cells (Cell Ranger / 10x) as read"> Mark as read
@@ -497,8 +547,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformers, basic structural biology</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Hard scientific problems crack when you bake the right geometric and biological priors into the model.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/s41586-021-03819-2" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="Highly Accurate Protein Structure Prediction with AlphaFold">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/s41586-021-03819-2" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="Highly Accurate Protein Structure Prediction with AlphaFold">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Highly+Accurate+Protein+Structure+Prediction+with+AlphaFold&amp;paper=Highly+Accurate+Protein+Structure+Prediction+with+AlphaFold+%28Computational+Biology+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark Highly Accurate Protein Structure Prediction with AlphaFold as read"> Mark as read
@@ -520,8 +573,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaFold, protein language models</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A big enough language model implicitly learns structure from sequence alone.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.science.org/doi/10.1126/science.ade2574" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="Evolutionary-Scale Prediction of Atomic-Level Protein Structure (ESMFold)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.science.org/doi/10.1126/science.ade2574" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="Evolutionary-Scale Prediction of Atomic-Level Protein Structure (ESMFold)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Evolutionary-Scale+Prediction+of+Atomic-Level+Protein+Structure+%28ESMFold%29&amp;paper=Evolutionary-Scale+Prediction+of+Atomic-Level+Protein+Structure+%28ESMFold%29+%28Computational+Biology+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark Evolutionary-Scale Prediction of Atomic-Level Protein Structure (ESMFold) as read"> Mark as read
@@ -543,8 +599,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaFold, basic graph nets</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Structure prediction benefits from reasoning over multiple representations in parallel.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.science.org/doi/10.1126/science.abj8754" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="Accurate Prediction of Protein Structures and Interactions Using a 3-Track Network (RoseTTAFold)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.science.org/doi/10.1126/science.abj8754" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="Accurate Prediction of Protein Structures and Interactions Using a 3-Track Network (RoseTTAFold)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Accurate+Prediction+of+Protein+Structures+and+Interactions+Using+a+3-Track+Network+%28RoseTTAFold%29&amp;paper=Accurate+Prediction+of+Protein+Structures+and+Interactions+Using+a+3-Track+Network+%28RoseTTAFold%29+%28Computational+Biology+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark Accurate Prediction of Protein Structures and Interactions Using a 3-Track Network (RoseTTAFold) as read"> Mark as read
@@ -572,8 +631,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaFold, GNNs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Inverse design (give me a sequence for this shape) is the dual problem to folding.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.science.org/doi/10.1126/science.add2187" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.science.org/doi/10.1126/science.add2187" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Robust+Deep+Learning%E2%80%93Based+Protein+Sequence+Design+Using+ProteinMPNN&amp;paper=Robust+Deep+Learning%E2%80%93Based+Protein+Sequence+Design+Using+ProteinMPNN+%28Computational+Biology+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN as read"> Mark as read
@@ -595,8 +657,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Diffusion models, protein design basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Diffusion is a remarkably general way to generate structured biological objects.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/s41586-023-06415-8" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="De Novo Design of Protein Structure and Function with RFdiffusion">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/s41586-023-06415-8" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="De Novo Design of Protein Structure and Function with RFdiffusion">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+De+Novo+Design+of+Protein+Structure+and+Function+with+RFdiffusion&amp;paper=De+Novo+Design+of+Protein+Structure+and+Function+with+RFdiffusion+%28Computational+Biology+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark De Novo Design of Protein Structure and Function with RFdiffusion as read"> Mark as read
@@ -618,8 +683,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformers, single-cell RNA-seq</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Pretraining on rank-encoded gene expression yields strong biological transferability.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/s41586-023-06139-9" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="Transfer Learning Enables Predictions in Network Biology (Geneformer)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/s41586-023-06139-9" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="Transfer Learning Enables Predictions in Network Biology (Geneformer)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Transfer+Learning+Enables+Predictions+in+Network+Biology+%28Geneformer%29&amp;paper=Transfer+Learning+Enables+Predictions+in+Network+Biology+%28Geneformer%29+%28Computational+Biology+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark Transfer Learning Enables Predictions in Network Biology (Geneformer) as read"> Mark as read
@@ -641,8 +709,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaFold, diffusion models</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A single foundation model can handle proteins, RNA, DNA, and small-molecule interactions.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/s41586-024-07487-w" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/s41586-024-07487-w" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Accurate+Structure+Prediction+of+Biomolecular+Interactions+with+AlphaFold+3&amp;paper=Accurate+Structure+Prediction+of+Biomolecular+Interactions+with+AlphaFold+3+%28Computational+Biology+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3 as read"> Mark as read
@@ -664,8 +735,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>ESM, protein design basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Language models trained on natural proteins can imagine functional unnatural ones.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.science.org/doi/10.1126/science.ado7000" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="Language Models Generalize Beyond Natural Proteins">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.science.org/doi/10.1126/science.ado7000" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="Language Models Generalize Beyond Natural Proteins">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Language+Models+Generalize+Beyond+Natural+Proteins&amp;paper=Language+Models+Generalize+Beyond+Natural+Proteins+%28Computational+Biology+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark Language Models Generalize Beyond Natural Proteins as read"> Mark as read
@@ -674,6 +748,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Computational+Biology&amp;roadmap=Computational+Biology">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Computational+Biology+%E2%80%94+&amp;roadmap=Computational+Biology"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Computational+Biology+%E2%80%94+ordering&amp;roadmap=Computational+Biology&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Computational+Biology+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Computational+Biology%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../computer-architecture/"><span class="dir">← Previous roadmap</span>Computer Architecture</a>
     <a href="../programming-languages/"><span class="dir">Next roadmap →</span>Programming Languages</a>

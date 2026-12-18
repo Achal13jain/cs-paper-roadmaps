@@ -4,6 +4,12 @@ roadmaps:
   description: From the first dense word vectors to frontier reasoning models — the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.
   icon: 🧠
   timeline: 2013 – 2025
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations
@@ -547,6 +553,12 @@ roadmaps:
   description: From hand-engineered convnets on MNIST to general-purpose vision foundation models — the network designs, the loss functions, and the diffusion processes that built modern visual AI.
   icon: 👁️
   timeline: 1998 – 2023
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations
@@ -1008,6 +1020,12 @@ roadmaps:
   description: From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning — the policies, values, and self-play recipes that built modern decision-making systems.
   icon: 🎯
   timeline: 1957 – 2024
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations
@@ -1404,6 +1422,12 @@ roadmaps:
   description: From Lamport clocks to globally consistent transactions — the consensus protocols, storage architectures, and coordination primitives that make the cloud actually work.
   icon: ⚡
   timeline: 1978 – 2022
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations
@@ -1781,6 +1805,12 @@ roadmaps:
   description: From random-walk embeddings to molecular structure prediction — how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.
   icon: 🕸️
   timeline: 2013 – 2024
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Node embeddings
@@ -2116,6 +2146,12 @@ roadmaps:
   description: From the relational model to learned indexes — the data structures, transaction protocols, and storage architectures that organise the world's information.
   icon: 🗄️
   timeline: 1970 – 2024
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations
@@ -2465,6 +2501,12 @@ roadmaps:
   description: From Shannon's information-theoretic secrecy to post-quantum lattices — the mathematical primitives, security definitions, and protocols that secure modern systems.
   icon: 🔐
   timeline: 1948 – 2023
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations
@@ -2794,6 +2836,12 @@ roadmaps:
   description: From tf-idf to neural retrievers — how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.
   icon: 🔎
   timeline: 1972 – 2024
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Classical IR
@@ -3118,6 +3166,12 @@ roadmaps:
   description: From the von Neumann report to AI accelerators and side-channel attacks — the design choices, performance walls, and security boundaries shaping what software actually runs on.
   icon: 🖥️
   timeline: 1945 – 2023
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations
@@ -3443,6 +3497,12 @@ roadmaps:
   description: From dynamic-programming alignment to AlphaFold and protein design — how algorithms went from finding motifs in DNA to predicting and engineering biological structure.
   icon: 🧬
   timeline: 1970 – 2024
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Sequence alignment
@@ -3739,6 +3799,12 @@ roadmaps:
   description: From Turing's computable numbers to verified compilers and dependent types — the type theories, semantics, and verification techniques that decide what counts as a correct program.
   icon: 🧩
   timeline: 1936 – 2023
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations of computation
@@ -4038,6 +4104,12 @@ roadmaps:
   description: From mixed-precision arithmetic to trillion-parameter training runs and paged KV caches — the frameworks, parallelism strategies, and serving engines that turn models into products.
   icon: ⚙️
   timeline: 2016 – 2023
+  last_reviewed: '2026-09-17'
+  reviewed_by:
+    name: Achal Jain
+    url: https://github.com/Achal13jain
+  subject_reviewer:
+    status: seeking
   levels:
   - n: 0
     name: Foundations

@@ -46,6 +46,15 @@ Links should point to an open primary source whenever possible: arXiv, an author
 - Substantial roadmap changes should explain what moved and why in the pull request.
 - Review status and meaningful content changes belong in [CHANGELOG.md](CHANGELOG.md).
 
+Each roadmap publishes two distinct kinds of review provenance:
+
+- **Maintainer review** records who last checked the roadmap's structure, sources, wording, and generated presentation, with an exact date in `papers.yml`.
+- **Independent subject review** records a named reviewer with relevant field knowledge, a public professional profile, and an affiliation when applicable.
+
+A maintainer review is not presented as independent expert endorsement. Until a qualified subject reviewer completes a review and agrees to public attribution, the roadmap page says **Reviewer sought**. Subject reviewers check conceptual sequence, prerequisites, bibliographic facts, broad claims, and specific omissions; they are not expected to expand the bibliography indiscriminately.
+
+Reviewers must disclose authorship or close involvement with listed or proposed papers. A maintainer still reviews and merges every resulting change.
+
 ## Conflicts and attribution
 
 Contributors should disclose close involvement with a proposed paper. Self-authored work is allowed, but it receives the same relevance and sequencing review as every other submission.

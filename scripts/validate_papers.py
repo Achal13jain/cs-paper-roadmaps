@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import sys
+from datetime import date
 from pathlib import Path
 
 import yaml
@@ -26,7 +27,17 @@ SCHEMA = {
             "minItems": 1,
             "items": {
                 "type": "object",
-                "required": ["id", "title", "description", "timeline", "levels", "papers"],
+                "required": [
+                    "id",
+                    "title",
+                    "description",
+                    "timeline",
+                    "last_reviewed",
+                    "reviewed_by",
+                    "subject_reviewer",
+                    "levels",
+                    "papers",
+                ],
                 "additionalProperties": False,
                 "properties": {
                     "id": {"type": "string", "minLength": 1, "pattern": r"^[a-z0-9]+(?:-[a-z0-9]+)*$"},
@@ -34,6 +45,37 @@ SCHEMA = {
                     "description": {"type": "string"},
                     "icon": {"type": "string"},
                     "timeline": {"type": "string"},
+                    "last_reviewed": {
+                        "type": "string",
+                        "format": "date",
+                        "pattern": r"^\d{4}-\d{2}-\d{2}$",
+                    },
+                    "reviewed_by": {
+                        "type": "object",
+                        "required": ["name", "url"],
+                        "additionalProperties": False,
+                        "properties": {
+                            "name": {"type": "string", "minLength": 1},
+                            "url": {"type": "string", "pattern": r"^https://"},
+                        },
+                    },
+                    "subject_reviewer": {
+                        "type": "object",
+                        "required": ["status"],
+                        "additionalProperties": False,
+                        "properties": {
+                            "status": {"enum": ["seeking", "confirmed"]},
+                            "name": {"type": "string", "minLength": 1},
+                            "affiliation": {"type": "string", "minLength": 1},
+                            "url": {"type": "string", "pattern": r"^https://"},
+                        },
+                        "allOf": [
+                            {
+                                "if": {"properties": {"status": {"const": "confirmed"}}},
+                                "then": {"required": ["name", "url"]},
+                            }
+                        ],
+                    },
                     "levels": {
                         "type": "array",
                         "minItems": 1,
@@ -120,6 +162,13 @@ def validate_custom_rules(data: dict) -> list[str]:
         if roadmap_id in roadmap_ids:
             errors.append(f"Duplicate roadmap id: {roadmap_id}")
         roadmap_ids.add(roadmap_id)
+
+        try:
+            reviewed_on = date.fromisoformat(roadmap.get("last_reviewed", ""))
+            if reviewed_on > date.today():
+                errors.append(f"{roadmap_id}: last_reviewed cannot be in the future")
+        except (TypeError, ValueError):
+            errors.append(f"{roadmap_id}: last_reviewed must be a real ISO date (YYYY-MM-DD)")
 
         level_list = [level.get("n") for level in roadmap.get("levels", []) if "n" in level]
         level_numbers = set(level_list)

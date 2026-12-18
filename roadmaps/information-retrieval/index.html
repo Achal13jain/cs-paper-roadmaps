@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Information Retrieval", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/information-retrieval/"}]}, {"@type": "ItemList", "name": "Information Retrieval paper roadmap", "description": "From tf-idf to neural retrievers — how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.", "numberOfItems": 22, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A Statistical Interpretation of Term Specificity and its Application in Retrieval", "url": "https://www.staff.city.ac.uk/~sb317/papers/sparck_jones_72.pdf"}, {"@type": "ListItem", "position": 2, "name": "A Vector Space Model for Automatic Indexing", "url": "https://dl.acm.org/doi/10.1145/361219.361220"}, {"@type": "ListItem", "position": 3, "name": "Relevance Weighting of Search Terms", "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/asi.4630270302"}, {"@type": "ListItem", "position": 4, "name": "Indexing by Latent Semantic Analysis (LSI)", "url": "https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf"}, {"@type": "ListItem", "position": 5, "name": "Okapi at TREC-3 (BM25)", "url": "https://trec.nist.gov/pubs/trec3/papers/city.ps.gz"}, {"@type": "ListItem", "position": 6, "name": "A Language Modeling Approach to Information Retrieval", "url": "https://ciir-publications.cs.umass.edu/getpdf.php?id=82"}, {"@type": "ListItem", "position": 7, "name": "The Anatomy of a Large-Scale Hypertextual Web Search Engine (Google)", "url": "http://infolab.stanford.edu/pub/papers/google.pdf"}, {"@type": "ListItem", "position": 8, "name": "The PageRank Citation Ranking: Bringing Order to the Web", "url": "http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf"}, {"@type": "ListItem", "position": 9, "name": "Authoritative Sources in a Hyperlinked Environment (HITS)", "url": "https://www.cs.cornell.edu/home/kleinber/auth.pdf"}, {"@type": "ListItem", "position": 10, "name": "Learning to Rank using Gradient Descent (RankNet)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf"}, {"@type": "ListItem", "position": 11, "name": "From RankNet to LambdaRank to LambdaMART: An Overview", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf"}, {"@type": "ListItem", "position": 12, "name": "Learning Deep Structured Semantic Models (DSSM)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/cikm2013_DSSM_fullversion.pdf"}, {"@type": "ListItem", "position": 13, "name": "A Deep Relevance Matching Model for Ad-hoc Retrieval (DRMM)", "url": "https://arxiv.org/abs/1711.08611"}, {"@type": "ListItem", "position": 14, "name": "Passage Re-ranking with BERT", "url": "https://arxiv.org/abs/1901.04085"}, {"@type": "ListItem", "position": 15, "name": "Dense Passage Retrieval for Open-Domain Question Answering (DPR)", "url": "https://arxiv.org/abs/2004.04906"}, {"@type": "ListItem", "position": 16, "name": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction", "url": "https://arxiv.org/abs/2004.12832"}, {"@type": "ListItem", "position": 17, "name": "SPLADE: Sparse Lexical and Expansion Model for First-Stage Ranking", "url": "https://arxiv.org/abs/2107.05720"}, {"@type": "ListItem", "position": 18, "name": "Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs", "url": "https://arxiv.org/abs/1603.09320"}, {"@type": "ListItem", "position": 19, "name": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models", "url": "https://arxiv.org/abs/2104.08663"}, {"@type": "ListItem", "position": 20, "name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)", "url": "https://arxiv.org/abs/2005.11401"}, {"@type": "ListItem", "position": 21, "name": "Transformer Memory as a Differentiable Search Index (DSI)", "url": "https://arxiv.org/abs/2202.06991"}, {"@type": "ListItem", "position": 22, "name": "Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)", "url": "https://arxiv.org/abs/2212.03533"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Information Retrieval", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/information-retrieval/"}]}, {"@type": "ItemList", "name": "Information Retrieval paper roadmap", "description": "From tf-idf to neural retrievers — how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 22, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A Statistical Interpretation of Term Specificity and its Application in Retrieval", "url": "https://www.staff.city.ac.uk/~sb317/papers/sparck_jones_72.pdf"}, {"@type": "ListItem", "position": 2, "name": "A Vector Space Model for Automatic Indexing", "url": "https://dl.acm.org/doi/10.1145/361219.361220"}, {"@type": "ListItem", "position": 3, "name": "Relevance Weighting of Search Terms", "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/asi.4630270302"}, {"@type": "ListItem", "position": 4, "name": "Indexing by Latent Semantic Analysis (LSI)", "url": "https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf"}, {"@type": "ListItem", "position": 5, "name": "Okapi at TREC-3 (BM25)", "url": "https://trec.nist.gov/pubs/trec3/papers/city.ps.gz"}, {"@type": "ListItem", "position": 6, "name": "A Language Modeling Approach to Information Retrieval", "url": "https://ciir-publications.cs.umass.edu/getpdf.php?id=82"}, {"@type": "ListItem", "position": 7, "name": "The Anatomy of a Large-Scale Hypertextual Web Search Engine (Google)", "url": "http://infolab.stanford.edu/pub/papers/google.pdf"}, {"@type": "ListItem", "position": 8, "name": "The PageRank Citation Ranking: Bringing Order to the Web", "url": "http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf"}, {"@type": "ListItem", "position": 9, "name": "Authoritative Sources in a Hyperlinked Environment (HITS)", "url": "https://www.cs.cornell.edu/home/kleinber/auth.pdf"}, {"@type": "ListItem", "position": 10, "name": "Learning to Rank using Gradient Descent (RankNet)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf"}, {"@type": "ListItem", "position": 11, "name": "From RankNet to LambdaRank to LambdaMART: An Overview", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf"}, {"@type": "ListItem", "position": 12, "name": "Learning Deep Structured Semantic Models (DSSM)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/cikm2013_DSSM_fullversion.pdf"}, {"@type": "ListItem", "position": 13, "name": "A Deep Relevance Matching Model for Ad-hoc Retrieval (DRMM)", "url": "https://arxiv.org/abs/1711.08611"}, {"@type": "ListItem", "position": 14, "name": "Passage Re-ranking with BERT", "url": "https://arxiv.org/abs/1901.04085"}, {"@type": "ListItem", "position": 15, "name": "Dense Passage Retrieval for Open-Domain Question Answering (DPR)", "url": "https://arxiv.org/abs/2004.04906"}, {"@type": "ListItem", "position": 16, "name": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction", "url": "https://arxiv.org/abs/2004.12832"}, {"@type": "ListItem", "position": 17, "name": "SPLADE: Sparse Lexical and Expansion Model for First-Stage Ranking", "url": "https://arxiv.org/abs/2107.05720"}, {"@type": "ListItem", "position": 18, "name": "Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs", "url": "https://arxiv.org/abs/1603.09320"}, {"@type": "ListItem", "position": 19, "name": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models", "url": "https://arxiv.org/abs/2104.08663"}, {"@type": "ListItem", "position": 20, "name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)", "url": "https://arxiv.org/abs/2005.11401"}, {"@type": "ListItem", "position": 21, "name": "Transformer Memory as a Differentiable Search Index (DSI)", "url": "https://arxiv.org/abs/2202.06991"}, {"@type": "ListItem", "position": 22, "name": "Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)", "url": "https://arxiv.org/abs/2212.03533"}]}]}</script>
 </head>
 <body data-roadmap="information-retrieval">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>6</b> levels</span>
     <span>Included papers <b>1972 – 2024</b></span>
     <span>MVRP <b>6</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 22</strong> papers read. Progress stays in this browser.</div>
@@ -172,13 +185,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-15">Dense Passage Retrieval for Open-Domain Question Answering (DPR)</a></li>
 <li><a href="#paper-18">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 22 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 22 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Classical IR</span>
@@ -198,8 +212,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic statistics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>How specific a term is matters at least as much as how often it appears.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.staff.city.ac.uk/~sb317/papers/sparck_jones_72.pdf" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="A Statistical Interpretation of Term Specificity and its Application in Retrieval">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.staff.city.ac.uk/~sb317/papers/sparck_jones_72.pdf" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="A Statistical Interpretation of Term Specificity and its Application in Retrieval">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Statistical+Interpretation+of+Term+Specificity+and+its+Application+in+Retrieval&amp;paper=A+Statistical+Interpretation+of+Term+Specificity+and+its+Application+in+Retrieval+%28Information+Retrieval+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark A Statistical Interpretation of Term Specificity and its Application in Retrieval as read"> Mark as read
@@ -221,8 +238,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Linear algebra, basic NLP</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Documents are points in space; relevance is geometry.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://dl.acm.org/doi/10.1145/361219.361220" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="A Vector Space Model for Automatic Indexing">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://dl.acm.org/doi/10.1145/361219.361220" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="A Vector Space Model for Automatic Indexing">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Vector+Space+Model+for+Automatic+Indexing&amp;paper=A+Vector+Space+Model+for+Automatic+Indexing+%28Information+Retrieval+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark A Vector Space Model for Automatic Indexing as read"> Mark as read
@@ -244,8 +264,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>tf-idf, probability theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Optimal weighting falls out of treating relevance as a probability.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/asi.4630270302" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="Relevance Weighting of Search Terms">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://onlinelibrary.wiley.com/doi/abs/10.1002/asi.4630270302" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="Relevance Weighting of Search Terms">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Relevance+Weighting+of+Search+Terms&amp;paper=Relevance+Weighting+of+Search+Terms+%28Information+Retrieval+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark Relevance Weighting of Search Terms as read"> Mark as read
@@ -273,8 +296,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Vector space model, SVD</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Retrieval can happen in a low-dimensional latent space, not the original term space.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="Indexing by Latent Semantic Analysis (LSI)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="Indexing by Latent Semantic Analysis (LSI)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Indexing+by+Latent+Semantic+Analysis+%28LSI%29&amp;paper=Indexing+by+Latent+Semantic+Analysis+%28LSI%29+%28Information+Retrieval+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark Indexing by Latent Semantic Analysis (LSI) as read"> Mark as read
@@ -296,8 +322,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Probabilistic relevance</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A small handful of well-chosen heuristics gives a baseline that&#x27;s remarkably hard to beat.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://trec.nist.gov/pubs/trec3/papers/city.ps.gz" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Okapi at TREC-3 (BM25)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://trec.nist.gov/pubs/trec3/papers/city.ps.gz" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Okapi at TREC-3 (BM25)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Okapi+at+TREC-3+%28BM25%29&amp;paper=Okapi+at+TREC-3+%28BM25%29+%28Information+Retrieval+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Okapi at TREC-3 (BM25) as read"> Mark as read
@@ -319,8 +348,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Probability, language modeling basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Documents that &quot;could have generated&quot; the query are the relevant ones.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://ciir-publications.cs.umass.edu/getpdf.php?id=82" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="A Language Modeling Approach to Information Retrieval">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://ciir-publications.cs.umass.edu/getpdf.php?id=82" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="A Language Modeling Approach to Information Retrieval">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Language+Modeling+Approach+to+Information+Retrieval&amp;paper=A+Language+Modeling+Approach+to+Information+Retrieval+%28Information+Retrieval+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark A Language Modeling Approach to Information Retrieval as read"> Mark as read
@@ -348,8 +380,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Vector space model, basic graph theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Web search needs both content signals and link signals; one isn&#x27;t enough.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="http://infolab.stanford.edu/pub/papers/google.pdf" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="The Anatomy of a Large-Scale Hypertextual Web Search Engine (Google)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="http://infolab.stanford.edu/pub/papers/google.pdf" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="The Anatomy of a Large-Scale Hypertextual Web Search Engine (Google)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Anatomy+of+a+Large-Scale+Hypertextual+Web+Search+Engine+%28Google%29&amp;paper=The+Anatomy+of+a+Large-Scale+Hypertextual+Web+Search+Engine+%28Google%29+%28Information+Retrieval+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark The Anatomy of a Large-Scale Hypertextual Web Search Engine (Google) as read"> Mark as read
@@ -371,8 +406,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Linear algebra, Markov chains</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A page&#x27;s importance is recursively the importance of pages that link to it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="The PageRank Citation Ranking: Bringing Order to the Web">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="The PageRank Citation Ranking: Bringing Order to the Web">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+PageRank+Citation+Ranking%3A+Bringing+Order+to+the+Web&amp;paper=The+PageRank+Citation+Ranking%3A+Bringing+Order+to+the+Web+%28Information+Retrieval+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark The PageRank Citation Ranking: Bringing Order to the Web as read"> Mark as read
@@ -394,8 +432,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>PageRank, eigenvectors</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Authority and hub-ness are dual concepts that emerge from link structure.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.cornell.edu/home/kleinber/auth.pdf" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="Authoritative Sources in a Hyperlinked Environment (HITS)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.cornell.edu/home/kleinber/auth.pdf" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="Authoritative Sources in a Hyperlinked Environment (HITS)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Authoritative+Sources+in+a+Hyperlinked+Environment+%28HITS%29&amp;paper=Authoritative+Sources+in+a+Hyperlinked+Environment+%28HITS%29+%28Information+Retrieval+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark Authoritative Sources in a Hyperlinked Environment (HITS) as read"> Mark as read
@@ -423,8 +464,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Neural network basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Treat ranking as a pairwise classification problem and you can learn it with gradient descent.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Learning to Rank using Gradient Descent (RankNet)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Learning to Rank using Gradient Descent (RankNet)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Learning+to+Rank+using+Gradient+Descent+%28RankNet%29&amp;paper=Learning+to+Rank+using+Gradient+Descent+%28RankNet%29+%28Information+Retrieval+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Learning to Rank using Gradient Descent (RankNet) as read"> Mark as read
@@ -446,8 +490,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>RankNet, gradient boosting</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A principled non-smooth IR metric becomes trainable through pairwise lambda gradients.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="From RankNet to LambdaRank to LambdaMART: An Overview">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="From RankNet to LambdaRank to LambdaMART: An Overview">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+From+RankNet+to+LambdaRank+to+LambdaMART%3A+An+Overview&amp;paper=From+RankNet+to+LambdaRank+to+LambdaMART%3A+An+Overview+%28Information+Retrieval+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark From RankNet to LambdaRank to LambdaMART: An Overview as read"> Mark as read
@@ -475,8 +522,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Neural networks, vector space model</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Even small dense networks beat lexical retrieval when trained on click data.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/cikm2013_DSSM_fullversion.pdf" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="Learning Deep Structured Semantic Models (DSSM)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/cikm2013_DSSM_fullversion.pdf" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="Learning Deep Structured Semantic Models (DSSM)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Learning+Deep+Structured+Semantic+Models+%28DSSM%29&amp;paper=Learning+Deep+Structured+Semantic+Models+%28DSSM%29+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark Learning Deep Structured Semantic Models (DSSM) as read"> Mark as read
@@ -498,8 +548,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DSSM, basic IR</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Strong neural retrievers must combine semantic and exact-match signals, not just one.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1711.08611" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="A Deep Relevance Matching Model for Ad-hoc Retrieval (DRMM)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1711.08611" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="A Deep Relevance Matching Model for Ad-hoc Retrieval (DRMM)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Deep+Relevance+Matching+Model+for+Ad-hoc+Retrieval+%28DRMM%29&amp;paper=A+Deep+Relevance+Matching+Model+for+Ad-hoc+Retrieval+%28DRMM%29+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark A Deep Relevance Matching Model for Ad-hoc Retrieval (DRMM) as read"> Mark as read
@@ -521,8 +574,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BERT, basic IR metrics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Cross-encoders trivially beat lexical baselines for re-ranking.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="Passage Re-ranking with BERT">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1901.04085" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="Passage Re-ranking with BERT">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Passage+Re-ranking+with+BERT&amp;paper=Passage+Re-ranking+with+BERT+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark Passage Re-ranking with BERT as read"> Mark as read
@@ -544,8 +600,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BERT, contrastive learning</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A dual encoder + contrastive loss gives you a strong, scalable dense retriever.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="Dense Passage Retrieval for Open-Domain Question Answering (DPR)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="Dense Passage Retrieval for Open-Domain Question Answering (DPR)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Dense+Passage+Retrieval+for+Open-Domain+Question+Answering+%28DPR%29&amp;paper=Dense+Passage+Retrieval+for+Open-Domain+Question+Answering+%28DPR%29+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark Dense Passage Retrieval for Open-Domain Question Answering (DPR) as read"> Mark as read
@@ -567,8 +626,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BERT, DPR</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Late, fine-grained token-level interaction is much cheaper than full cross-attention.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2004.12832" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2004.12832" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+ColBERT%3A+Efficient+and+Effective+Passage+Search+via+Contextualized+Late+Interaction&amp;paper=ColBERT%3A+Efficient+and+Effective+Passage+Search+via+Contextualized+Late+Interaction+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction as read"> Mark as read
@@ -590,8 +652,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BM25, BERT</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can stay on inverted indexes and still get most of the neural-IR benefit.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2107.05720" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="SPLADE: Sparse Lexical and Expansion Model for First-Stage Ranking">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2107.05720" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="SPLADE: Sparse Lexical and Expansion Model for First-Stage Ranking">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+SPLADE%3A+Sparse+Lexical+and+Expansion+Model+for+First-Stage+Ranking&amp;paper=SPLADE%3A+Sparse+Lexical+and+Expansion+Model+for+First-Stage+Ranking+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark SPLADE: Sparse Lexical and Expansion Model for First-Stage Ranking as read"> Mark as read
@@ -613,8 +678,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Vector space model, basic graph algorithms</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A hierarchy of long- and short-range links makes greedy graph search fast and accurate.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener"
-        data-paper-id="21" data-paper-title="Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1603.09320" target="_blank" rel="noopener"
+          data-paper-id="21" data-paper-title="Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Efficient+and+Robust+Approximate+Nearest+Neighbor+Search+Using+HNSW+Graphs&amp;paper=Efficient+and+Robust+Approximate+Nearest+Neighbor+Search+Using+HNSW+Graphs+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="21"
           aria-label="Mark Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs as read"> Mark as read
@@ -636,8 +704,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BM25, DPR</p></div>
     <div class="p-field"><b>Key takeaway</b><p>In-domain wins don&#x27;t transfer; evaluate retrieval zero-shot before believing it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2104.08663" target="_blank" rel="noopener"
-        data-paper-id="22" data-paper-title="BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2104.08663" target="_blank" rel="noopener"
+          data-paper-id="22" data-paper-title="BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+BEIR%3A+A+Heterogeneous+Benchmark+for+Zero-shot+Evaluation+of+Information+Retrieval+Models&amp;paper=BEIR%3A+A+Heterogeneous+Benchmark+for+Zero-shot+Evaluation+of+Information+Retrieval+Models+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="22"
           aria-label="Mark BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models as read"> Mark as read
@@ -665,8 +736,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BERT, DPR</p></div>
     <div class="p-field"><b>Key takeaway</b><p>External memory beats trying to cram every fact into model weights.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Retrieval-Augmented+Generation+for+Knowledge-Intensive+NLP+Tasks+%28RAG%29&amp;paper=Retrieval-Augmented+Generation+for+Knowledge-Intensive+NLP+Tasks+%28RAG%29+%28Information+Retrieval+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG) as read"> Mark as read
@@ -688,8 +762,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BERT, T5</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A model can memorise an entire corpus into its weights and still retrieve from it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2202.06991" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="Transformer Memory as a Differentiable Search Index (DSI)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2202.06991" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="Transformer Memory as a Differentiable Search Index (DSI)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Transformer+Memory+as+a+Differentiable+Search+Index+%28DSI%29&amp;paper=Transformer+Memory+as+a+Differentiable+Search+Index+%28DSI%29+%28Information+Retrieval+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark Transformer Memory as a Differentiable Search Index (DSI) as read"> Mark as read
@@ -711,8 +788,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DPR, contrastive learning</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Carefully-mined weak supervision is enough to train a top-tier general embedding model.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2212.03533" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2212.03533" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Text+Embeddings+by+Weakly-Supervised+Contrastive+Pre-training+%28E5%29&amp;paper=Text+Embeddings+by+Weakly-Supervised+Contrastive+Pre-training+%28E5%29+%28Information+Retrieval+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5) as read"> Mark as read
@@ -721,6 +801,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Information+Retrieval&amp;roadmap=Information+Retrieval">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Information+Retrieval+%E2%80%94+&amp;roadmap=Information+Retrieval"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Information+Retrieval+%E2%80%94+ordering&amp;roadmap=Information+Retrieval&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Information+Retrieval+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Information+Retrieval%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../cryptography/"><span class="dir">← Previous roadmap</span>Cryptography</a>
     <a href="../computer-architecture/"><span class="dir">Next roadmap →</span>Computer Architecture</a>

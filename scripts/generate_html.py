@@ -12,7 +12,10 @@ import html
 import json
 import os
 import sys
+from calendar import month_name
+from datetime import date
 from pathlib import Path
+from urllib.parse import urlencode
 
 import yaml
 
@@ -34,6 +37,18 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
 e = html.escape
+
+
+def issue_url(template: str, title: str, **fields: str) -> str:
+    """Build a GitHub issue-form URL with stable, pre-filled context."""
+    params = {"template": template, "title": title}
+    params.update({key: value for key, value in fields.items() if value})
+    return f"{REPO_URL}/issues/new?{urlencode(params)}"
+
+
+def review_month(value: str) -> str:
+    reviewed_on = date.fromisoformat(value)
+    return f"{month_name[reviewed_on.month]} {reviewed_on.year}"
 
 
 # ----------------------------------------------------------------------------
@@ -185,9 +200,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -231,6 +254,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -251,12 +275,14 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 """
 
 FILTER_JS = """
@@ -323,10 +349,15 @@ track('roadmap_view',{paper_count:cards.length});
 """
 
 
-def paper_card(p: dict) -> str:
+def paper_card(p: dict, roadmap_title: str) -> str:
     prereqs = ", ".join(p.get("prerequisites", []))
     inst = f" · {e(p['institution'])}" if p.get("institution") else ""
     mvrp = p.get("minimum_viable_path")
+    report_url = issue_url(
+        "correction.yml",
+        f"[Correction] {p['title']}",
+        paper=f"{p['title']} ({roadmap_title} roadmap, Level {p['level']})",
+    )
     search_text = e(
         f"{p['title']} {p.get('authors','')} {p.get('institution','')} "
         f"{p.get('tldr','')} {p.get('key_takeaway','')}".lower()
@@ -345,8 +376,11 @@ def paper_card(p: dict) -> str:
     {f'<div class="p-field"><b>Prerequisites</b><p>{e(prereqs)}</p></div>' if prereqs else ''}
     <div class="p-field"><b>Key takeaway</b><p>{e(p.get('key_takeaway',''))}</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="{e(p.get('link',''))}" target="_blank" rel="noopener"
-        data-paper-id="{p['id']}" data-paper-title="{e(p['title'])}">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="{e(p.get('link',''))}" target="_blank" rel="noopener"
+          data-paper-id="{p['id']}" data-paper-title="{e(p['title'])}">Read the paper</a>
+        <a class="p-report" href="{e(report_url)}">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="{p['id']}"
           aria-label="Mark {e(p['title'])} as read"> Mark as read
@@ -369,7 +403,7 @@ def roadmap_page(r: dict, prev_r: dict, next_r: dict, roadmap_count: int) -> str
     for n in sorted(by_level):
         lv = levels.get(n, {})
         tag = f'<span class="level-tag">{e(lv["tagline"])}</span>' if lv.get("tagline") else ""
-        cards = "\n".join(paper_card(p) for p in by_level[n])
+        cards = "\n".join(paper_card(p, r["title"]) for p in by_level[n])
         level_blocks.append(
             f"""<section class="level-block" id="level-{n}">
   <div class="level-head">
@@ -393,6 +427,43 @@ def roadmap_page(r: dict, prev_r: dict, next_r: dict, roadmap_count: int) -> str
     The {len(mvrp)} papers that give you most of the field's mental model, in reading order.</p>
   <ol>{items}</ol>
 </div>"""
+
+    reviewed_by = r["reviewed_by"]
+    subject_reviewer = r["subject_reviewer"]
+    volunteer_url = issue_url(
+        "subject-review.yml",
+        f"[Subject Review] {r['title']}",
+        roadmap=r["title"],
+    )
+    if subject_reviewer["status"] == "confirmed":
+        affiliation = subject_reviewer.get("affiliation")
+        affiliation_html = f"<span>{e(affiliation)}</span>" if affiliation else ""
+        subject_html = (
+            f'<a href="{e(subject_reviewer["url"])}">{e(subject_reviewer["name"])}</a>'
+            f"{affiliation_html}"
+        )
+    else:
+        subject_html = (
+            f'<span class="review-open">Reviewer sought</span>'
+            f'<a class="review-small-link" href="{e(volunteer_url)}">Volunteer for this field</a>'
+        )
+
+    missing_paper_url = issue_url(
+        "suggest-paper.yml",
+        f"[Paper Suggestion] {r['title']} — ",
+        roadmap=r["title"],
+    )
+    ordering_url = issue_url(
+        "roadmap-review.yml",
+        f"[Roadmap Review] {r['title']} — ordering",
+        roadmap=r["title"],
+        problem="I disagree with the ordering around: ",
+    )
+    correction_url = issue_url(
+        "correction.yml",
+        f"[Correction] {r['title']} roadmap — ",
+        paper=f"Roadmap-level issue ({r['title']})",
+    )
 
     def pager_link(rm, direction):
         if not rm:
@@ -431,6 +502,12 @@ def roadmap_page(r: dict, prev_r: dict, next_r: dict, roadmap_count: int) -> str
                     "@type": "ItemList",
                     "name": f"{r['title']} paper roadmap",
                     "description": r.get("description", ""),
+                    "dateModified": r["last_reviewed"],
+                    "editor": {
+                        "@type": "Person",
+                        "name": reviewed_by["name"],
+                        "url": reviewed_by["url"],
+                    },
                     "numberOfItems": len(papers),
                     "itemListElement": [
                         {
@@ -500,6 +577,8 @@ gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true
     <span><b>{len(by_level)}</b> levels</span>
     <span>Included papers <b>{e(r.get('timeline',''))}</b></span>
     <span>MVRP <b>{len(mvrp)}</b> papers</span>
+    <span>Reviewed <b>{e(review_month(r['last_reviewed']))}</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of {len(papers)}</strong> papers read. Progress stays in this browser.</div>
@@ -507,13 +586,35 @@ gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true
     <progress id="progress-bar" max="{len(papers)}" value="0" aria-label="Reading progress"></progress>
   </div>
   {mvrp_html}
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter {len(papers)} papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter {len(papers)} papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    {''.join(level_blocks)}
   </div>
-  {''.join(level_blocks)}
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="{e(r['last_reviewed'])}">{e(review_month(r['last_reviewed']))}</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="{e(reviewed_by['url'])}">{e(reviewed_by['name'])}</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd>{subject_html}</dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="{e(missing_paper_url)}"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span>{ARROW_ICON}</a>
+        <a href="{e(ordering_url)}"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span>{ARROW_ICON}</a>
+        <a href="{e(correction_url)}"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span>{ARROW_ICON}</a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     {pager_link(prev_r, '← Previous roadmap')}
     {pager_link(next_r, 'Next roadmap →')}

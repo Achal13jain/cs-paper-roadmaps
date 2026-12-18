@@ -52,12 +52,29 @@ If accepted, add a new top-level entry under `roadmaps:` in `papers.yml`. A new 
 - `description`
 - `icon`
 - `timeline`
+- `last_reviewed` as an ISO date (`YYYY-MM-DD`)
+- a linked `reviewed_by` maintainer record
+- a `subject_reviewer` status or confirmed reviewer record
 - `levels`
 - at least 5 seed papers
 
+## How to Review an Existing Roadmap
+
+Use the **Volunteer as a subject reviewer** issue form and choose one bounded roadmap. Include a university page, GitHub account, ORCID record, or professional profile that demonstrates relevant subject knowledge.
+
+A subject review should:
+
+- Check the conceptual sequence and prerequisites.
+- Verify bibliographic facts and broad technical or historical claims against primary sources.
+- Identify a missing paper only when its absence creates a specific conceptual gap.
+- Use original wording rather than copied abstracts.
+- Disclose authorship or close involvement with any paper under discussion.
+
+The maintainer reviews proposed changes before merge. Reviewer attribution is added only after the review is complete and the reviewer agrees to have their name, affiliation, and profile shown publicly.
+
 ## Paper Quality Guidelines
 
-- The paper must be peer-reviewed or have 100+ citations on Google Scholar.
+- Prefer primary research papers or authoritative open technical reports whose role in the learning sequence can be explained specifically.
 - The link must be arXiv, OpenReview, an author's page, a conference archive, or another open-access source. Never link to a paywall.
 - TL;DR text must be your own words, not the abstract.
 - The paper should fill a real gap in the sequence.

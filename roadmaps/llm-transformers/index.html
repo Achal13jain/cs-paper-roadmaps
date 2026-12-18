@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "LLMs & Transformers", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/llm-transformers/"}]}, {"@type": "ItemList", "name": "LLMs & Transformers paper roadmap", "description": "From the first dense word vectors to frontier reasoning models — the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.", "numberOfItems": 37, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Efficient Estimation of Word Representations in Vector Space (Word2Vec)", "url": "https://arxiv.org/abs/1301.3781"}, {"@type": "ListItem", "position": 2, "name": "GloVe: Global Vectors for Word Representation", "url": "https://nlp.stanford.edu/pubs/glove.pdf"}, {"@type": "ListItem", "position": 3, "name": "Sequence to Sequence Learning with Neural Networks", "url": "https://arxiv.org/abs/1409.3215"}, {"@type": "ListItem", "position": 4, "name": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762"}, {"@type": "ListItem", "position": 5, "name": "Deep Contextualized Word Representations (ELMo)", "url": "https://arxiv.org/abs/1802.05365"}, {"@type": "ListItem", "position": 6, "name": "Improving Language Understanding by Generative Pre-Training (GPT-1)", "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"}, {"@type": "ListItem", "position": 7, "name": "BERT: Pre-training of Deep Bidirectional Transformers", "url": "https://arxiv.org/abs/1810.04805"}, {"@type": "ListItem", "position": 8, "name": "Language Models are Unsupervised Multitask Learners (GPT-2)", "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"}, {"@type": "ListItem", "position": 9, "name": "RoBERTa: A Robustly Optimized BERT Pretraining Approach", "url": "https://arxiv.org/abs/1907.11692"}, {"@type": "ListItem", "position": 10, "name": "Language Models are Few-Shot Learners (GPT-3)", "url": "https://arxiv.org/abs/2005.14165"}, {"@type": "ListItem", "position": 11, "name": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5)", "url": "https://arxiv.org/abs/1910.10683"}, {"@type": "ListItem", "position": 12, "name": "Scaling Laws for Neural Language Models", "url": "https://arxiv.org/abs/2001.08361"}, {"@type": "ListItem", "position": 13, "name": "Training Compute-Optimal Large Language Models (Chinchilla)", "url": "https://arxiv.org/abs/2203.15556"}, {"@type": "ListItem", "position": 14, "name": "PaLM: Scaling Language Modeling with Pathways", "url": "https://arxiv.org/abs/2204.02311"}, {"@type": "ListItem", "position": 15, "name": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity", "url": "https://arxiv.org/abs/2101.03961"}, {"@type": "ListItem", "position": 16, "name": "Emergent Abilities of Large Language Models", "url": "https://arxiv.org/abs/2206.07682"}, {"@type": "ListItem", "position": 17, "name": "GPT-4 Technical Report", "url": "https://arxiv.org/abs/2303.08774"}, {"@type": "ListItem", "position": 18, "name": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)", "url": "https://arxiv.org/abs/2203.02155"}, {"@type": "ListItem", "position": 19, "name": "Constitutional AI: Harmlessness from AI Feedback", "url": "https://arxiv.org/abs/2212.08073"}, {"@type": "ListItem", "position": 20, "name": "Direct Preference Optimization (DPO)", "url": "https://arxiv.org/abs/2305.18290"}, {"@type": "ListItem", "position": 21, "name": "LLaMA: Open and Efficient Foundation Language Models", "url": "https://arxiv.org/abs/2302.13971"}, {"@type": "ListItem", "position": 22, "name": "Llama 2: Open Foundation and Fine-Tuned Chat Models", "url": "https://arxiv.org/abs/2307.09288"}, {"@type": "ListItem", "position": 23, "name": "Mistral 7B", "url": "https://arxiv.org/abs/2310.06825"}, {"@type": "ListItem", "position": 24, "name": "Mixtral of Experts", "url": "https://arxiv.org/abs/2401.04088"}, {"@type": "ListItem", "position": 25, "name": "DeepSeek-V3 Technical Report", "url": "https://arxiv.org/abs/2412.19437"}, {"@type": "ListItem", "position": 26, "name": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", "url": "https://arxiv.org/abs/2201.11903"}, {"@type": "ListItem", "position": 27, "name": "ReAct: Synergizing Reasoning and Acting in Language Models", "url": "https://arxiv.org/abs/2210.03629"}, {"@type": "ListItem", "position": 28, "name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)", "url": "https://arxiv.org/abs/2005.11401"}, {"@type": "ListItem", "position": 29, "name": "Self-Consistency Improves Chain of Thought Reasoning", "url": "https://arxiv.org/abs/2203.11171"}, {"@type": "ListItem", "position": 30, "name": "Toolformer: Language Models Can Teach Themselves to Use Tools", "url": "https://arxiv.org/abs/2302.04761"}, {"@type": "ListItem", "position": 31, "name": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", "url": "https://arxiv.org/abs/2305.10601"}, {"@type": "ListItem", "position": 32, "name": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "url": "https://arxiv.org/abs/2501.12948"}, {"@type": "ListItem", "position": 33, "name": "LoRA: Low-Rank Adaptation of Large Language Models", "url": "https://arxiv.org/abs/2106.09685"}, {"@type": "ListItem", "position": 34, "name": "QLoRA: Efficient Finetuning of Quantized LLMs", "url": "https://arxiv.org/abs/2305.14314"}, {"@type": "ListItem", "position": 35, "name": "FlashAttention: Fast and Memory-Efficient Exact Attention", "url": "https://arxiv.org/abs/2205.14135"}, {"@type": "ListItem", "position": 36, "name": "The Llama 3 Herd of Models", "url": "https://arxiv.org/abs/2407.21783"}, {"@type": "ListItem", "position": 37, "name": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces", "url": "https://arxiv.org/abs/2312.00752"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "LLMs & Transformers", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/llm-transformers/"}]}, {"@type": "ItemList", "name": "LLMs & Transformers paper roadmap", "description": "From the first dense word vectors to frontier reasoning models — the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 37, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Efficient Estimation of Word Representations in Vector Space (Word2Vec)", "url": "https://arxiv.org/abs/1301.3781"}, {"@type": "ListItem", "position": 2, "name": "GloVe: Global Vectors for Word Representation", "url": "https://nlp.stanford.edu/pubs/glove.pdf"}, {"@type": "ListItem", "position": 3, "name": "Sequence to Sequence Learning with Neural Networks", "url": "https://arxiv.org/abs/1409.3215"}, {"@type": "ListItem", "position": 4, "name": "Attention Is All You Need", "url": "https://arxiv.org/abs/1706.03762"}, {"@type": "ListItem", "position": 5, "name": "Deep Contextualized Word Representations (ELMo)", "url": "https://arxiv.org/abs/1802.05365"}, {"@type": "ListItem", "position": 6, "name": "Improving Language Understanding by Generative Pre-Training (GPT-1)", "url": "https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf"}, {"@type": "ListItem", "position": 7, "name": "BERT: Pre-training of Deep Bidirectional Transformers", "url": "https://arxiv.org/abs/1810.04805"}, {"@type": "ListItem", "position": 8, "name": "Language Models are Unsupervised Multitask Learners (GPT-2)", "url": "https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf"}, {"@type": "ListItem", "position": 9, "name": "RoBERTa: A Robustly Optimized BERT Pretraining Approach", "url": "https://arxiv.org/abs/1907.11692"}, {"@type": "ListItem", "position": 10, "name": "Language Models are Few-Shot Learners (GPT-3)", "url": "https://arxiv.org/abs/2005.14165"}, {"@type": "ListItem", "position": 11, "name": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5)", "url": "https://arxiv.org/abs/1910.10683"}, {"@type": "ListItem", "position": 12, "name": "Scaling Laws for Neural Language Models", "url": "https://arxiv.org/abs/2001.08361"}, {"@type": "ListItem", "position": 13, "name": "Training Compute-Optimal Large Language Models (Chinchilla)", "url": "https://arxiv.org/abs/2203.15556"}, {"@type": "ListItem", "position": 14, "name": "PaLM: Scaling Language Modeling with Pathways", "url": "https://arxiv.org/abs/2204.02311"}, {"@type": "ListItem", "position": 15, "name": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity", "url": "https://arxiv.org/abs/2101.03961"}, {"@type": "ListItem", "position": 16, "name": "Emergent Abilities of Large Language Models", "url": "https://arxiv.org/abs/2206.07682"}, {"@type": "ListItem", "position": 17, "name": "GPT-4 Technical Report", "url": "https://arxiv.org/abs/2303.08774"}, {"@type": "ListItem", "position": 18, "name": "Training Language Models to Follow Instructions with Human Feedback (InstructGPT)", "url": "https://arxiv.org/abs/2203.02155"}, {"@type": "ListItem", "position": 19, "name": "Constitutional AI: Harmlessness from AI Feedback", "url": "https://arxiv.org/abs/2212.08073"}, {"@type": "ListItem", "position": 20, "name": "Direct Preference Optimization (DPO)", "url": "https://arxiv.org/abs/2305.18290"}, {"@type": "ListItem", "position": 21, "name": "LLaMA: Open and Efficient Foundation Language Models", "url": "https://arxiv.org/abs/2302.13971"}, {"@type": "ListItem", "position": 22, "name": "Llama 2: Open Foundation and Fine-Tuned Chat Models", "url": "https://arxiv.org/abs/2307.09288"}, {"@type": "ListItem", "position": 23, "name": "Mistral 7B", "url": "https://arxiv.org/abs/2310.06825"}, {"@type": "ListItem", "position": 24, "name": "Mixtral of Experts", "url": "https://arxiv.org/abs/2401.04088"}, {"@type": "ListItem", "position": 25, "name": "DeepSeek-V3 Technical Report", "url": "https://arxiv.org/abs/2412.19437"}, {"@type": "ListItem", "position": 26, "name": "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models", "url": "https://arxiv.org/abs/2201.11903"}, {"@type": "ListItem", "position": 27, "name": "ReAct: Synergizing Reasoning and Acting in Language Models", "url": "https://arxiv.org/abs/2210.03629"}, {"@type": "ListItem", "position": 28, "name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)", "url": "https://arxiv.org/abs/2005.11401"}, {"@type": "ListItem", "position": 29, "name": "Self-Consistency Improves Chain of Thought Reasoning", "url": "https://arxiv.org/abs/2203.11171"}, {"@type": "ListItem", "position": 30, "name": "Toolformer: Language Models Can Teach Themselves to Use Tools", "url": "https://arxiv.org/abs/2302.04761"}, {"@type": "ListItem", "position": 31, "name": "Tree of Thoughts: Deliberate Problem Solving with Large Language Models", "url": "https://arxiv.org/abs/2305.10601"}, {"@type": "ListItem", "position": 32, "name": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "url": "https://arxiv.org/abs/2501.12948"}, {"@type": "ListItem", "position": 33, "name": "LoRA: Low-Rank Adaptation of Large Language Models", "url": "https://arxiv.org/abs/2106.09685"}, {"@type": "ListItem", "position": 34, "name": "QLoRA: Efficient Finetuning of Quantized LLMs", "url": "https://arxiv.org/abs/2305.14314"}, {"@type": "ListItem", "position": 35, "name": "FlashAttention: Fast and Memory-Efficient Exact Attention", "url": "https://arxiv.org/abs/2205.14135"}, {"@type": "ListItem", "position": 36, "name": "The Llama 3 Herd of Models", "url": "https://arxiv.org/abs/2407.21783"}, {"@type": "ListItem", "position": 37, "name": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces", "url": "https://arxiv.org/abs/2312.00752"}]}]}</script>
 </head>
 <body data-roadmap="llm-transformers">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>9</b> levels</span>
     <span>Included papers <b>2013 – 2025</b></span>
     <span>MVRP <b>11</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 37</strong> papers read. Progress stays in this browser.</div>
@@ -177,13 +190,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-29">The Llama 3 Herd of Models</a></li>
 <li><a href="#paper-36">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 37 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 37 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Foundations</span>
@@ -203,8 +217,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic neural networks, softmax classification</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Words appearing in similar contexts end up close in vector space, and you can do arithmetic on meaning.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="Efficient Estimation of Word Representations in Vector Space (Word2Vec)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1301.3781" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="Efficient Estimation of Word Representations in Vector Space (Word2Vec)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Efficient+Estimation+of+Word+Representations+in+Vector+Space+%28Word2Vec%29&amp;paper=Efficient+Estimation+of+Word+Representations+in+Vector+Space+%28Word2Vec%29+%28LLMs+%26+Transformers+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark Efficient Estimation of Word Representations in Vector Space (Word2Vec) as read"> Mark as read
@@ -226,8 +243,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Word2Vec, matrix factorisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Co-occurrence ratios, not raw counts, are what encode meaning.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://nlp.stanford.edu/pubs/glove.pdf" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="GloVe: Global Vectors for Word Representation">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://nlp.stanford.edu/pubs/glove.pdf" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="GloVe: Global Vectors for Word Representation">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+GloVe%3A+Global+Vectors+for+Word+Representation&amp;paper=GloVe%3A+Global+Vectors+for+Word+Representation+%28LLMs+%26+Transformers+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark GloVe: Global Vectors for Word Representation as read"> Mark as read
@@ -249,8 +269,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>LSTMs, backprop through time</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can pose almost any structured prediction task as sequence-to-sequence.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1409.3215" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="Sequence to Sequence Learning with Neural Networks">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1409.3215" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="Sequence to Sequence Learning with Neural Networks">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Sequence+to+Sequence+Learning+with+Neural+Networks&amp;paper=Sequence+to+Sequence+Learning+with+Neural+Networks+%28LLMs+%26+Transformers+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark Sequence to Sequence Learning with Neural Networks as read"> Mark as read
@@ -278,8 +301,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Seq2seq with attention, matrix multiplication</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Self-attention is fully parallelisable, captures long-range dependencies, and scales beautifully.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="Attention Is All You Need">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="Attention Is All You Need">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Attention+Is+All+You+Need&amp;paper=Attention+Is+All+You+Need+%28LLMs+%26+Transformers+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark Attention Is All You Need as read"> Mark as read
@@ -307,8 +333,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Word2Vec, LSTMs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>The same word should have different vectors in different sentences.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1802.05365" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Deep Contextualized Word Representations (ELMo)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1802.05365" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Deep Contextualized Word Representations (ELMo)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Deep+Contextualized+Word+Representations+%28ELMo%29&amp;paper=Deep+Contextualized+Word+Representations+%28ELMo%29+%28LLMs+%26+Transformers+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Deep Contextualized Word Representations (ELMo) as read"> Mark as read
@@ -330,8 +359,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformer architecture, cross-entropy loss</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A single generative pretraining objective transfers to almost any NLP task.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="Improving Language Understanding by Generative Pre-Training (GPT-1)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://cdn.openai.com/research-covers/language-unsupervised/language_understanding_paper.pdf" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="Improving Language Understanding by Generative Pre-Training (GPT-1)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Improving+Language+Understanding+by+Generative+Pre-Training+%28GPT-1%29&amp;paper=Improving+Language+Understanding+by+Generative+Pre-Training+%28GPT-1%29+%28LLMs+%26+Transformers+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark Improving Language Understanding by Generative Pre-Training (GPT-1) as read"> Mark as read
@@ -353,8 +385,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformer architecture, GPT-1</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Bidirectional context (mask-fill) makes a far stronger representation than left-to-right alone.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="BERT: Pre-training of Deep Bidirectional Transformers">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="BERT: Pre-training of Deep Bidirectional Transformers">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+BERT%3A+Pre-training+of+Deep+Bidirectional+Transformers&amp;paper=BERT%3A+Pre-training+of+Deep+Bidirectional+Transformers+%28LLMs+%26+Transformers+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark BERT: Pre-training of Deep Bidirectional Transformers as read"> Mark as read
@@ -382,8 +417,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-1, basic information theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A big enough language model is implicitly a multi-task learner.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="Language Models are Unsupervised Multitask Learners (GPT-2)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="Language Models are Unsupervised Multitask Learners (GPT-2)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Language+Models+are+Unsupervised+Multitask+Learners+%28GPT-2%29&amp;paper=Language+Models+are+Unsupervised+Multitask+Learners+%28GPT-2%29+%28LLMs+%26+Transformers+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark Language Models are Unsupervised Multitask Learners (GPT-2) as read"> Mark as read
@@ -405,8 +443,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BERT</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Many architectural &quot;improvements&quot; are really just under-trained baselines.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1907.11692" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="RoBERTa: A Robustly Optimized BERT Pretraining Approach">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1907.11692" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="RoBERTa: A Robustly Optimized BERT Pretraining Approach">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+RoBERTa%3A+A+Robustly+Optimized+BERT+Pretraining+Approach&amp;paper=RoBERTa%3A+A+Robustly+Optimized+BERT+Pretraining+Approach+%28LLMs+%26+Transformers+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark RoBERTa: A Robustly Optimized BERT Pretraining Approach as read"> Mark as read
@@ -428,8 +469,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-2, basic prompting</p></div>
     <div class="p-field"><b>Key takeaway</b><p>At sufficient scale, &quot;show, don&#x27;t train&quot; becomes a viable interface to a model.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Language Models are Few-Shot Learners (GPT-3)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2005.14165" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Language Models are Few-Shot Learners (GPT-3)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Language+Models+are+Few-Shot+Learners+%28GPT-3%29&amp;paper=Language+Models+are+Few-Shot+Learners+%28GPT-3%29+%28LLMs+%26+Transformers+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Language Models are Few-Shot Learners (GPT-3) as read"> Mark as read
@@ -451,8 +495,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>BERT, seq2seq</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Unify your tasks as text-to-text and almost everything becomes simpler.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1910.10683" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1910.10683" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Exploring+the+Limits+of+Transfer+Learning+with+a+Unified+Text-to-Text+Transformer+%28T5%29&amp;paper=Exploring+the+Limits+of+Transfer+Learning+with+a+Unified+Text-to-Text+Transformer+%28T5%29+%28LLMs+%26+Transformers+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5) as read"> Mark as read
@@ -480,8 +527,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-2, basic statistics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Loss falls as a power law in compute — and the exponent tells you exactly how to spend it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="Scaling Laws for Neural Language Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2001.08361" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="Scaling Laws for Neural Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Scaling+Laws+for+Neural+Language+Models&amp;paper=Scaling+Laws+for+Neural+Language+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark Scaling Laws for Neural Language Models as read"> Mark as read
@@ -503,8 +553,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Kaplan scaling laws</p></div>
     <div class="p-field"><b>Key takeaway</b><p>For a fixed compute budget, you should scale parameters and tokens roughly equally.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="Training Compute-Optimal Large Language Models (Chinchilla)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="Training Compute-Optimal Large Language Models (Chinchilla)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Training+Compute-Optimal+Large+Language+Models+%28Chinchilla%29&amp;paper=Training+Compute-Optimal+Large+Language+Models+%28Chinchilla%29+%28LLMs+%26+Transformers+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark Training Compute-Optimal Large Language Models (Chinchilla) as read"> Mark as read
@@ -526,8 +579,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-3, scaling laws</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Some abilities appear suddenly and only at scale — they aren&#x27;t visible at smaller sizes.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="PaLM: Scaling Language Modeling with Pathways">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2204.02311" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="PaLM: Scaling Language Modeling with Pathways">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+PaLM%3A+Scaling+Language+Modeling+with+Pathways&amp;paper=PaLM%3A+Scaling+Language+Modeling+with+Pathways+%28LLMs+%26+Transformers+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark PaLM: Scaling Language Modeling with Pathways as read"> Mark as read
@@ -549,8 +605,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>T5, scaling laws</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Sparsity lets parameter count and compute cost scale independently.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener"
-        data-paper-id="30" data-paper-title="Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2101.03961" target="_blank" rel="noopener"
+          data-paper-id="30" data-paper-title="Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Switch+Transformers%3A+Scaling+to+Trillion+Parameter+Models+with+Simple+and+Efficient+Sparsity&amp;paper=Switch+Transformers%3A+Scaling+to+Trillion+Parameter+Models+with+Simple+and+Efficient+Sparsity+%28LLMs+%26+Transformers+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="30"
           aria-label="Mark Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity as read"> Mark as read
@@ -572,8 +631,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Scaling laws, GPT-3</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Some capabilities are invisible at small scale, which makes extrapolation genuinely hard.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2206.07682" target="_blank" rel="noopener"
-        data-paper-id="31" data-paper-title="Emergent Abilities of Large Language Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2206.07682" target="_blank" rel="noopener"
+          data-paper-id="31" data-paper-title="Emergent Abilities of Large Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Emergent+Abilities+of+Large+Language+Models&amp;paper=Emergent+Abilities+of+Large+Language+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="31"
           aria-label="Mark Emergent Abilities of Large Language Models as read"> Mark as read
@@ -595,8 +657,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-3, InstructGPT</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Frontier performance became predictable from small-scale runs — and frontier papers stopped disclosing how.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2303.08774" target="_blank" rel="noopener"
-        data-paper-id="32" data-paper-title="GPT-4 Technical Report">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2303.08774" target="_blank" rel="noopener"
+          data-paper-id="32" data-paper-title="GPT-4 Technical Report">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+GPT-4+Technical+Report&amp;paper=GPT-4+Technical+Report+%28LLMs+%26+Transformers+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="32"
           aria-label="Mark GPT-4 Technical Report as read"> Mark as read
@@ -624,8 +689,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-3, basic RL (policy gradients)</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A small amount of human feedback beats a huge amount of next-token training for usefulness.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="Training Language Models to Follow Instructions with Human Feedback (InstructGPT)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="Training Language Models to Follow Instructions with Human Feedback (InstructGPT)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Training+Language+Models+to+Follow+Instructions+with+Human+Feedback+%28InstructGPT%29&amp;paper=Training+Language+Models+to+Follow+Instructions+with+Human+Feedback+%28InstructGPT%29+%28LLMs+%26+Transformers+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark Training Language Models to Follow Instructions with Human Feedback (InstructGPT) as read"> Mark as read
@@ -647,8 +715,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>InstructGPT, RLHF</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can train safety using the model itself as the labeler — if the principles are explicit.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="Constitutional AI: Harmlessness from AI Feedback">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="Constitutional AI: Harmlessness from AI Feedback">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Constitutional+AI%3A+Harmlessness+from+AI+Feedback&amp;paper=Constitutional+AI%3A+Harmlessness+from+AI+Feedback+%28LLMs+%26+Transformers+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark Constitutional AI: Harmlessness from AI Feedback as read"> Mark as read
@@ -670,8 +741,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>InstructGPT, KL divergence</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Preference learning can be a one-stage classification problem rather than two-stage RL.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="Direct Preference Optimization (DPO)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="Direct Preference Optimization (DPO)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Direct+Preference+Optimization+%28DPO%29&amp;paper=Direct+Preference+Optimization+%28DPO%29+%28LLMs+%26+Transformers+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark Direct Preference Optimization (DPO) as read"> Mark as read
@@ -699,8 +773,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-3, Chinchilla</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A well-trained 7B model can rival GPT-3 — open weights matter.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="LLaMA: Open and Efficient Foundation Language Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2302.13971" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="LLaMA: Open and Efficient Foundation Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+LLaMA%3A+Open+and+Efficient+Foundation+Language+Models&amp;paper=LLaMA%3A+Open+and+Efficient+Foundation+Language+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark LLaMA: Open and Efficient Foundation Language Models as read"> Mark as read
@@ -722,8 +799,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>LLaMA, InstructGPT</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Open + commercial-friendly + RLHF&#x27;d turned out to be the unlock for adoption.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="Llama 2: Open Foundation and Fine-Tuned Chat Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="Llama 2: Open Foundation and Fine-Tuned Chat Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Llama+2%3A+Open+Foundation+and+Fine-Tuned+Chat+Models&amp;paper=Llama+2%3A+Open+Foundation+and+Fine-Tuned+Chat+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark Llama 2: Open Foundation and Fine-Tuned Chat Models as read"> Mark as read
@@ -745,8 +825,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Llama 2, attention variants</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Smarter attention beats bigger model size, dollar for dollar.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2310.06825" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="Mistral 7B">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2310.06825" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="Mistral 7B">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mistral+7B&amp;paper=Mistral+7B+%28LLMs+%26+Transformers+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark Mistral 7B as read"> Mark as read
@@ -768,8 +851,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Mistral 7B, Switch Transformer</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Activate only a fraction of parameters per token and you get bigger-model quality at smaller-model cost.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2401.04088" target="_blank" rel="noopener"
-        data-paper-id="21" data-paper-title="Mixtral of Experts">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2401.04088" target="_blank" rel="noopener"
+          data-paper-id="21" data-paper-title="Mixtral of Experts">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mixtral+of+Experts&amp;paper=Mixtral+of+Experts+%28LLMs+%26+Transformers+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="21"
           aria-label="Mark Mixtral of Experts as read"> Mark as read
@@ -791,8 +877,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Mixtral, FlashAttention</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Model architecture and training systems co-designed together beat either optimised alone.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener"
-        data-paper-id="33" data-paper-title="DeepSeek-V3 Technical Report">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener"
+          data-paper-id="33" data-paper-title="DeepSeek-V3 Technical Report">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+DeepSeek-V3+Technical+Report&amp;paper=DeepSeek-V3+Technical+Report+%28LLMs+%26+Transformers+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="33"
           aria-label="Mark DeepSeek-V3 Technical Report as read"> Mark as read
@@ -820,8 +909,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-3, few-shot prompting</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Letting the model show its work makes it correct more often — and only at scale.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener"
-        data-paper-id="22" data-paper-title="Chain-of-Thought Prompting Elicits Reasoning in Large Language Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener"
+          data-paper-id="22" data-paper-title="Chain-of-Thought Prompting Elicits Reasoning in Large Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Chain-of-Thought+Prompting+Elicits+Reasoning+in+Large+Language+Models&amp;paper=Chain-of-Thought+Prompting+Elicits+Reasoning+in+Large+Language+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="22"
           aria-label="Mark Chain-of-Thought Prompting Elicits Reasoning in Large Language Models as read"> Mark as read
@@ -843,8 +935,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought, basic API/tool concepts</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Reasoning and acting are stronger together than either alone.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener"
-        data-paper-id="23" data-paper-title="ReAct: Synergizing Reasoning and Acting in Language Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener"
+          data-paper-id="23" data-paper-title="ReAct: Synergizing Reasoning and Acting in Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+ReAct%3A+Synergizing+Reasoning+and+Acting+in+Language+Models&amp;paper=ReAct%3A+Synergizing+Reasoning+and+Acting+in+Language+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="23"
           aria-label="Mark ReAct: Synergizing Reasoning and Acting in Language Models as read"> Mark as read
@@ -866,8 +961,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformers, basic retrieval (BM25 or DPR)</p></div>
     <div class="p-field"><b>Key takeaway</b><p>External memory beats trying to cram every fact into the weights.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener"
-        data-paper-id="24" data-paper-title="Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener"
+          data-paper-id="24" data-paper-title="Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Retrieval-Augmented+Generation+for+Knowledge-Intensive+NLP+Tasks+%28RAG%29&amp;paper=Retrieval-Augmented+Generation+for+Knowledge-Intensive+NLP+Tasks+%28RAG%29+%28LLMs+%26+Transformers+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="24"
           aria-label="Mark Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG) as read"> Mark as read
@@ -889,8 +987,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Many noisy answers can be aggregated into one good answer.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2203.11171" target="_blank" rel="noopener"
-        data-paper-id="25" data-paper-title="Self-Consistency Improves Chain of Thought Reasoning">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2203.11171" target="_blank" rel="noopener"
+          data-paper-id="25" data-paper-title="Self-Consistency Improves Chain of Thought Reasoning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Self-Consistency+Improves+Chain+of+Thought+Reasoning&amp;paper=Self-Consistency+Improves+Chain+of+Thought+Reasoning+%28LLMs+%26+Transformers+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="25"
           aria-label="Mark Self-Consistency Improves Chain of Thought Reasoning as read"> Mark as read
@@ -912,8 +1013,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GPT-3, ReAct</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A model can bootstrap its own tool-use training data by checking which calls reduce its loss.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener"
-        data-paper-id="34" data-paper-title="Toolformer: Language Models Can Teach Themselves to Use Tools">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener"
+          data-paper-id="34" data-paper-title="Toolformer: Language Models Can Teach Themselves to Use Tools">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Toolformer%3A+Language+Models+Can+Teach+Themselves+to+Use+Tools&amp;paper=Toolformer%3A+Language+Models+Can+Teach+Themselves+to+Use+Tools+%28LLMs+%26+Transformers+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="34"
           aria-label="Mark Toolformer: Language Models Can Teach Themselves to Use Tools as read"> Mark as read
@@ -935,8 +1039,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought, Self-Consistency</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Reasoning improves when the model can explore and prune alternatives, not just sample forward.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener"
-        data-paper-id="35" data-paper-title="Tree of Thoughts: Deliberate Problem Solving with Large Language Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener"
+          data-paper-id="35" data-paper-title="Tree of Thoughts: Deliberate Problem Solving with Large Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Tree+of+Thoughts%3A+Deliberate+Problem+Solving+with+Large+Language+Models&amp;paper=Tree+of+Thoughts%3A+Deliberate+Problem+Solving+with+Large+Language+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="35"
           aria-label="Mark Tree of Thoughts: Deliberate Problem Solving with Large Language Models as read"> Mark as read
@@ -958,8 +1065,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought, PPO/GRPO, DeepSeek-V3</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Reasoning behaviour can emerge from RL against checkable answers, without human reasoning traces.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener"
-        data-paper-id="36" data-paper-title="DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener"
+          data-paper-id="36" data-paper-title="DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+DeepSeek-R1%3A+Incentivizing+Reasoning+Capability+in+LLMs+via+Reinforcement+Learning&amp;paper=DeepSeek-R1%3A+Incentivizing+Reasoning+Capability+in+LLMs+via+Reinforcement+Learning+%28LLMs+%26+Transformers+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="36"
           aria-label="Mark DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning as read"> Mark as read
@@ -987,8 +1097,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Linear algebra, fine-tuning basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most fine-tuning lives in a low-rank subspace; you don&#x27;t need to touch every weight.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener"
-        data-paper-id="26" data-paper-title="LoRA: Low-Rank Adaptation of Large Language Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2106.09685" target="_blank" rel="noopener"
+          data-paper-id="26" data-paper-title="LoRA: Low-Rank Adaptation of Large Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+LoRA%3A+Low-Rank+Adaptation+of+Large+Language+Models&amp;paper=LoRA%3A+Low-Rank+Adaptation+of+Large+Language+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+8%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="26"
           aria-label="Mark LoRA: Low-Rank Adaptation of Large Language Models as read"> Mark as read
@@ -1010,8 +1123,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>LoRA, quantization basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>4-bit + low-rank is enough to match full-precision fine-tuning quality.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener"
-        data-paper-id="27" data-paper-title="QLoRA: Efficient Finetuning of Quantized LLMs">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2305.14314" target="_blank" rel="noopener"
+          data-paper-id="27" data-paper-title="QLoRA: Efficient Finetuning of Quantized LLMs">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+QLoRA%3A+Efficient+Finetuning+of+Quantized+LLMs&amp;paper=QLoRA%3A+Efficient+Finetuning+of+Quantized+LLMs+%28LLMs+%26+Transformers+roadmap%2C+Level+8%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="27"
           aria-label="Mark QLoRA: Efficient Finetuning of Quantized LLMs as read"> Mark as read
@@ -1033,8 +1149,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformer attention, GPU memory hierarchy</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Optimising for memory bandwidth, not FLOPs, is the right move on modern GPUs.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener"
-        data-paper-id="28" data-paper-title="FlashAttention: Fast and Memory-Efficient Exact Attention">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2205.14135" target="_blank" rel="noopener"
+          data-paper-id="28" data-paper-title="FlashAttention: Fast and Memory-Efficient Exact Attention">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+FlashAttention%3A+Fast+and+Memory-Efficient+Exact+Attention&amp;paper=FlashAttention%3A+Fast+and+Memory-Efficient+Exact+Attention+%28LLMs+%26+Transformers+roadmap%2C+Level+8%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="28"
           aria-label="Mark FlashAttention: Fast and Memory-Efficient Exact Attention as read"> Mark as read
@@ -1056,8 +1175,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Llama 2, Chinchilla, modern alignment</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Frontier models are mostly an engineering problem now: data, infra, and post-training quality.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener"
-        data-paper-id="29" data-paper-title="The Llama 3 Herd of Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener"
+          data-paper-id="29" data-paper-title="The Llama 3 Herd of Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Llama+3+Herd+of+Models&amp;paper=The+Llama+3+Herd+of+Models+%28LLMs+%26+Transformers+roadmap%2C+Level+8%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="29"
           aria-label="Mark The Llama 3 Herd of Models as read"> Mark as read
@@ -1079,8 +1201,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformer, state-space models</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Input-dependent state selection recovers the content-based routing that made attention win.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener"
-        data-paper-id="37" data-paper-title="Mamba: Linear-Time Sequence Modeling with Selective State Spaces">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2312.00752" target="_blank" rel="noopener"
+          data-paper-id="37" data-paper-title="Mamba: Linear-Time Sequence Modeling with Selective State Spaces">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mamba%3A+Linear-Time+Sequence+Modeling+with+Selective+State+Spaces&amp;paper=Mamba%3A+Linear-Time+Sequence+Modeling+with+Selective+State+Spaces+%28LLMs+%26+Transformers+roadmap%2C+Level+8%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="37"
           aria-label="Mark Mamba: Linear-Time Sequence Modeling with Selective State Spaces as read"> Mark as read
@@ -1089,6 +1214,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+LLMs+%26+Transformers&amp;roadmap=LLMs+%26+Transformers">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+LLMs+%26+Transformers+%E2%80%94+&amp;roadmap=LLMs+%26+Transformers"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+LLMs+%26+Transformers+%E2%80%94+ordering&amp;roadmap=LLMs+%26+Transformers&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+LLMs+%26+Transformers+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28LLMs+%26+Transformers%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <span></span>
     <a href="../computer-vision/"><span class="dir">Next roadmap →</span>Computer Vision</a>
