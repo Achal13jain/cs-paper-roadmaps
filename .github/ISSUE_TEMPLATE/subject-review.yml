@@ -1,0 +1,78 @@
+name: Volunteer as a subject reviewer
+description: Review one roadmap's coverage, ordering, sources, and claims
+title: "[Subject Review] Field"
+labels: ["research-review", "help wanted"]
+body:
+  - type: dropdown
+    id: roadmap
+    attributes:
+      label: Roadmap
+      options:
+        - LLMs & Transformers
+        - Computer Vision
+        - Reinforcement Learning
+        - Distributed Systems
+        - Graph Neural Networks
+        - Database Systems
+        - Cryptography
+        - Information Retrieval
+        - Computer Architecture
+        - Computational Biology
+        - Programming Languages
+        - Machine Learning Systems
+    validations:
+      required: true
+
+  - type: input
+    id: profile
+    attributes:
+      label: Professional profile
+      description: Link a university page, GitHub profile, ORCID record, or professional profile that establishes relevant subject knowledge.
+      placeholder: https://...
+    validations:
+      required: true
+
+  - type: input
+    id: affiliation
+    attributes:
+      label: Affiliation
+      description: University, research group, company, or independent-research status.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expertise
+    attributes:
+      label: Relevant expertise
+      description: Briefly describe your work, study, teaching, or research experience in this field.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Review scope
+      description: A subject review checks the roadmap as a learning sequence; it is not a request to add more papers by default.
+      options:
+        - label: I will check whether the conceptual sequence and prerequisites are defensible.
+          required: true
+        - label: I will check links, bibliographic facts, and broad historical or technical claims against primary sources.
+          required: true
+        - label: I will identify omissions only when they leave a specific conceptual gap.
+          required: true
+
+  - type: textarea
+    id: conflicts
+    attributes:
+      label: Conflicts and authorship disclosure
+      description: Disclose papers in this roadmap that you authored, reviewed, advised, or are otherwise closely connected to. Write "None" when there are none.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: attribution
+    attributes:
+      label: Public attribution
+      options:
+        - label: If the review is accepted, I agree to have my name, affiliation, and profile linked publicly on the roadmap page.
+          required: true

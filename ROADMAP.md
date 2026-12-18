@@ -2,20 +2,27 @@
 
 This roadmap prioritizes reader value and trustworthy curation over raw paper count.
 
-## Now
+## Now — trust and external validation
 
-- Publish standalone pages for every field.
-- Make production URLs configurable for GitHub Pages and custom domains.
-- Measure roadmap views, outbound paper opens, and reading progress.
-- Document the editorial standard and remove unsupported freshness claims.
+- Display review dates and reviewer attribution on every roadmap.
+- Recruit independent subject reviewers, beginning with LLMs, distributed systems, and databases.
+- Keep the collection at 12 roadmaps while reviewing existing coverage, ordering, sources, and claims.
+- Make paper-level corrections and roadmap-level disagreements easy to report with pre-filled context.
+- Collect public evidence that the roadmaps help real students, reading groups, and researchers.
+
+### Trust and reach milestone
+
+- [ ] 10 genuine GitHub stars
+- [ ] 3 external contributors
+- [ ] 1 confirmed subject-matter reviewer
+- [ ] 1 university or student-community mention
+- [ ] 2–3 articles focused on using or reviewing a specific roadmap
 
 ## Next
 
-- Add explicit `last_reviewed` metadata to each roadmap after subject review.
 - Generate a distinct social card for every roadmap.
 - Link prerequisite concepts to earlier papers or learning resources.
 - Offer Markdown and printable reading-group exports.
-- Recruit volunteer reviewers for individual fields.
 
 ## Later
 

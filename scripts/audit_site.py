@@ -7,7 +7,7 @@ import json
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import parse_qs, unquote, urlsplit
 
 import yaml
 
@@ -82,6 +82,7 @@ def main() -> int:
     errors: list[str] = []
     data = yaml.safe_load((ROOT / "papers.yml").read_text(encoding="utf-8"))
     expected_roadmaps = {roadmap["id"] for roadmap in data["roadmaps"]}
+    roadmaps_by_id = {roadmap["id"]: roadmap for roadmap in data["roadmaps"]}
     roadmap_pages = {path.parent.name for path in (ROOT / "roadmaps").glob("*/index.html")}
     if roadmap_pages != expected_roadmaps:
         errors.append(
@@ -149,11 +150,17 @@ def main() -> int:
                     )
 
         if page.parent.parent.name == "roadmaps":
+            roadmap = roadmaps_by_id[page.parent.name]
             required = [
                 "progress-bar",
                 "paper-done",
                 'aria-live="polite"',
                 "BreadcrumbList",
+                'class="review-panel"',
+                'aria-label="Roadmap feedback"',
+                "Missing an important paper?",
+                "Disagree with this ordering?",
+                "Report a problem",
                 'href="../../">Home</a>',
                 'href="../../#roadmaps">All roadmaps</a>',
             ]
@@ -162,6 +169,40 @@ def main() -> int:
                     errors.append(f"{label}: missing generated feature {marker}")
             if not parser.json_documents:
                 errors.append(f"{label}: missing JSON-LD")
+            if f'datetime="{roadmap["last_reviewed"]}"' not in text:
+                errors.append(f"{label}: review date differs from papers.yml")
+            reviewer = roadmap["reviewed_by"]
+            if reviewer["name"] not in text or reviewer["url"] not in parser.hrefs:
+                errors.append(f"{label}: maintainer review attribution differs from papers.yml")
+            if text.count('class="p-report"') != len(roadmap["papers"]):
+                errors.append(f"{label}: every paper should have a pre-filled report action")
+            issue_queries = [
+                parse_qs(urlsplit(href).query)
+                for href in parser.hrefs
+                if href.startswith("https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?")
+            ]
+            roadmap_prefills = {
+                query.get("template", [""])[0]: query.get("roadmap", [""])[0]
+                for query in issue_queries
+                if query.get("template", [""])[0]
+                in {"subject-review.yml", "suggest-paper.yml", "roadmap-review.yml"}
+            }
+            for template in ("subject-review.yml", "suggest-paper.yml", "roadmap-review.yml"):
+                if roadmap_prefills.get(template) != roadmap["title"]:
+                    errors.append(f"{label}: {template} does not pre-fill the roadmap title")
+            reported_papers = {
+                query.get("paper", [""])[0]
+                for query in issue_queries
+                if query.get("template", [""])[0] == "correction.yml"
+            }
+            for paper in roadmap["papers"]:
+                expected_context = (
+                    f"{paper['title']} ({roadmap['title']} roadmap, Level {paper['level']})"
+                )
+                if expected_context not in reported_papers:
+                    errors.append(
+                        f"{label}: correction link does not pre-fill paper {paper['id']}"
+                    )
 
     sitemap_text = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     sitemap_urls = {

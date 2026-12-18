@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Computer Architecture", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/computer-architecture/"}]}, {"@type": "ItemList", "name": "Computer Architecture paper roadmap", "description": "From the von Neumann report to AI accelerators and side-channel attacks — the design choices, performance walls, and security boundaries shaping what software actually runs on.", "numberOfItems": 22, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "First Draft of a Report on the EDVAC", "url": "https://library.si.edu/digital-library/book/firstdraftofrepo00vonn"}, {"@type": "ListItem", "position": 2, "name": "Architecture of the IBM System/360", "url": "https://research.ibm.com/journal/rd/082/ibmrd0802C.pdf"}, {"@type": "ListItem", "position": 3, "name": "Slave Memories and Dynamic Storage Allocation (Caches)", "url": "https://ieeexplore.ieee.org/document/4038025"}, {"@type": "ListItem", "position": 4, "name": "An Efficient Algorithm for Exploiting Multiple Arithmetic Units (Tomasulo)", "url": "https://www.cs.cmu.edu/~410-f02/lectures/L18_LSE.pdf"}, {"@type": "ListItem", "position": 5, "name": "The Case for the Reduced Instruction Set Computer (RISC)", "url": "https://dl.acm.org/doi/10.1145/641914.641917"}, {"@type": "ListItem", "position": 6, "name": "A Study of Branch Prediction Strategies", "url": "https://courses.cs.washington.edu/courses/csep548/06au/lectures/branchPred.pdf"}, {"@type": "ListItem", "position": 7, "name": "Cache Coherence Protocols (MESI)", "url": "https://dl.acm.org/doi/10.1145/773453.808204"}, {"@type": "ListItem", "position": 8, "name": "The RISC-V Instruction Set Manual", "url": "https://riscv.org/technical/specifications/"}, {"@type": "ListItem", "position": 9, "name": "Roofline: An Insightful Visual Performance Model", "url": "https://crd.lbl.gov/assets/pubs_presos/parlab08-roofline-talk.pdf"}, {"@type": "ListItem", "position": 10, "name": "Computer Architecture: A Quantitative Approach (Hennessy & Patterson, Ch. 1 excerpt)", "url": "https://www.elsevier.com/books/computer-architecture/hennessy/978-0-12-811905-1"}, {"@type": "ListItem", "position": 11, "name": "Dark Silicon and the End of Multicore Scaling", "url": "https://users.cs.utah.edu/~rajeev/cs7820/papers/darksilicon-isca2011.pdf"}, {"@type": "ListItem", "position": 12, "name": "The Datacenter as a Computer", "url": "https://research.google/pubs/the-datacenter-as-a-computer-an-introduction-to-the-design-of-warehouse-scale-machines-second-edition/"}, {"@type": "ListItem", "position": 13, "name": "A New Golden Age for Computer Architecture", "url": "https://cacm.acm.org/research/a-new-golden-age-for-computer-architecture/"}, {"@type": "ListItem", "position": 14, "name": "NVIDIA Tesla: A Unified Graphics and Computing Architecture (CUDA)", "url": "https://ieeexplore.ieee.org/document/4523358"}, {"@type": "ListItem", "position": 15, "name": "In-Datacenter Performance Analysis of a Tensor Processing Unit (TPU)", "url": "https://arxiv.org/abs/1704.04760"}, {"@type": "ListItem", "position": 16, "name": "Eyeriss: A Spatial Architecture for Energy-Efficient CNN Inference", "url": "https://www.rle.mit.edu/eems/wp-content/uploads/2016/01/eyeriss_isscc_2016.pdf"}, {"@type": "ListItem", "position": 17, "name": "Cerebras Wafer-Scale Engine", "url": "https://www.cerebras.net/wp-content/uploads/2021/04/Cerebras-CS-2-Whitepaper.pdf"}, {"@type": "ListItem", "position": 18, "name": "Spectre Attacks: Exploiting Speculative Execution", "url": "https://spectreattack.com/spectre.pdf"}, {"@type": "ListItem", "position": 19, "name": "Meltdown: Reading Kernel Memory from User Space", "url": "https://meltdownattack.com/meltdown.pdf"}, {"@type": "ListItem", "position": 20, "name": "Chiplet Heterogeneous Integration", "url": "https://ieeexplore.ieee.org/document/9499852"}, {"@type": "ListItem", "position": 21, "name": "Scaling DNNs to Trillions of Parameters with GShard", "url": "https://arxiv.org/abs/2006.16668"}, {"@type": "ListItem", "position": 22, "name": "Computer Architecture Performance Evaluation Methods", "url": "https://link.springer.com/book/10.1007/978-3-031-01734-2"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Computer Architecture", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/computer-architecture/"}]}, {"@type": "ItemList", "name": "Computer Architecture paper roadmap", "description": "From the von Neumann report to AI accelerators and side-channel attacks — the design choices, performance walls, and security boundaries shaping what software actually runs on.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 22, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "First Draft of a Report on the EDVAC", "url": "https://library.si.edu/digital-library/book/firstdraftofrepo00vonn"}, {"@type": "ListItem", "position": 2, "name": "Architecture of the IBM System/360", "url": "https://research.ibm.com/journal/rd/082/ibmrd0802C.pdf"}, {"@type": "ListItem", "position": 3, "name": "Slave Memories and Dynamic Storage Allocation (Caches)", "url": "https://ieeexplore.ieee.org/document/4038025"}, {"@type": "ListItem", "position": 4, "name": "An Efficient Algorithm for Exploiting Multiple Arithmetic Units (Tomasulo)", "url": "https://www.cs.cmu.edu/~410-f02/lectures/L18_LSE.pdf"}, {"@type": "ListItem", "position": 5, "name": "The Case for the Reduced Instruction Set Computer (RISC)", "url": "https://dl.acm.org/doi/10.1145/641914.641917"}, {"@type": "ListItem", "position": 6, "name": "A Study of Branch Prediction Strategies", "url": "https://courses.cs.washington.edu/courses/csep548/06au/lectures/branchPred.pdf"}, {"@type": "ListItem", "position": 7, "name": "Cache Coherence Protocols (MESI)", "url": "https://dl.acm.org/doi/10.1145/773453.808204"}, {"@type": "ListItem", "position": 8, "name": "The RISC-V Instruction Set Manual", "url": "https://riscv.org/technical/specifications/"}, {"@type": "ListItem", "position": 9, "name": "Roofline: An Insightful Visual Performance Model", "url": "https://crd.lbl.gov/assets/pubs_presos/parlab08-roofline-talk.pdf"}, {"@type": "ListItem", "position": 10, "name": "Computer Architecture: A Quantitative Approach (Hennessy & Patterson, Ch. 1 excerpt)", "url": "https://www.elsevier.com/books/computer-architecture/hennessy/978-0-12-811905-1"}, {"@type": "ListItem", "position": 11, "name": "Dark Silicon and the End of Multicore Scaling", "url": "https://users.cs.utah.edu/~rajeev/cs7820/papers/darksilicon-isca2011.pdf"}, {"@type": "ListItem", "position": 12, "name": "The Datacenter as a Computer", "url": "https://research.google/pubs/the-datacenter-as-a-computer-an-introduction-to-the-design-of-warehouse-scale-machines-second-edition/"}, {"@type": "ListItem", "position": 13, "name": "A New Golden Age for Computer Architecture", "url": "https://cacm.acm.org/research/a-new-golden-age-for-computer-architecture/"}, {"@type": "ListItem", "position": 14, "name": "NVIDIA Tesla: A Unified Graphics and Computing Architecture (CUDA)", "url": "https://ieeexplore.ieee.org/document/4523358"}, {"@type": "ListItem", "position": 15, "name": "In-Datacenter Performance Analysis of a Tensor Processing Unit (TPU)", "url": "https://arxiv.org/abs/1704.04760"}, {"@type": "ListItem", "position": 16, "name": "Eyeriss: A Spatial Architecture for Energy-Efficient CNN Inference", "url": "https://www.rle.mit.edu/eems/wp-content/uploads/2016/01/eyeriss_isscc_2016.pdf"}, {"@type": "ListItem", "position": 17, "name": "Cerebras Wafer-Scale Engine", "url": "https://www.cerebras.net/wp-content/uploads/2021/04/Cerebras-CS-2-Whitepaper.pdf"}, {"@type": "ListItem", "position": 18, "name": "Spectre Attacks: Exploiting Speculative Execution", "url": "https://spectreattack.com/spectre.pdf"}, {"@type": "ListItem", "position": 19, "name": "Meltdown: Reading Kernel Memory from User Space", "url": "https://meltdownattack.com/meltdown.pdf"}, {"@type": "ListItem", "position": 20, "name": "Chiplet Heterogeneous Integration", "url": "https://ieeexplore.ieee.org/document/9499852"}, {"@type": "ListItem", "position": 21, "name": "Scaling DNNs to Trillions of Parameters with GShard", "url": "https://arxiv.org/abs/2006.16668"}, {"@type": "ListItem", "position": 22, "name": "Computer Architecture Performance Evaluation Methods", "url": "https://link.springer.com/book/10.1007/978-3-031-01734-2"}]}]}</script>
 </head>
 <body data-roadmap="computer-architecture">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>7</b> levels</span>
     <span>Included papers <b>1945 – 2023</b></span>
     <span>MVRP <b>5</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 22</strong> papers read. Progress stays in this browser.</div>
@@ -171,13 +184,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-15">In-Datacenter Performance Analysis of a Tensor Processing Unit (TPU)</a></li>
 <li><a href="#paper-18">Spectre Attacks: Exploiting Speculative Execution</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 22 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 22 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Foundations</span>
@@ -197,8 +211,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic logic and arithmetic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Programs are data. The whole field flows from this one observation.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://library.si.edu/digital-library/book/firstdraftofrepo00vonn" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="First Draft of a Report on the EDVAC">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://library.si.edu/digital-library/book/firstdraftofrepo00vonn" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="First Draft of a Report on the EDVAC">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+First+Draft+of+a+Report+on+the+EDVAC&amp;paper=First+Draft+of+a+Report+on+the+EDVAC+%28Computer+Architecture+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark First Draft of a Report on the EDVAC as read"> Mark as read
@@ -220,8 +237,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic computer organisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Separating architecture from implementation lets you reuse software across decades of hardware.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://research.ibm.com/journal/rd/082/ibmrd0802C.pdf" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="Architecture of the IBM System/360">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://research.ibm.com/journal/rd/082/ibmrd0802C.pdf" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="Architecture of the IBM System/360">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Architecture+of+the+IBM+System%2F360&amp;paper=Architecture+of+the+IBM+System%2F360+%28Computer+Architecture+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark Architecture of the IBM System/360 as read"> Mark as read
@@ -249,8 +269,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Memory hierarchy basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A small fast memory in front of a large slow one is the right shape of the storage system.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://ieeexplore.ieee.org/document/4038025" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="Slave Memories and Dynamic Storage Allocation (Caches)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://ieeexplore.ieee.org/document/4038025" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="Slave Memories and Dynamic Storage Allocation (Caches)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Slave+Memories+and+Dynamic+Storage+Allocation+%28Caches%29&amp;paper=Slave+Memories+and+Dynamic+Storage+Allocation+%28Caches%29+%28Computer+Architecture+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark Slave Memories and Dynamic Storage Allocation (Caches) as read"> Mark as read
@@ -272,8 +295,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Pipelining, dependencies</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Renaming destination registers eliminates false dependencies and unlocks ILP.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.cmu.edu/~410-f02/lectures/L18_LSE.pdf" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="An Efficient Algorithm for Exploiting Multiple Arithmetic Units (Tomasulo)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.cmu.edu/~410-f02/lectures/L18_LSE.pdf" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="An Efficient Algorithm for Exploiting Multiple Arithmetic Units (Tomasulo)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+An+Efficient+Algorithm+for+Exploiting+Multiple+Arithmetic+Units+%28Tomasulo%29&amp;paper=An+Efficient+Algorithm+for+Exploiting+Multiple+Arithmetic+Units+%28Tomasulo%29+%28Computer+Architecture+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark An Efficient Algorithm for Exploiting Multiple Arithmetic Units (Tomasulo) as read"> Mark as read
@@ -295,8 +321,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Pipelining, basic ISAs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Simpler ISAs beat complex ones once you have a good compiler.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://dl.acm.org/doi/10.1145/641914.641917" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="The Case for the Reduced Instruction Set Computer (RISC)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://dl.acm.org/doi/10.1145/641914.641917" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="The Case for the Reduced Instruction Set Computer (RISC)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Case+for+the+Reduced+Instruction+Set+Computer+%28RISC%29&amp;paper=The+Case+for+the+Reduced+Instruction+Set+Computer+%28RISC%29+%28Computer+Architecture+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark The Case for the Reduced Instruction Set Computer (RISC) as read"> Mark as read
@@ -324,8 +353,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Pipelining basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A few bits of state per branch can outperform any compiler-only static prediction.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://courses.cs.washington.edu/courses/csep548/06au/lectures/branchPred.pdf" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="A Study of Branch Prediction Strategies">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://courses.cs.washington.edu/courses/csep548/06au/lectures/branchPred.pdf" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="A Study of Branch Prediction Strategies">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Study+of+Branch+Prediction+Strategies&amp;paper=A+Study+of+Branch+Prediction+Strategies+%28Computer+Architecture+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark A Study of Branch Prediction Strategies as read"> Mark as read
@@ -347,8 +379,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Caches, basic concurrency</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A small state machine per cache line can make multi-core memory look like single-core memory.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://dl.acm.org/doi/10.1145/773453.808204" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="Cache Coherence Protocols (MESI)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://dl.acm.org/doi/10.1145/773453.808204" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="Cache Coherence Protocols (MESI)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Cache+Coherence+Protocols+%28MESI%29&amp;paper=Cache+Coherence+Protocols+%28MESI%29+%28Computer+Architecture+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark Cache Coherence Protocols (MESI) as read"> Mark as read
@@ -370,8 +405,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>RISC, ISA basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>An ISA can be a public good — and the ecosystem benefits enormously from it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://riscv.org/technical/specifications/" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="The RISC-V Instruction Set Manual">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://riscv.org/technical/specifications/" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="The RISC-V Instruction Set Manual">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+RISC-V+Instruction+Set+Manual&amp;paper=The+RISC-V+Instruction+Set+Manual+%28Computer+Architecture+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark The RISC-V Instruction Set Manual as read"> Mark as read
@@ -399,8 +437,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Memory bandwidth, FLOPs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Performance is bounded by the lower of compute roof and memory bandwidth roof.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://crd.lbl.gov/assets/pubs_presos/parlab08-roofline-talk.pdf" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="Roofline: An Insightful Visual Performance Model">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://crd.lbl.gov/assets/pubs_presos/parlab08-roofline-talk.pdf" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="Roofline: An Insightful Visual Performance Model">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Roofline%3A+An+Insightful+Visual+Performance+Model&amp;paper=Roofline%3A+An+Insightful+Visual+Performance+Model+%28Computer+Architecture+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark Roofline: An Insightful Visual Performance Model as read"> Mark as read
@@ -422,8 +463,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic computer organisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Architecture is a quantitative discipline; design choices need numbers attached.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.elsevier.com/books/computer-architecture/hennessy/978-0-12-811905-1" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Computer Architecture: A Quantitative Approach (Hennessy &amp; Patterson, Ch. 1 excerpt)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.elsevier.com/books/computer-architecture/hennessy/978-0-12-811905-1" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Computer Architecture: A Quantitative Approach (Hennessy &amp; Patterson, Ch. 1 excerpt)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Computer+Architecture%3A+A+Quantitative+Approach+%28Hennessy+%26+Patterson%2C+Ch.+1+excerpt%29&amp;paper=Computer+Architecture%3A+A+Quantitative+Approach+%28Hennessy+%26+Patterson%2C+Ch.+1+excerpt%29+%28Computer+Architecture+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Computer Architecture: A Quantitative Approach (Hennessy &amp; Patterson, Ch. 1 excerpt) as read"> Mark as read
@@ -451,8 +495,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Dennard scaling, basic VLSI</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can build the transistors but you can&#x27;t power them all on at once.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://users.cs.utah.edu/~rajeev/cs7820/papers/darksilicon-isca2011.pdf" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="Dark Silicon and the End of Multicore Scaling">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://users.cs.utah.edu/~rajeev/cs7820/papers/darksilicon-isca2011.pdf" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="Dark Silicon and the End of Multicore Scaling">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Dark+Silicon+and+the+End+of+Multicore+Scaling&amp;paper=Dark+Silicon+and+the+End+of+Multicore+Scaling+%28Computer+Architecture+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark Dark Silicon and the End of Multicore Scaling as read"> Mark as read
@@ -474,8 +521,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Computer organisation, networking basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Treat the entire datacenter as one machine when you design it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://research.google/pubs/the-datacenter-as-a-computer-an-introduction-to-the-design-of-warehouse-scale-machines-second-edition/" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="The Datacenter as a Computer">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://research.google/pubs/the-datacenter-as-a-computer-an-introduction-to-the-design-of-warehouse-scale-machines-second-edition/" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="The Datacenter as a Computer">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Datacenter+as+a+Computer&amp;paper=The+Datacenter+as+a+Computer+%28Computer+Architecture+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark The Datacenter as a Computer as read"> Mark as read
@@ -497,8 +547,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Roofline, ISA basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Domain-specific accelerators are the way out of the post-Dennard slump.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://cacm.acm.org/research/a-new-golden-age-for-computer-architecture/" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="A New Golden Age for Computer Architecture">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://cacm.acm.org/research/a-new-golden-age-for-computer-architecture/" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="A New Golden Age for Computer Architecture">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+New+Golden+Age+for+Computer+Architecture&amp;paper=A+New+Golden+Age+for+Computer+Architecture+%28Computer+Architecture+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark A New Golden Age for Computer Architecture as read"> Mark as read
@@ -526,8 +579,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Computer organisation, SIMD</p></div>
     <div class="p-field"><b>Key takeaway</b><p>GPUs aren&#x27;t graphics cards anymore — they&#x27;re a parallel computing primitive.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://ieeexplore.ieee.org/document/4523358" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="NVIDIA Tesla: A Unified Graphics and Computing Architecture (CUDA)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://ieeexplore.ieee.org/document/4523358" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="NVIDIA Tesla: A Unified Graphics and Computing Architecture (CUDA)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+NVIDIA+Tesla%3A+A+Unified+Graphics+and+Computing+Architecture+%28CUDA%29&amp;paper=NVIDIA+Tesla%3A+A+Unified+Graphics+and+Computing+Architecture+%28CUDA%29+%28Computer+Architecture+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark NVIDIA Tesla: A Unified Graphics and Computing Architecture (CUDA) as read"> Mark as read
@@ -549,8 +605,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Roofline, matrix multiply</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A purpose-built matrix multiplier annihilates a general-purpose accelerator on its target task.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1704.04760" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="In-Datacenter Performance Analysis of a Tensor Processing Unit (TPU)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1704.04760" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="In-Datacenter Performance Analysis of a Tensor Processing Unit (TPU)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+In-Datacenter+Performance+Analysis+of+a+Tensor+Processing+Unit+%28TPU%29&amp;paper=In-Datacenter+Performance+Analysis+of+a+Tensor+Processing+Unit+%28TPU%29+%28Computer+Architecture+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark In-Datacenter Performance Analysis of a Tensor Processing Unit (TPU) as read"> Mark as read
@@ -572,8 +631,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>CNN basics, memory hierarchy</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Where data flows on the chip matters more than how fast you can compute on it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.rle.mit.edu/eems/wp-content/uploads/2016/01/eyeriss_isscc_2016.pdf" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="Eyeriss: A Spatial Architecture for Energy-Efficient CNN Inference">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.rle.mit.edu/eems/wp-content/uploads/2016/01/eyeriss_isscc_2016.pdf" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="Eyeriss: A Spatial Architecture for Energy-Efficient CNN Inference">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Eyeriss%3A+A+Spatial+Architecture+for+Energy-Efficient+CNN+Inference&amp;paper=Eyeriss%3A+A+Spatial+Architecture+for+Energy-Efficient+CNN+Inference+%28Computer+Architecture+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark Eyeriss: A Spatial Architecture for Energy-Efficient CNN Inference as read"> Mark as read
@@ -595,8 +657,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TPU, multi-core architecture</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Sometimes the right answer is to make the chip way bigger, not smaller.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cerebras.net/wp-content/uploads/2021/04/Cerebras-CS-2-Whitepaper.pdf" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="Cerebras Wafer-Scale Engine">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cerebras.net/wp-content/uploads/2021/04/Cerebras-CS-2-Whitepaper.pdf" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="Cerebras Wafer-Scale Engine">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Cerebras+Wafer-Scale+Engine&amp;paper=Cerebras+Wafer-Scale+Engine+%28Computer+Architecture+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark Cerebras Wafer-Scale Engine as read"> Mark as read
@@ -624,8 +689,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Branch prediction, caches, basic OS</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Performance optimisations create observable side channels — even when &quot;no instruction commits&quot;.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://spectreattack.com/spectre.pdf" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="Spectre Attacks: Exploiting Speculative Execution">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://spectreattack.com/spectre.pdf" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="Spectre Attacks: Exploiting Speculative Execution">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Spectre+Attacks%3A+Exploiting+Speculative+Execution&amp;paper=Spectre+Attacks%3A+Exploiting+Speculative+Execution+%28Computer+Architecture+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark Spectre Attacks: Exploiting Speculative Execution as read"> Mark as read
@@ -647,8 +715,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Spectre, OS memory protection</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Out-of-order execution can briefly violate isolation in measurable ways.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://meltdownattack.com/meltdown.pdf" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="Meltdown: Reading Kernel Memory from User Space">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://meltdownattack.com/meltdown.pdf" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="Meltdown: Reading Kernel Memory from User Space">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Meltdown%3A+Reading+Kernel+Memory+from+User+Space&amp;paper=Meltdown%3A+Reading+Kernel+Memory+from+User+Space+%28Computer+Architecture+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark Meltdown: Reading Kernel Memory from User Space as read"> Mark as read
@@ -670,8 +741,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>VLSI basics, computer organisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Smaller dies, packaged together, often beat one big monolithic die.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://ieeexplore.ieee.org/document/9499852" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="Chiplet Heterogeneous Integration">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://ieeexplore.ieee.org/document/9499852" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="Chiplet Heterogeneous Integration">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Chiplet+Heterogeneous+Integration&amp;paper=Chiplet+Heterogeneous+Integration+%28Computer+Architecture+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark Chiplet Heterogeneous Integration as read"> Mark as read
@@ -693,8 +767,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>CUDA, collective communication</p></div>
     <div class="p-field"><b>Key takeaway</b><p>For trillion-parameter models, the architecture is the compiler, the network, and the partitioning.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2006.16668" target="_blank" rel="noopener"
-        data-paper-id="21" data-paper-title="Scaling DNNs to Trillions of Parameters with GShard">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2006.16668" target="_blank" rel="noopener"
+          data-paper-id="21" data-paper-title="Scaling DNNs to Trillions of Parameters with GShard">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Scaling+DNNs+to+Trillions+of+Parameters+with+GShard&amp;paper=Scaling+DNNs+to+Trillions+of+Parameters+with+GShard+%28Computer+Architecture+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="21"
           aria-label="Mark Scaling DNNs to Trillions of Parameters with GShard as read"> Mark as read
@@ -716,8 +793,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic statistics, computer organisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most architecture papers are wrong about something; methodology is how you avoid being one of them.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://link.springer.com/book/10.1007/978-3-031-01734-2" target="_blank" rel="noopener"
-        data-paper-id="22" data-paper-title="Computer Architecture Performance Evaluation Methods">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://link.springer.com/book/10.1007/978-3-031-01734-2" target="_blank" rel="noopener"
+          data-paper-id="22" data-paper-title="Computer Architecture Performance Evaluation Methods">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Computer+Architecture+Performance+Evaluation+Methods&amp;paper=Computer+Architecture+Performance+Evaluation+Methods+%28Computer+Architecture+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="22"
           aria-label="Mark Computer Architecture Performance Evaluation Methods as read"> Mark as read
@@ -726,6 +806,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Computer+Architecture&amp;roadmap=Computer+Architecture">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Computer+Architecture+%E2%80%94+&amp;roadmap=Computer+Architecture"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Computer+Architecture+%E2%80%94+ordering&amp;roadmap=Computer+Architecture&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Computer+Architecture+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Computer+Architecture%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../information-retrieval/"><span class="dir">← Previous roadmap</span>Information Retrieval</a>
     <a href="../computational-biology/"><span class="dir">Next roadmap →</span>Computational Biology</a>

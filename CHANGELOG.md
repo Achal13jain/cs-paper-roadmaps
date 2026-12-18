@@ -6,6 +6,8 @@ Meaningful content and product changes are documented here. Routine generated-fi
 
 ### Added
 
+- Visible review dates, linked maintainer attribution, and independent subject-review status for every roadmap.
+- Pre-filled roadmap and paper feedback actions, plus a subject-reviewer intake form.
 - A Machine Learning Systems roadmap.
 - Standalone, indexable pages for all 12 roadmaps.
 - Saved per-roadmap reading progress in the browser.

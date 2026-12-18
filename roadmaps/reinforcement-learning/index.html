@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Reinforcement Learning", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/reinforcement-learning/"}]}, {"@type": "ItemList", "name": "Reinforcement Learning paper roadmap", "description": "From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning — the policies, values, and self-play recipes that built modern decision-making systems.", "numberOfItems": 27, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learning to Predict by the Methods of Temporal Differences", "url": "http://incompleteideas.net/papers/sutton-88-with-erratum.pdf"}, {"@type": "ListItem", "position": 2, "name": "Learning from Delayed Rewards (Q-Learning)", "url": "http://www.cs.rhul.ac.uk/~chrisw/new_thesis.pdf"}, {"@type": "ListItem", "position": 3, "name": "Simple Statistical Gradient-Following Algorithms (REINFORCE)", "url": "https://link.springer.com/article/10.1007/BF00992696"}, {"@type": "ListItem", "position": 4, "name": "Temporal Difference Learning and TD-Gammon", "url": "https://www.csd.uwo.ca/~xling/cs346a/extra/tdgammon.pdf"}, {"@type": "ListItem", "position": 5, "name": "Policy Gradient Methods for Reinforcement Learning with Function Approximation", "url": "https://homes.cs.washington.edu/~todorov/courses/amath579/reading/PolicyGradient.pdf"}, {"@type": "ListItem", "position": 6, "name": "Playing Atari with Deep Reinforcement Learning (DQN)", "url": "https://arxiv.org/abs/1312.5602"}, {"@type": "ListItem", "position": 7, "name": "Human-Level Control through Deep Reinforcement Learning (Nature DQN)", "url": "https://www.nature.com/articles/nature14236"}, {"@type": "ListItem", "position": 8, "name": "Deep Reinforcement Learning with Double Q-learning", "url": "https://arxiv.org/abs/1509.06461"}, {"@type": "ListItem", "position": 9, "name": "Prioritized Experience Replay", "url": "https://arxiv.org/abs/1511.05952"}, {"@type": "ListItem", "position": 10, "name": "Dueling Network Architectures for Deep RL", "url": "https://arxiv.org/abs/1511.06581"}, {"@type": "ListItem", "position": 11, "name": "Rainbow: Combining Improvements in Deep RL", "url": "https://arxiv.org/abs/1710.02298"}, {"@type": "ListItem", "position": 12, "name": "Asynchronous Methods for Deep Reinforcement Learning (A3C)", "url": "https://arxiv.org/abs/1602.01783"}, {"@type": "ListItem", "position": 13, "name": "Trust Region Policy Optimization (TRPO)", "url": "https://arxiv.org/abs/1502.05477"}, {"@type": "ListItem", "position": 14, "name": "Proximal Policy Optimization (PPO)", "url": "https://arxiv.org/abs/1707.06347"}, {"@type": "ListItem", "position": 15, "name": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE)", "url": "https://arxiv.org/abs/1506.02438"}, {"@type": "ListItem", "position": 16, "name": "Continuous Control with Deep Reinforcement Learning (DDPG)", "url": "https://arxiv.org/abs/1509.02971"}, {"@type": "ListItem", "position": 17, "name": "Soft Actor-Critic (SAC)", "url": "https://arxiv.org/abs/1801.01290"}, {"@type": "ListItem", "position": 18, "name": "Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)", "url": "https://www.nature.com/articles/nature16961"}, {"@type": "ListItem", "position": 19, "name": "Mastering the Game of Go without Human Knowledge (AlphaGo Zero)", "url": "https://www.nature.com/articles/nature24270"}, {"@type": "ListItem", "position": 20, "name": "A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go (AlphaZero)", "url": "https://arxiv.org/abs/1712.01815"}, {"@type": "ListItem", "position": 21, "name": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)", "url": "https://arxiv.org/abs/1911.08265"}, {"@type": "ListItem", "position": 22, "name": "Decision Transformer: Reinforcement Learning via Sequence Modeling", "url": "https://arxiv.org/abs/2106.01345"}, {"@type": "ListItem", "position": 23, "name": "Deep Reinforcement Learning from Human Preferences (RLHF)", "url": "https://arxiv.org/abs/1706.03741"}, {"@type": "ListItem", "position": 24, "name": "Mastering Diverse Domains through World Models (DreamerV3)", "url": "https://arxiv.org/abs/2301.04104"}, {"@type": "ListItem", "position": 25, "name": "Grandmaster Level in StarCraft II (AlphaStar)", "url": "https://www.nature.com/articles/s41586-019-1724-z"}, {"@type": "ListItem", "position": 26, "name": "Discovering Faster Matrix Multiplication Algorithms with RL (AlphaTensor)", "url": "https://www.nature.com/articles/s41586-022-05172-4"}, {"@type": "ListItem", "position": 27, "name": "Conservative Q-Learning for Offline Reinforcement Learning (CQL)", "url": "https://arxiv.org/abs/2006.04779"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Reinforcement Learning", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/reinforcement-learning/"}]}, {"@type": "ItemList", "name": "Reinforcement Learning paper roadmap", "description": "From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning — the policies, values, and self-play recipes that built modern decision-making systems.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 27, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learning to Predict by the Methods of Temporal Differences", "url": "http://incompleteideas.net/papers/sutton-88-with-erratum.pdf"}, {"@type": "ListItem", "position": 2, "name": "Learning from Delayed Rewards (Q-Learning)", "url": "http://www.cs.rhul.ac.uk/~chrisw/new_thesis.pdf"}, {"@type": "ListItem", "position": 3, "name": "Simple Statistical Gradient-Following Algorithms (REINFORCE)", "url": "https://link.springer.com/article/10.1007/BF00992696"}, {"@type": "ListItem", "position": 4, "name": "Temporal Difference Learning and TD-Gammon", "url": "https://www.csd.uwo.ca/~xling/cs346a/extra/tdgammon.pdf"}, {"@type": "ListItem", "position": 5, "name": "Policy Gradient Methods for Reinforcement Learning with Function Approximation", "url": "https://homes.cs.washington.edu/~todorov/courses/amath579/reading/PolicyGradient.pdf"}, {"@type": "ListItem", "position": 6, "name": "Playing Atari with Deep Reinforcement Learning (DQN)", "url": "https://arxiv.org/abs/1312.5602"}, {"@type": "ListItem", "position": 7, "name": "Human-Level Control through Deep Reinforcement Learning (Nature DQN)", "url": "https://www.nature.com/articles/nature14236"}, {"@type": "ListItem", "position": 8, "name": "Deep Reinforcement Learning with Double Q-learning", "url": "https://arxiv.org/abs/1509.06461"}, {"@type": "ListItem", "position": 9, "name": "Prioritized Experience Replay", "url": "https://arxiv.org/abs/1511.05952"}, {"@type": "ListItem", "position": 10, "name": "Dueling Network Architectures for Deep RL", "url": "https://arxiv.org/abs/1511.06581"}, {"@type": "ListItem", "position": 11, "name": "Rainbow: Combining Improvements in Deep RL", "url": "https://arxiv.org/abs/1710.02298"}, {"@type": "ListItem", "position": 12, "name": "Asynchronous Methods for Deep Reinforcement Learning (A3C)", "url": "https://arxiv.org/abs/1602.01783"}, {"@type": "ListItem", "position": 13, "name": "Trust Region Policy Optimization (TRPO)", "url": "https://arxiv.org/abs/1502.05477"}, {"@type": "ListItem", "position": 14, "name": "Proximal Policy Optimization (PPO)", "url": "https://arxiv.org/abs/1707.06347"}, {"@type": "ListItem", "position": 15, "name": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE)", "url": "https://arxiv.org/abs/1506.02438"}, {"@type": "ListItem", "position": 16, "name": "Continuous Control with Deep Reinforcement Learning (DDPG)", "url": "https://arxiv.org/abs/1509.02971"}, {"@type": "ListItem", "position": 17, "name": "Soft Actor-Critic (SAC)", "url": "https://arxiv.org/abs/1801.01290"}, {"@type": "ListItem", "position": 18, "name": "Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)", "url": "https://www.nature.com/articles/nature16961"}, {"@type": "ListItem", "position": 19, "name": "Mastering the Game of Go without Human Knowledge (AlphaGo Zero)", "url": "https://www.nature.com/articles/nature24270"}, {"@type": "ListItem", "position": 20, "name": "A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go (AlphaZero)", "url": "https://arxiv.org/abs/1712.01815"}, {"@type": "ListItem", "position": 21, "name": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)", "url": "https://arxiv.org/abs/1911.08265"}, {"@type": "ListItem", "position": 22, "name": "Decision Transformer: Reinforcement Learning via Sequence Modeling", "url": "https://arxiv.org/abs/2106.01345"}, {"@type": "ListItem", "position": 23, "name": "Deep Reinforcement Learning from Human Preferences (RLHF)", "url": "https://arxiv.org/abs/1706.03741"}, {"@type": "ListItem", "position": 24, "name": "Mastering Diverse Domains through World Models (DreamerV3)", "url": "https://arxiv.org/abs/2301.04104"}, {"@type": "ListItem", "position": 25, "name": "Grandmaster Level in StarCraft II (AlphaStar)", "url": "https://www.nature.com/articles/s41586-019-1724-z"}, {"@type": "ListItem", "position": 26, "name": "Discovering Faster Matrix Multiplication Algorithms with RL (AlphaTensor)", "url": "https://www.nature.com/articles/s41586-022-05172-4"}, {"@type": "ListItem", "position": 27, "name": "Conservative Q-Learning for Offline Reinforcement Learning (CQL)", "url": "https://arxiv.org/abs/2006.04779"}]}]}</script>
 </head>
 <body data-roadmap="reinforcement-learning">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>8</b> levels</span>
     <span>Included papers <b>1957 – 2024</b></span>
     <span>MVRP <b>4</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 27</strong> papers read. Progress stays in this browser.</div>
@@ -170,13 +183,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-17">Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)</a></li>
 <li><a href="#paper-22">Deep Reinforcement Learning from Human Preferences (RLHF)</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 27 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 27 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Foundations</span>
@@ -196,8 +210,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Calculus, Markov chains</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Bootstrapping — learning a guess from a guess — is the central trick of value-based RL.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="http://incompleteideas.net/papers/sutton-88-with-erratum.pdf" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="Learning to Predict by the Methods of Temporal Differences">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="http://incompleteideas.net/papers/sutton-88-with-erratum.pdf" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="Learning to Predict by the Methods of Temporal Differences">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Learning+to+Predict+by+the+Methods+of+Temporal+Differences&amp;paper=Learning+to+Predict+by+the+Methods+of+Temporal+Differences+%28Reinforcement+Learning+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark Learning to Predict by the Methods of Temporal Differences as read"> Mark as read
@@ -219,8 +236,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TD learning, basic MDPs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can learn the optimal policy without knowing the environment&#x27;s dynamics.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="http://www.cs.rhul.ac.uk/~chrisw/new_thesis.pdf" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="Learning from Delayed Rewards (Q-Learning)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="http://www.cs.rhul.ac.uk/~chrisw/new_thesis.pdf" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="Learning from Delayed Rewards (Q-Learning)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Learning+from+Delayed+Rewards+%28Q-Learning%29&amp;paper=Learning+from+Delayed+Rewards+%28Q-Learning%29+%28Reinforcement+Learning+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark Learning from Delayed Rewards (Q-Learning) as read"> Mark as read
@@ -242,8 +262,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Calculus, basic probability</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can do gradient descent on expected reward by sampling and weighting log-probabilities.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://link.springer.com/article/10.1007/BF00992696" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="Simple Statistical Gradient-Following Algorithms (REINFORCE)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://link.springer.com/article/10.1007/BF00992696" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="Simple Statistical Gradient-Following Algorithms (REINFORCE)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Simple+Statistical+Gradient-Following+Algorithms+%28REINFORCE%29&amp;paper=Simple+Statistical+Gradient-Following+Algorithms+%28REINFORCE%29+%28Reinforcement+Learning+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark Simple Statistical Gradient-Following Algorithms (REINFORCE) as read"> Mark as read
@@ -271,8 +294,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TD learning, neural network basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Self-play teaches the agent things no human dataset could.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.csd.uwo.ca/~xling/cs346a/extra/tdgammon.pdf" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="Temporal Difference Learning and TD-Gammon">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.csd.uwo.ca/~xling/cs346a/extra/tdgammon.pdf" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="Temporal Difference Learning and TD-Gammon">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Temporal+Difference+Learning+and+TD-Gammon&amp;paper=Temporal+Difference+Learning+and+TD-Gammon+%28Reinforcement+Learning+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark Temporal Difference Learning and TD-Gammon as read"> Mark as read
@@ -294,8 +320,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>REINFORCE, multivariable calculus</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can scale policy gradients to neural networks without breaking convergence guarantees.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://homes.cs.washington.edu/~todorov/courses/amath579/reading/PolicyGradient.pdf" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Policy Gradient Methods for Reinforcement Learning with Function Approximation">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://homes.cs.washington.edu/~todorov/courses/amath579/reading/PolicyGradient.pdf" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Policy Gradient Methods for Reinforcement Learning with Function Approximation">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Policy+Gradient+Methods+for+Reinforcement+Learning+with+Function+Approximation&amp;paper=Policy+Gradient+Methods+for+Reinforcement+Learning+with+Function+Approximation+%28Reinforcement+Learning+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Policy Gradient Methods for Reinforcement Learning with Function Approximation as read"> Mark as read
@@ -323,8 +352,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Q-learning, AlexNet</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Replay buffer + target network are the duct tape that makes deep value-based RL stable.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="Playing Atari with Deep Reinforcement Learning (DQN)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="Playing Atari with Deep Reinforcement Learning (DQN)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Playing+Atari+with+Deep+Reinforcement+Learning+%28DQN%29&amp;paper=Playing+Atari+with+Deep+Reinforcement+Learning+%28DQN%29+%28Reinforcement+Learning+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark Playing Atari with Deep Reinforcement Learning (DQN) as read"> Mark as read
@@ -346,8 +378,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DQN</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A single neural architecture, hyperparameters fixed, can reach human level across diverse tasks.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/nature14236" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="Human-Level Control through Deep Reinforcement Learning (Nature DQN)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/nature14236" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="Human-Level Control through Deep Reinforcement Learning (Nature DQN)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Human-Level+Control+through+Deep+Reinforcement+Learning+%28Nature+DQN%29&amp;paper=Human-Level+Control+through+Deep+Reinforcement+Learning+%28Nature+DQN%29+%28Reinforcement+Learning+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark Human-Level Control through Deep Reinforcement Learning (Nature DQN) as read"> Mark as read
@@ -375,8 +410,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DQN</p></div>
     <div class="p-field"><b>Key takeaway</b><p>The max in Q-learning is biased upward; you can fix it almost for free.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1509.06461" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="Deep Reinforcement Learning with Double Q-learning">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1509.06461" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="Deep Reinforcement Learning with Double Q-learning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Deep+Reinforcement+Learning+with+Double+Q-learning&amp;paper=Deep+Reinforcement+Learning+with+Double+Q-learning+%28Reinforcement+Learning+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark Deep Reinforcement Learning with Double Q-learning as read"> Mark as read
@@ -398,8 +436,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DQN</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Not all transitions teach equally — sample the surprising ones more.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1511.05952" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="Prioritized Experience Replay">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1511.05952" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="Prioritized Experience Replay">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Prioritized+Experience+Replay&amp;paper=Prioritized+Experience+Replay+%28Reinforcement+Learning+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark Prioritized Experience Replay as read"> Mark as read
@@ -421,8 +462,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DQN</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Decompose Q into how good is this state plus how much better is this action than average.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1511.06581" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Dueling Network Architectures for Deep RL">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1511.06581" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Dueling Network Architectures for Deep RL">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Dueling+Network+Architectures+for+Deep+RL&amp;paper=Dueling+Network+Architectures+for+Deep+RL+%28Reinforcement+Learning+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Dueling Network Architectures for Deep RL as read"> Mark as read
@@ -444,8 +488,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DQN, Double DQN, PER</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most DQN improvements are complementary, not redundant.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1710.02298" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="Rainbow: Combining Improvements in Deep RL">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1710.02298" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="Rainbow: Combining Improvements in Deep RL">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Rainbow%3A+Combining+Improvements+in+Deep+RL&amp;paper=Rainbow%3A+Combining+Improvements+in+Deep+RL+%28Reinforcement+Learning+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark Rainbow: Combining Improvements in Deep RL as read"> Mark as read
@@ -473,8 +520,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Policy gradient, actor–critic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Diversity from parallel actors substitutes for the diversity of a replay buffer.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1602.01783" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="Asynchronous Methods for Deep Reinforcement Learning (A3C)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1602.01783" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="Asynchronous Methods for Deep Reinforcement Learning (A3C)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Asynchronous+Methods+for+Deep+Reinforcement+Learning+%28A3C%29&amp;paper=Asynchronous+Methods+for+Deep+Reinforcement+Learning+%28A3C%29+%28Reinforcement+Learning+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark Asynchronous Methods for Deep Reinforcement Learning (A3C) as read"> Mark as read
@@ -496,8 +546,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Policy gradient, KL divergence</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Limit how far the policy moves per update and you avoid catastrophic collapses.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1502.05477" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="Trust Region Policy Optimization (TRPO)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1502.05477" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="Trust Region Policy Optimization (TRPO)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Trust+Region+Policy+Optimization+%28TRPO%29&amp;paper=Trust+Region+Policy+Optimization+%28TRPO%29+%28Reinforcement+Learning+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark Trust Region Policy Optimization (TRPO) as read"> Mark as read
@@ -519,8 +572,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TRPO, basic optimisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A clipped surrogate objective gives 90% of TRPO&#x27;s benefit at 10% of the complexity.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="Proximal Policy Optimization (PPO)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="Proximal Policy Optimization (PPO)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Proximal+Policy+Optimization+%28PPO%29&amp;paper=Proximal+Policy+Optimization+%28PPO%29+%28Reinforcement+Learning+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark Proximal Policy Optimization (PPO) as read"> Mark as read
@@ -542,8 +598,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TD learning, policy gradient</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Advantage estimation is a bias–variance dial, and tuning it matters as much as the algorithm.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1506.02438" target="_blank" rel="noopener"
-        data-paper-id="26" data-paper-title="High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1506.02438" target="_blank" rel="noopener"
+          data-paper-id="26" data-paper-title="High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+High-Dimensional+Continuous+Control+Using+Generalized+Advantage+Estimation+%28GAE%29&amp;paper=High-Dimensional+Continuous+Control+Using+Generalized+Advantage+Estimation+%28GAE%29+%28Reinforcement+Learning+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="26"
           aria-label="Mark High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE) as read"> Mark as read
@@ -571,8 +630,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DQN, deterministic policy gradient</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Off-policy + actor–critic + replay works in continuous spaces too.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1509.02971" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="Continuous Control with Deep Reinforcement Learning (DDPG)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1509.02971" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="Continuous Control with Deep Reinforcement Learning (DDPG)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Continuous+Control+with+Deep+Reinforcement+Learning+%28DDPG%29&amp;paper=Continuous+Control+with+Deep+Reinforcement+Learning+%28DDPG%29+%28Reinforcement+Learning+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark Continuous Control with Deep Reinforcement Learning (DDPG) as read"> Mark as read
@@ -594,8 +656,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DDPG, entropy regularisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Encouraging entropy in the policy prevents premature convergence to brittle solutions.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1801.01290" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="Soft Actor-Critic (SAC)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1801.01290" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="Soft Actor-Critic (SAC)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Soft+Actor-Critic+%28SAC%29&amp;paper=Soft+Actor-Critic+%28SAC%29+%28Reinforcement+Learning+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark Soft Actor-Critic (SAC) as read"> Mark as read
@@ -623,8 +688,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TD learning, CNNs, basic search algorithms</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Learned heuristics + planning is far more powerful than either alone.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/nature16961" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/nature16961" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mastering+the+Game+of+Go+with+Deep+Neural+Networks+and+Tree+Search+%28AlphaGo%29&amp;paper=Mastering+the+Game+of+Go+with+Deep+Neural+Networks+and+Tree+Search+%28AlphaGo%29+%28Reinforcement+Learning+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo) as read"> Mark as read
@@ -646,8 +714,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaGo</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Human data was a crutch, not a foundation.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/nature24270" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="Mastering the Game of Go without Human Knowledge (AlphaGo Zero)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/nature24270" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="Mastering the Game of Go without Human Knowledge (AlphaGo Zero)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mastering+the+Game+of+Go+without+Human+Knowledge+%28AlphaGo+Zero%29&amp;paper=Mastering+the+Game+of+Go+without+Human+Knowledge+%28AlphaGo+Zero%29+%28Reinforcement+Learning+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark Mastering the Game of Go without Human Knowledge (AlphaGo Zero) as read"> Mark as read
@@ -669,8 +740,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaGo Zero</p></div>
     <div class="p-field"><b>Key takeaway</b><p>The same algorithm should work for any two-player perfect-information game.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1712.01815" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go (AlphaZero)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1712.01815" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go (AlphaZero)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+General+Reinforcement+Learning+Algorithm+that+Masters+Chess%2C+Shogi%2C+and+Go+%28AlphaZero%29&amp;paper=A+General+Reinforcement+Learning+Algorithm+that+Masters+Chess%2C+Shogi%2C+and+Go+%28AlphaZero%29+%28Reinforcement+Learning+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go (AlphaZero) as read"> Mark as read
@@ -692,8 +766,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaZero</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You don&#x27;t need the real rules of the game if you can learn a useful enough surrogate.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1911.08265" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1911.08265" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mastering+Atari%2C+Go%2C+Chess+and+Shogi+by+Planning+with+a+Learned+Model+%28MuZero%29&amp;paper=Mastering+Atari%2C+Go%2C+Chess+and+Shogi+by+Planning+with+a+Learned+Model+%28MuZero%29+%28Reinforcement+Learning+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero) as read"> Mark as read
@@ -721,8 +798,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformers, offline RL</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can solve some RL problems by just doing supervised learning on past trajectories.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2106.01345" target="_blank" rel="noopener"
-        data-paper-id="21" data-paper-title="Decision Transformer: Reinforcement Learning via Sequence Modeling">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2106.01345" target="_blank" rel="noopener"
+          data-paper-id="21" data-paper-title="Decision Transformer: Reinforcement Learning via Sequence Modeling">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Decision+Transformer%3A+Reinforcement+Learning+via+Sequence+Modeling&amp;paper=Decision+Transformer%3A+Reinforcement+Learning+via+Sequence+Modeling+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="21"
           aria-label="Mark Decision Transformer: Reinforcement Learning via Sequence Modeling as read"> Mark as read
@@ -744,8 +824,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>PPO, basic preference learning</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Humans can label preferences far more reliably than they can specify reward functions.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener"
-        data-paper-id="22" data-paper-title="Deep Reinforcement Learning from Human Preferences (RLHF)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener"
+          data-paper-id="22" data-paper-title="Deep Reinforcement Learning from Human Preferences (RLHF)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Deep+Reinforcement+Learning+from+Human+Preferences+%28RLHF%29&amp;paper=Deep+Reinforcement+Learning+from+Human+Preferences+%28RLHF%29+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="22"
           aria-label="Mark Deep Reinforcement Learning from Human Preferences (RLHF) as read"> Mark as read
@@ -767,8 +850,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>MuZero, recurrent world models</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A well-trained world model can replace a lot of hand-tuned RL machinery.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener"
-        data-paper-id="23" data-paper-title="Mastering Diverse Domains through World Models (DreamerV3)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener"
+          data-paper-id="23" data-paper-title="Mastering Diverse Domains through World Models (DreamerV3)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mastering+Diverse+Domains+through+World+Models+%28DreamerV3%29&amp;paper=Mastering+Diverse+Domains+through+World+Models+%28DreamerV3%29+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="23"
           aria-label="Mark Mastering Diverse Domains through World Models (DreamerV3) as read"> Mark as read
@@ -790,8 +876,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaZero, imitation learning</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Population-based training avoids self-play exploits and produces robust strategies.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/s41586-019-1724-z" target="_blank" rel="noopener"
-        data-paper-id="24" data-paper-title="Grandmaster Level in StarCraft II (AlphaStar)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/s41586-019-1724-z" target="_blank" rel="noopener"
+          data-paper-id="24" data-paper-title="Grandmaster Level in StarCraft II (AlphaStar)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Grandmaster+Level+in+StarCraft+II+%28AlphaStar%29&amp;paper=Grandmaster+Level+in+StarCraft+II+%28AlphaStar%29+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="24"
           aria-label="Mark Grandmaster Level in StarCraft II (AlphaStar) as read"> Mark as read
@@ -813,8 +902,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>AlphaZero, basic linear algebra</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Game-playing RL agents can rediscover and invent algorithms.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/s41586-022-05172-4" target="_blank" rel="noopener"
-        data-paper-id="25" data-paper-title="Discovering Faster Matrix Multiplication Algorithms with RL (AlphaTensor)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/s41586-022-05172-4" target="_blank" rel="noopener"
+          data-paper-id="25" data-paper-title="Discovering Faster Matrix Multiplication Algorithms with RL (AlphaTensor)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Discovering+Faster+Matrix+Multiplication+Algorithms+with+RL+%28AlphaTensor%29&amp;paper=Discovering+Faster+Matrix+Multiplication+Algorithms+with+RL+%28AlphaTensor%29+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="25"
           aria-label="Mark Discovering Faster Matrix Multiplication Algorithms with RL (AlphaTensor) as read"> Mark as read
@@ -836,8 +928,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Q-learning, SAC</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Offline RL fails from overestimating unseen actions; pessimism is the fix.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2006.04779" target="_blank" rel="noopener"
-        data-paper-id="27" data-paper-title="Conservative Q-Learning for Offline Reinforcement Learning (CQL)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2006.04779" target="_blank" rel="noopener"
+          data-paper-id="27" data-paper-title="Conservative Q-Learning for Offline Reinforcement Learning (CQL)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Conservative+Q-Learning+for+Offline+Reinforcement+Learning+%28CQL%29&amp;paper=Conservative+Q-Learning+for+Offline+Reinforcement+Learning+%28CQL%29+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="27"
           aria-label="Mark Conservative Q-Learning for Offline Reinforcement Learning (CQL) as read"> Mark as read
@@ -846,6 +941,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Reinforcement+Learning&amp;roadmap=Reinforcement+Learning">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Reinforcement+Learning+%E2%80%94+&amp;roadmap=Reinforcement+Learning"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Reinforcement+Learning+%E2%80%94+ordering&amp;roadmap=Reinforcement+Learning&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Reinforcement+Learning+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Reinforcement+Learning%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../computer-vision/"><span class="dir">← Previous roadmap</span>Computer Vision</a>
     <a href="../distributed-systems/"><span class="dir">Next roadmap →</span>Distributed Systems</a>

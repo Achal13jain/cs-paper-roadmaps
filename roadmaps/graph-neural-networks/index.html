@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Graph Neural Networks", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/graph-neural-networks/"}]}, {"@type": "ItemList", "name": "Graph Neural Networks paper roadmap", "description": "From random-walk embeddings to molecular structure prediction — how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.", "numberOfItems": 23, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DeepWalk: Online Learning of Social Representations", "url": "https://arxiv.org/abs/1403.6652"}, {"@type": "ListItem", "position": 2, "name": "LINE: Large-scale Information Network Embedding", "url": "https://arxiv.org/abs/1503.03578"}, {"@type": "ListItem", "position": 3, "name": "node2vec: Scalable Feature Learning for Networks", "url": "https://arxiv.org/abs/1607.00653"}, {"@type": "ListItem", "position": 4, "name": "Spectral Networks and Locally Connected Networks on Graphs", "url": "https://arxiv.org/abs/1312.6203"}, {"@type": "ListItem", "position": 5, "name": "Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering (ChebNet)", "url": "https://arxiv.org/abs/1606.09375"}, {"@type": "ListItem", "position": 6, "name": "Semi-Supervised Classification with Graph Convolutional Networks (GCN)", "url": "https://arxiv.org/abs/1609.02907"}, {"@type": "ListItem", "position": 7, "name": "Inductive Representation Learning on Large Graphs (GraphSAGE)", "url": "https://arxiv.org/abs/1706.02216"}, {"@type": "ListItem", "position": 8, "name": "Graph Attention Networks (GAT)", "url": "https://arxiv.org/abs/1710.10903"}, {"@type": "ListItem", "position": 9, "name": "Neural Message Passing for Quantum Chemistry (MPNN)", "url": "https://arxiv.org/abs/1704.01212"}, {"@type": "ListItem", "position": 10, "name": "How Powerful are Graph Neural Networks? (GIN)", "url": "https://arxiv.org/abs/1810.00826"}, {"@type": "ListItem", "position": 11, "name": "Deep Graph Infomax (DGI)", "url": "https://arxiv.org/abs/1809.10341"}, {"@type": "ListItem", "position": 12, "name": "Relational Inductive Biases, Deep Learning, and Graph Networks", "url": "https://arxiv.org/abs/1806.01261"}, {"@type": "ListItem", "position": 13, "name": "Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSAGE)", "url": "https://arxiv.org/abs/1806.01973"}, {"@type": "ListItem", "position": 14, "name": "Cluster-GCN: An Efficient Algorithm for Training Deep and Large GCNs", "url": "https://arxiv.org/abs/1905.07953"}, {"@type": "ListItem", "position": 15, "name": "GraphSAINT: Graph Sampling Based Inductive Learning Method", "url": "https://arxiv.org/abs/1907.04931"}, {"@type": "ListItem", "position": 16, "name": "Modeling Relational Data with Graph Convolutional Networks (R-GCN)", "url": "https://arxiv.org/abs/1703.06103"}, {"@type": "ListItem", "position": 17, "name": "Heterogeneous Graph Attention Network (HAN)", "url": "https://arxiv.org/abs/1903.07293"}, {"@type": "ListItem", "position": 18, "name": "SchNet: A Continuous-Filter Convolutional Neural Network for Modeling Quantum Interactions", "url": "https://arxiv.org/abs/1706.08566"}, {"@type": "ListItem", "position": 19, "name": "Directional Message Passing for Molecular Graphs (DimeNet)", "url": "https://arxiv.org/abs/2003.03123"}, {"@type": "ListItem", "position": 20, "name": "Highly Accurate Protein Structure Prediction with AlphaFold 2", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 21, "name": "Do Transformers Really Perform Bad for Graph Representation? (Graphormer)", "url": "https://arxiv.org/abs/2106.05234"}, {"@type": "ListItem", "position": 22, "name": "Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS)", "url": "https://arxiv.org/abs/2205.12454"}, {"@type": "ListItem", "position": 23, "name": "GFlowNet Foundations", "url": "https://arxiv.org/abs/2111.09266"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Graph Neural Networks", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/graph-neural-networks/"}]}, {"@type": "ItemList", "name": "Graph Neural Networks paper roadmap", "description": "From random-walk embeddings to molecular structure prediction — how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 23, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DeepWalk: Online Learning of Social Representations", "url": "https://arxiv.org/abs/1403.6652"}, {"@type": "ListItem", "position": 2, "name": "LINE: Large-scale Information Network Embedding", "url": "https://arxiv.org/abs/1503.03578"}, {"@type": "ListItem", "position": 3, "name": "node2vec: Scalable Feature Learning for Networks", "url": "https://arxiv.org/abs/1607.00653"}, {"@type": "ListItem", "position": 4, "name": "Spectral Networks and Locally Connected Networks on Graphs", "url": "https://arxiv.org/abs/1312.6203"}, {"@type": "ListItem", "position": 5, "name": "Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering (ChebNet)", "url": "https://arxiv.org/abs/1606.09375"}, {"@type": "ListItem", "position": 6, "name": "Semi-Supervised Classification with Graph Convolutional Networks (GCN)", "url": "https://arxiv.org/abs/1609.02907"}, {"@type": "ListItem", "position": 7, "name": "Inductive Representation Learning on Large Graphs (GraphSAGE)", "url": "https://arxiv.org/abs/1706.02216"}, {"@type": "ListItem", "position": 8, "name": "Graph Attention Networks (GAT)", "url": "https://arxiv.org/abs/1710.10903"}, {"@type": "ListItem", "position": 9, "name": "Neural Message Passing for Quantum Chemistry (MPNN)", "url": "https://arxiv.org/abs/1704.01212"}, {"@type": "ListItem", "position": 10, "name": "How Powerful are Graph Neural Networks? (GIN)", "url": "https://arxiv.org/abs/1810.00826"}, {"@type": "ListItem", "position": 11, "name": "Deep Graph Infomax (DGI)", "url": "https://arxiv.org/abs/1809.10341"}, {"@type": "ListItem", "position": 12, "name": "Relational Inductive Biases, Deep Learning, and Graph Networks", "url": "https://arxiv.org/abs/1806.01261"}, {"@type": "ListItem", "position": 13, "name": "Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSAGE)", "url": "https://arxiv.org/abs/1806.01973"}, {"@type": "ListItem", "position": 14, "name": "Cluster-GCN: An Efficient Algorithm for Training Deep and Large GCNs", "url": "https://arxiv.org/abs/1905.07953"}, {"@type": "ListItem", "position": 15, "name": "GraphSAINT: Graph Sampling Based Inductive Learning Method", "url": "https://arxiv.org/abs/1907.04931"}, {"@type": "ListItem", "position": 16, "name": "Modeling Relational Data with Graph Convolutional Networks (R-GCN)", "url": "https://arxiv.org/abs/1703.06103"}, {"@type": "ListItem", "position": 17, "name": "Heterogeneous Graph Attention Network (HAN)", "url": "https://arxiv.org/abs/1903.07293"}, {"@type": "ListItem", "position": 18, "name": "SchNet: A Continuous-Filter Convolutional Neural Network for Modeling Quantum Interactions", "url": "https://arxiv.org/abs/1706.08566"}, {"@type": "ListItem", "position": 19, "name": "Directional Message Passing for Molecular Graphs (DimeNet)", "url": "https://arxiv.org/abs/2003.03123"}, {"@type": "ListItem", "position": 20, "name": "Highly Accurate Protein Structure Prediction with AlphaFold 2", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 21, "name": "Do Transformers Really Perform Bad for Graph Representation? (Graphormer)", "url": "https://arxiv.org/abs/2106.05234"}, {"@type": "ListItem", "position": 22, "name": "Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS)", "url": "https://arxiv.org/abs/2205.12454"}, {"@type": "ListItem", "position": 23, "name": "GFlowNet Foundations", "url": "https://arxiv.org/abs/2111.09266"}]}]}</script>
 </head>
 <body data-roadmap="graph-neural-networks">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>7</b> levels</span>
     <span>Included papers <b>2013 – 2024</b></span>
     <span>MVRP <b>4</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 23</strong> papers read. Progress stays in this browser.</div>
@@ -170,13 +183,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-8">Graph Attention Networks (GAT)</a></li>
 <li><a href="#paper-19">Highly Accurate Protein Structure Prediction with AlphaFold 2</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 23 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 23 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Node embeddings</span>
@@ -196,8 +210,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Word2Vec</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A graph and a corpus look the same once you sample walks.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1403.6652" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="DeepWalk: Online Learning of Social Representations">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1403.6652" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="DeepWalk: Online Learning of Social Representations">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+DeepWalk%3A+Online+Learning+of+Social+Representations&amp;paper=DeepWalk%3A+Online+Learning+of+Social+Representations+%28Graph+Neural+Networks+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark DeepWalk: Online Learning of Social Representations as read"> Mark as read
@@ -219,8 +236,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DeepWalk</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Different proximity orders capture different aspects of network structure.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1503.03578" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="LINE: Large-scale Information Network Embedding">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1503.03578" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="LINE: Large-scale Information Network Embedding">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+LINE%3A+Large-scale+Information+Network+Embedding&amp;paper=LINE%3A+Large-scale+Information+Network+Embedding+%28Graph+Neural+Networks+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark LINE: Large-scale Information Network Embedding as read"> Mark as read
@@ -242,8 +262,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>DeepWalk</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Two hyperparameters let you tune between structural roles and community membership.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1607.00653" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="node2vec: Scalable Feature Learning for Networks">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1607.00653" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="node2vec: Scalable Feature Learning for Networks">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+node2vec%3A+Scalable+Feature+Learning+for+Networks&amp;paper=node2vec%3A+Scalable+Feature+Learning+for+Networks+%28Graph+Neural+Networks+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark node2vec: Scalable Feature Learning for Networks as read"> Mark as read
@@ -271,8 +294,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Linear algebra, CNN basics, spectral graph theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Convolution on graphs is naturally defined in the frequency domain.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1312.6203" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="Spectral Networks and Locally Connected Networks on Graphs">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1312.6203" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="Spectral Networks and Locally Connected Networks on Graphs">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Spectral+Networks+and+Locally+Connected+Networks+on+Graphs&amp;paper=Spectral+Networks+and+Locally+Connected+Networks+on+Graphs+%28Graph+Neural+Networks+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark Spectral Networks and Locally Connected Networks on Graphs as read"> Mark as read
@@ -294,8 +320,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Spectral GCN</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can keep the spectral interpretation while making everything local and fast.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1606.09375" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering (ChebNet)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1606.09375" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering (ChebNet)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Convolutional+Neural+Networks+on+Graphs+with+Fast+Localized+Spectral+Filtering+%28ChebNet%29&amp;paper=Convolutional+Neural+Networks+on+Graphs+with+Fast+Localized+Spectral+Filtering+%28ChebNet%29+%28Graph+Neural+Networks+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering (ChebNet) as read"> Mark as read
@@ -323,8 +352,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>ChebNet</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most of the value of spectral GCNs is captured by a one-line update rule.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1609.02907" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="Semi-Supervised Classification with Graph Convolutional Networks (GCN)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1609.02907" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="Semi-Supervised Classification with Graph Convolutional Networks (GCN)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Semi-Supervised+Classification+with+Graph+Convolutional+Networks+%28GCN%29&amp;paper=Semi-Supervised+Classification+with+Graph+Convolutional+Networks+%28GCN%29+%28Graph+Neural+Networks+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark Semi-Supervised Classification with Graph Convolutional Networks (GCN) as read"> Mark as read
@@ -346,8 +378,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GCN</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Sampled neighbourhoods + learnable aggregators turn GNNs into inductive learners.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1706.02216" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="Inductive Representation Learning on Large Graphs (GraphSAGE)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1706.02216" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="Inductive Representation Learning on Large Graphs (GraphSAGE)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Inductive+Representation+Learning+on+Large+Graphs+%28GraphSAGE%29&amp;paper=Inductive+Representation+Learning+on+Large+Graphs+%28GraphSAGE%29+%28Graph+Neural+Networks+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark Inductive Representation Learning on Large Graphs (GraphSAGE) as read"> Mark as read
@@ -369,8 +404,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GCN, attention mechanism</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Let nodes decide how much to weight each neighbour.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1710.10903" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="Graph Attention Networks (GAT)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1710.10903" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="Graph Attention Networks (GAT)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Graph+Attention+Networks+%28GAT%29&amp;paper=Graph+Attention+Networks+%28GAT%29+%28Graph+Neural+Networks+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark Graph Attention Networks (GAT) as read"> Mark as read
@@ -398,8 +436,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GCN, basic chemistry useful</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most GNNs are special cases of the same message-update-readout structure.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1704.01212" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="Neural Message Passing for Quantum Chemistry (MPNN)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1704.01212" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="Neural Message Passing for Quantum Chemistry (MPNN)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Neural+Message+Passing+for+Quantum+Chemistry+%28MPNN%29&amp;paper=Neural+Message+Passing+for+Quantum+Chemistry+%28MPNN%29+%28Graph+Neural+Networks+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark Neural Message Passing for Quantum Chemistry (MPNN) as read"> Mark as read
@@ -421,8 +462,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>MPNN, graph isomorphism basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Sum aggregators with MLPs are maximally expressive within the message-passing class.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1810.00826" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="How Powerful are Graph Neural Networks? (GIN)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1810.00826" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="How Powerful are Graph Neural Networks? (GIN)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+How+Powerful+are+Graph+Neural+Networks%3F+%28GIN%29&amp;paper=How+Powerful+are+Graph+Neural+Networks%3F+%28GIN%29+%28Graph+Neural+Networks+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark How Powerful are Graph Neural Networks? (GIN) as read"> Mark as read
@@ -444,8 +488,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GCN, mutual information basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can pretrain GNNs without labels by contrasting local and global views.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1809.10341" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="Deep Graph Infomax (DGI)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1809.10341" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="Deep Graph Infomax (DGI)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Deep+Graph+Infomax+%28DGI%29&amp;paper=Deep+Graph+Infomax+%28DGI%29+%28Graph+Neural+Networks+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark Deep Graph Infomax (DGI) as read"> Mark as read
@@ -467,8 +514,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>MPNN</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Architecture choices are inductive-bias choices — and graphs encode composability.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1806.01261" target="_blank" rel="noopener"
-        data-paper-id="23" data-paper-title="Relational Inductive Biases, Deep Learning, and Graph Networks">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1806.01261" target="_blank" rel="noopener"
+          data-paper-id="23" data-paper-title="Relational Inductive Biases, Deep Learning, and Graph Networks">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Relational+Inductive+Biases%2C+Deep+Learning%2C+and+Graph+Networks&amp;paper=Relational+Inductive+Biases%2C+Deep+Learning%2C+and+Graph+Networks+%28Graph+Neural+Networks+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="23"
           aria-label="Mark Relational Inductive Biases, Deep Learning, and Graph Networks as read"> Mark as read
@@ -496,8 +546,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GraphSAGE</p></div>
     <div class="p-field"><b>Key takeaway</b><p>GNNs scale via clever sampling, not bigger machines.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1806.01973" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSAGE)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1806.01973" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSAGE)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Graph+Convolutional+Neural+Networks+for+Web-Scale+Recommender+Systems+%28PinSAGE%29&amp;paper=Graph+Convolutional+Neural+Networks+for+Web-Scale+Recommender+Systems+%28PinSAGE%29+%28Graph+Neural+Networks+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSAGE) as read"> Mark as read
@@ -519,8 +572,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GCN, graph partitioning</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Cluster the graph first, then train per-cluster.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1905.07953" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="Cluster-GCN: An Efficient Algorithm for Training Deep and Large GCNs">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1905.07953" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="Cluster-GCN: An Efficient Algorithm for Training Deep and Large GCNs">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Cluster-GCN%3A+An+Efficient+Algorithm+for+Training+Deep+and+Large+GCNs&amp;paper=Cluster-GCN%3A+An+Efficient+Algorithm+for+Training+Deep+and+Large+GCNs+%28Graph+Neural+Networks+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark Cluster-GCN: An Efficient Algorithm for Training Deep and Large GCNs as read"> Mark as read
@@ -542,8 +598,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GraphSAGE</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Sampling subgraphs gives a less biased gradient than sampling per-node neighbourhoods.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1907.04931" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="GraphSAINT: Graph Sampling Based Inductive Learning Method">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1907.04931" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="GraphSAINT: Graph Sampling Based Inductive Learning Method">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+GraphSAINT%3A+Graph+Sampling+Based+Inductive+Learning+Method&amp;paper=GraphSAINT%3A+Graph+Sampling+Based+Inductive+Learning+Method+%28Graph+Neural+Networks+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark GraphSAINT: Graph Sampling Based Inductive Learning Method as read"> Mark as read
@@ -571,8 +630,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GCN, knowledge-graph basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Different edge types deserve different transformations.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1703.06103" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="Modeling Relational Data with Graph Convolutional Networks (R-GCN)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1703.06103" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="Modeling Relational Data with Graph Convolutional Networks (R-GCN)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Modeling+Relational+Data+with+Graph+Convolutional+Networks+%28R-GCN%29&amp;paper=Modeling+Relational+Data+with+Graph+Convolutional+Networks+%28R-GCN%29+%28Graph+Neural+Networks+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark Modeling Relational Data with Graph Convolutional Networks (R-GCN) as read"> Mark as read
@@ -594,8 +656,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GAT, meta-path concept</p></div>
     <div class="p-field"><b>Key takeaway</b><p>In heterogeneous graphs, attend over both neighbours and relation types.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1903.07293" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="Heterogeneous Graph Attention Network (HAN)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1903.07293" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="Heterogeneous Graph Attention Network (HAN)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Heterogeneous+Graph+Attention+Network+%28HAN%29&amp;paper=Heterogeneous+Graph+Attention+Network+%28HAN%29+%28Graph+Neural+Networks+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark Heterogeneous Graph Attention Network (HAN) as read"> Mark as read
@@ -617,8 +682,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>MPNN, basic quantum chemistry helpful</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Distances and physical symmetries belong inside the architecture, not learned from data.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1706.08566" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="SchNet: A Continuous-Filter Convolutional Neural Network for Modeling Quantum Interactions">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1706.08566" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="SchNet: A Continuous-Filter Convolutional Neural Network for Modeling Quantum Interactions">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+SchNet%3A+A+Continuous-Filter+Convolutional+Neural+Network+for+Modeling+Quantum+Interactions&amp;paper=SchNet%3A+A+Continuous-Filter+Convolutional+Neural+Network+for+Modeling+Quantum+Interactions+%28Graph+Neural+Networks+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark SchNet: A Continuous-Filter Convolutional Neural Network for Modeling Quantum Interactions as read"> Mark as read
@@ -640,8 +708,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>SchNet</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Geometric primitives like angles and dihedrals belong in the architecture.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2003.03123" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="Directional Message Passing for Molecular Graphs (DimeNet)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2003.03123" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="Directional Message Passing for Molecular Graphs (DimeNet)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Directional+Message+Passing+for+Molecular+Graphs+%28DimeNet%29&amp;paper=Directional+Message+Passing+for+Molecular+Graphs+%28DimeNet%29+%28Graph+Neural+Networks+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark Directional Message Passing for Molecular Graphs (DimeNet) as read"> Mark as read
@@ -669,8 +740,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformers, GNNs, basic structural biology</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Hard scientific problems crack when you bake the right geometric and biological priors into the model.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.nature.com/articles/s41586-021-03819-2" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="Highly Accurate Protein Structure Prediction with AlphaFold 2">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.nature.com/articles/s41586-021-03819-2" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="Highly Accurate Protein Structure Prediction with AlphaFold 2">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Highly+Accurate+Protein+Structure+Prediction+with+AlphaFold+2&amp;paper=Highly+Accurate+Protein+Structure+Prediction+with+AlphaFold+2+%28Graph+Neural+Networks+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark Highly Accurate Protein Structure Prediction with AlphaFold 2 as read"> Mark as read
@@ -692,8 +766,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformers, GNNs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most graph inductive biases can be encoded as biases on attention scores.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2106.05234" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="Do Transformers Really Perform Bad for Graph Representation? (Graphormer)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2106.05234" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="Do Transformers Really Perform Bad for Graph Representation? (Graphormer)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Do+Transformers+Really+Perform+Bad+for+Graph+Representation%3F+%28Graphormer%29&amp;paper=Do+Transformers+Really+Perform+Bad+for+Graph+Representation%3F+%28Graphormer%29+%28Graph+Neural+Networks+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark Do Transformers Really Perform Bad for Graph Representation? (Graphormer) as read"> Mark as read
@@ -715,8 +792,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GAT, Graphormer</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Local and global views of the graph are complementary; combine them explicitly.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2205.12454" target="_blank" rel="noopener"
-        data-paper-id="21" data-paper-title="Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2205.12454" target="_blank" rel="noopener"
+          data-paper-id="21" data-paper-title="Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Recipe+for+a+General%2C+Powerful%2C+Scalable+Graph+Transformer+%28GraphGPS%29&amp;paper=Recipe+for+a+General%2C+Powerful%2C+Scalable+Graph+Transformer+%28GraphGPS%29+%28Graph+Neural+Networks+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="21"
           aria-label="Mark Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS) as read"> Mark as read
@@ -738,8 +818,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>RL, flow-based generative models</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Sometimes you want a sampler, not a maximiser — and the math is different.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2111.09266" target="_blank" rel="noopener"
-        data-paper-id="22" data-paper-title="GFlowNet Foundations">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2111.09266" target="_blank" rel="noopener"
+          data-paper-id="22" data-paper-title="GFlowNet Foundations">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+GFlowNet+Foundations&amp;paper=GFlowNet+Foundations+%28Graph+Neural+Networks+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="22"
           aria-label="Mark GFlowNet Foundations as read"> Mark as read
@@ -748,6 +831,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Graph+Neural+Networks&amp;roadmap=Graph+Neural+Networks">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Graph+Neural+Networks+%E2%80%94+&amp;roadmap=Graph+Neural+Networks"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Graph+Neural+Networks+%E2%80%94+ordering&amp;roadmap=Graph+Neural+Networks&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Graph+Neural+Networks+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Graph+Neural+Networks%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../distributed-systems/"><span class="dir">← Previous roadmap</span>Distributed Systems</a>
     <a href="../database-systems/"><span class="dir">Next roadmap →</span>Database Systems</a>

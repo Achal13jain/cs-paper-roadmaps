@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Database Systems", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/database-systems/"}]}, {"@type": "ItemList", "name": "Database Systems paper roadmap", "description": "From the relational model to learned indexes — the data structures, transaction protocols, and storage architectures that organise the world's information.", "numberOfItems": 24, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A Relational Model of Data for Large Shared Data Banks", "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf"}, {"@type": "ListItem", "position": 2, "name": "System R: Relational Approach to Database Management", "url": "https://dsf.berkeley.edu/cs262/SystemR.pdf"}, {"@type": "ListItem", "position": 3, "name": "The Notions of Consistency and Predicate Locks", "url": "https://research.ibm.com/publications/the-notions-of-consistency-and-predicate-locks-in-a-database-system"}, {"@type": "ListItem", "position": 4, "name": "ARIES: A Transaction Recovery Method", "url": "https://cypress.cs.uchicago.edu/cs23030/papers/aries.pdf"}, {"@type": "ListItem", "position": 5, "name": "Hekaton: SQL Server's Memory-Optimized OLTP Engine", "url": "https://www.microsoft.com/en-us/research/publication/hekaton-sql-servers-memory-optimized-oltp-engine/"}, {"@type": "ListItem", "position": 6, "name": "C-Store: A Column-Oriented DBMS", "url": "https://web.stanford.edu/class/cs346/2015/cstore-vldb05.pdf"}, {"@type": "ListItem", "position": 7, "name": "The End of an Architectural Era (H-Store)", "url": "http://nms.csail.mit.edu/~stavros/pubs/hstore.pdf"}, {"@type": "ListItem", "position": 8, "name": "The Vertica Analytic Database: C-Store 7 Years Later", "url": "https://vldb.org/pvldb/vol5/p1790_andrewlamb_vldb2012.pdf"}, {"@type": "ListItem", "position": 9, "name": "Bigtable: A Distributed Storage System for Structured Data", "url": "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/"}, {"@type": "ListItem", "position": 10, "name": "Dynamo: Amazon's Highly Available Key-value Store", "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"}, {"@type": "ListItem", "position": 11, "name": "PNUTS: Yahoo!'s Hosted Data Serving Platform", "url": "https://www.cs.umd.edu/~abadi/papers/pnuts.pdf"}, {"@type": "ListItem", "position": 12, "name": "The Log-Structured Merge-Tree (LSM-Tree)", "url": "https://www.cs.umb.edu/~poneil/lsmtree.pdf"}, {"@type": "ListItem", "position": 13, "name": "The Case for Learned Index Structures", "url": "https://arxiv.org/abs/1712.01208"}, {"@type": "ListItem", "position": 14, "name": "Spanner: Google's Globally-Distributed Database", "url": "https://research.google/pubs/spanner-googles-globally-distributed-database/"}, {"@type": "ListItem", "position": 15, "name": "F1: A Distributed SQL Database That Scales", "url": "https://research.google/pubs/f1-a-distributed-sql-database-that-scales/"}, {"@type": "ListItem", "position": 16, "name": "The Snowflake Elastic Data Warehouse", "url": "https://event.cwi.nl/lsde/papers/p215-dageville-snowflake.pdf"}, {"@type": "ListItem", "position": 17, "name": "CockroachDB: The Resilient Geo-Distributed SQL Database", "url": "https://www.cockroachlabs.com/guides/whitepaper-cockroachdb-the-resilient-geo-distributed-sql-database/"}, {"@type": "ListItem", "position": 18, "name": "DuckDB: An Embeddable Analytical Database", "url": "https://www.duckdb.org/pdf/SIGMOD2019-demo-duckdb.pdf"}, {"@type": "ListItem", "position": 19, "name": "Photon: A Fast Query Engine for Lakehouse Systems", "url": "https://15721.courses.cs.cmu.edu/spring2024/papers/16-vectorization2/p2326-saxena.pdf"}, {"@type": "ListItem", "position": 20, "name": "Self-Driving Database Management Systems", "url": "https://www.cs.cmu.edu/~pavlo/papers/p42-pavlo-cidr17.pdf"}, {"@type": "ListItem", "position": 21, "name": "FAISS: A Library for Efficient Similarity Search", "url": "https://arxiv.org/abs/1702.08734"}, {"@type": "ListItem", "position": 22, "name": "Lakehouse: A New Generation of Open Platforms", "url": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"}, {"@type": "ListItem", "position": 23, "name": "RocksDB: Evolution of Development Priorities in a Key-Value Store", "url": "https://www.usenix.org/conference/fast21/presentation/dong"}, {"@type": "ListItem", "position": 24, "name": "Vectorized Query Execution at Microsoft (SQL Server Batch Mode)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2013/09/Apollo3-VLDB-final.pdf"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Database Systems", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/database-systems/"}]}, {"@type": "ItemList", "name": "Database Systems paper roadmap", "description": "From the relational model to learned indexes — the data structures, transaction protocols, and storage architectures that organise the world's information.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 24, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A Relational Model of Data for Large Shared Data Banks", "url": "https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf"}, {"@type": "ListItem", "position": 2, "name": "System R: Relational Approach to Database Management", "url": "https://dsf.berkeley.edu/cs262/SystemR.pdf"}, {"@type": "ListItem", "position": 3, "name": "The Notions of Consistency and Predicate Locks", "url": "https://research.ibm.com/publications/the-notions-of-consistency-and-predicate-locks-in-a-database-system"}, {"@type": "ListItem", "position": 4, "name": "ARIES: A Transaction Recovery Method", "url": "https://cypress.cs.uchicago.edu/cs23030/papers/aries.pdf"}, {"@type": "ListItem", "position": 5, "name": "Hekaton: SQL Server's Memory-Optimized OLTP Engine", "url": "https://www.microsoft.com/en-us/research/publication/hekaton-sql-servers-memory-optimized-oltp-engine/"}, {"@type": "ListItem", "position": 6, "name": "C-Store: A Column-Oriented DBMS", "url": "https://web.stanford.edu/class/cs346/2015/cstore-vldb05.pdf"}, {"@type": "ListItem", "position": 7, "name": "The End of an Architectural Era (H-Store)", "url": "http://nms.csail.mit.edu/~stavros/pubs/hstore.pdf"}, {"@type": "ListItem", "position": 8, "name": "The Vertica Analytic Database: C-Store 7 Years Later", "url": "https://vldb.org/pvldb/vol5/p1790_andrewlamb_vldb2012.pdf"}, {"@type": "ListItem", "position": 9, "name": "Bigtable: A Distributed Storage System for Structured Data", "url": "https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/"}, {"@type": "ListItem", "position": 10, "name": "Dynamo: Amazon's Highly Available Key-value Store", "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf"}, {"@type": "ListItem", "position": 11, "name": "PNUTS: Yahoo!'s Hosted Data Serving Platform", "url": "https://www.cs.umd.edu/~abadi/papers/pnuts.pdf"}, {"@type": "ListItem", "position": 12, "name": "The Log-Structured Merge-Tree (LSM-Tree)", "url": "https://www.cs.umb.edu/~poneil/lsmtree.pdf"}, {"@type": "ListItem", "position": 13, "name": "The Case for Learned Index Structures", "url": "https://arxiv.org/abs/1712.01208"}, {"@type": "ListItem", "position": 14, "name": "Spanner: Google's Globally-Distributed Database", "url": "https://research.google/pubs/spanner-googles-globally-distributed-database/"}, {"@type": "ListItem", "position": 15, "name": "F1: A Distributed SQL Database That Scales", "url": "https://research.google/pubs/f1-a-distributed-sql-database-that-scales/"}, {"@type": "ListItem", "position": 16, "name": "The Snowflake Elastic Data Warehouse", "url": "https://event.cwi.nl/lsde/papers/p215-dageville-snowflake.pdf"}, {"@type": "ListItem", "position": 17, "name": "CockroachDB: The Resilient Geo-Distributed SQL Database", "url": "https://www.cockroachlabs.com/guides/whitepaper-cockroachdb-the-resilient-geo-distributed-sql-database/"}, {"@type": "ListItem", "position": 18, "name": "DuckDB: An Embeddable Analytical Database", "url": "https://www.duckdb.org/pdf/SIGMOD2019-demo-duckdb.pdf"}, {"@type": "ListItem", "position": 19, "name": "Photon: A Fast Query Engine for Lakehouse Systems", "url": "https://15721.courses.cs.cmu.edu/spring2024/papers/16-vectorization2/p2326-saxena.pdf"}, {"@type": "ListItem", "position": 20, "name": "Self-Driving Database Management Systems", "url": "https://www.cs.cmu.edu/~pavlo/papers/p42-pavlo-cidr17.pdf"}, {"@type": "ListItem", "position": 21, "name": "FAISS: A Library for Efficient Similarity Search", "url": "https://arxiv.org/abs/1702.08734"}, {"@type": "ListItem", "position": 22, "name": "Lakehouse: A New Generation of Open Platforms", "url": "https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf"}, {"@type": "ListItem", "position": 23, "name": "RocksDB: Evolution of Development Priorities in a Key-Value Store", "url": "https://www.usenix.org/conference/fast21/presentation/dong"}, {"@type": "ListItem", "position": 24, "name": "Vectorized Query Execution at Microsoft (SQL Server Batch Mode)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2013/09/Apollo3-VLDB-final.pdf"}]}]}</script>
 </head>
 <body data-roadmap="database-systems">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>7</b> levels</span>
     <span>Included papers <b>1970 – 2024</b></span>
     <span>MVRP <b>3</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 24</strong> papers read. Progress stays in this browser.</div>
@@ -169,13 +182,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-9">Bigtable: A Distributed Storage System for Structured Data</a></li>
 <li><a href="#paper-14">Spanner: Google&#x27;s Globally-Distributed Database</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 24 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 24 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Foundations</span>
@@ -195,8 +209,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Set theory, basic logic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Separate the logical structure of data from how it&#x27;s physically stored.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="A Relational Model of Data for Large Shared Data Banks">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.seas.upenn.edu/~zives/03f/cis550/codd.pdf" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="A Relational Model of Data for Large Shared Data Banks">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Relational+Model+of+Data+for+Large+Shared+Data+Banks&amp;paper=A+Relational+Model+of+Data+for+Large+Shared+Data+Banks+%28Database+Systems+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark A Relational Model of Data for Large Shared Data Banks as read"> Mark as read
@@ -218,8 +235,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Codd&#x27;s relational model</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Almost every modern RDBMS architectural choice was made first in System R.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://dsf.berkeley.edu/cs262/SystemR.pdf" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="System R: Relational Approach to Database Management">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://dsf.berkeley.edu/cs262/SystemR.pdf" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="System R: Relational Approach to Database Management">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+System+R%3A+Relational+Approach+to+Database+Management&amp;paper=System+R%3A+Relational+Approach+to+Database+Management+%28Database+Systems+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark System R: Relational Approach to Database Management as read"> Mark as read
@@ -241,8 +261,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Concurrency basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Two-phase locking + serialisability is the recipe for transactional correctness.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://research.ibm.com/publications/the-notions-of-consistency-and-predicate-locks-in-a-database-system" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="The Notions of Consistency and Predicate Locks">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://research.ibm.com/publications/the-notions-of-consistency-and-predicate-locks-in-a-database-system" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="The Notions of Consistency and Predicate Locks">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Notions+of+Consistency+and+Predicate+Locks&amp;paper=The+Notions+of+Consistency+and+Predicate+Locks+%28Database+Systems+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark The Notions of Consistency and Predicate Locks as read"> Mark as read
@@ -270,8 +293,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Two-phase locking, B-trees</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Write-ahead logging plus carefully ordered redo/undo gives durability without giving up performance.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://cypress.cs.uchicago.edu/cs23030/papers/aries.pdf" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="ARIES: A Transaction Recovery Method">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://cypress.cs.uchicago.edu/cs23030/papers/aries.pdf" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="ARIES: A Transaction Recovery Method">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+ARIES%3A+A+Transaction+Recovery+Method&amp;paper=ARIES%3A+A+Transaction+Recovery+Method+%28Database+Systems+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark ARIES: A Transaction Recovery Method as read"> Mark as read
@@ -293,8 +319,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>ARIES, concurrency control</p></div>
     <div class="p-field"><b>Key takeaway</b><p>When everything fits in RAM, the entire database design changes.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.microsoft.com/en-us/research/publication/hekaton-sql-servers-memory-optimized-oltp-engine/" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Hekaton: SQL Server&#x27;s Memory-Optimized OLTP Engine">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.microsoft.com/en-us/research/publication/hekaton-sql-servers-memory-optimized-oltp-engine/" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Hekaton: SQL Server&#x27;s Memory-Optimized OLTP Engine">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Hekaton%3A+SQL+Server%27s+Memory-Optimized+OLTP+Engine&amp;paper=Hekaton%3A+SQL+Server%27s+Memory-Optimized+OLTP+Engine+%28Database+Systems+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Hekaton: SQL Server&#x27;s Memory-Optimized OLTP Engine as read"> Mark as read
@@ -322,8 +351,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>System R</p></div>
     <div class="p-field"><b>Key takeaway</b><p>OLTP and analytics want fundamentally different storage layouts.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://web.stanford.edu/class/cs346/2015/cstore-vldb05.pdf" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="C-Store: A Column-Oriented DBMS">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://web.stanford.edu/class/cs346/2015/cstore-vldb05.pdf" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="C-Store: A Column-Oriented DBMS">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+C-Store%3A+A+Column-Oriented+DBMS&amp;paper=C-Store%3A+A+Column-Oriented+DBMS+%28Database+Systems+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark C-Store: A Column-Oriented DBMS as read"> Mark as read
@@ -345,8 +377,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>System R, basic OLTP</p></div>
     <div class="p-field"><b>Key takeaway</b><p>General-purpose database architectures leave too much performance on the table.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="http://nms.csail.mit.edu/~stavros/pubs/hstore.pdf" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="The End of an Architectural Era (H-Store)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="http://nms.csail.mit.edu/~stavros/pubs/hstore.pdf" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="The End of an Architectural Era (H-Store)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+End+of+an+Architectural+Era+%28H-Store%29&amp;paper=The+End+of+an+Architectural+Era+%28H-Store%29+%28Database+Systems+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark The End of an Architectural Era (H-Store) as read"> Mark as read
@@ -368,8 +403,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>C-Store</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Real workloads break clean research designs in interesting and instructive ways.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://vldb.org/pvldb/vol5/p1790_andrewlamb_vldb2012.pdf" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="The Vertica Analytic Database: C-Store 7 Years Later">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://vldb.org/pvldb/vol5/p1790_andrewlamb_vldb2012.pdf" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="The Vertica Analytic Database: C-Store 7 Years Later">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Vertica+Analytic+Database%3A+C-Store+7+Years+Later&amp;paper=The+Vertica+Analytic+Database%3A+C-Store+7+Years+Later+%28Database+Systems+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark The Vertica Analytic Database: C-Store 7 Years Later as read"> Mark as read
@@ -397,8 +435,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>GFS, LSM-trees</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A simple sorted-key data model plus an LSM scales to huge datasets.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="Bigtable: A Distributed Storage System for Structured Data">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://research.google/pubs/bigtable-a-distributed-storage-system-for-structured-data/" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="Bigtable: A Distributed Storage System for Structured Data">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Bigtable%3A+A+Distributed+Storage+System+for+Structured+Data&amp;paper=Bigtable%3A+A+Distributed+Storage+System+for+Structured+Data+%28Database+Systems+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark Bigtable: A Distributed Storage System for Structured Data as read"> Mark as read
@@ -420,8 +461,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Distributed systems basics, consistent hashing</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Tuneable consistency at the operation level beats a global setting.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Dynamo: Amazon&#x27;s Highly Available Key-value Store">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Dynamo: Amazon&#x27;s Highly Available Key-value Store">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Dynamo%3A+Amazon%27s+Highly+Available+Key-value+Store&amp;paper=Dynamo%3A+Amazon%27s+Highly+Available+Key-value+Store+%28Database+Systems+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Dynamo: Amazon&#x27;s Highly Available Key-value Store as read"> Mark as read
@@ -443,8 +487,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Distributed systems basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Real applications usually want a consistency knob, not a fixed setting.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.umd.edu/~abadi/papers/pnuts.pdf" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="PNUTS: Yahoo!&#x27;s Hosted Data Serving Platform">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.umd.edu/~abadi/papers/pnuts.pdf" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="PNUTS: Yahoo!&#x27;s Hosted Data Serving Platform">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+PNUTS%3A+Yahoo%21%27s+Hosted+Data+Serving+Platform&amp;paper=PNUTS%3A+Yahoo%21%27s+Hosted+Data+Serving+Platform+%28Database+Systems+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark PNUTS: Yahoo!&#x27;s Hosted Data Serving Platform as read"> Mark as read
@@ -472,8 +519,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>B-trees, basic algorithms</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Trade some read amplification for huge wins on write throughput.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.umb.edu/~poneil/lsmtree.pdf" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="The Log-Structured Merge-Tree (LSM-Tree)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.umb.edu/~poneil/lsmtree.pdf" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="The Log-Structured Merge-Tree (LSM-Tree)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Log-Structured+Merge-Tree+%28LSM-Tree%29&amp;paper=The+Log-Structured+Merge-Tree+%28LSM-Tree%29+%28Database+Systems+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark The Log-Structured Merge-Tree (LSM-Tree) as read"> Mark as read
@@ -495,8 +545,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>B-trees, basic ML</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A data structure is just a function; you might as well learn it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1712.01208" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="The Case for Learned Index Structures">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1712.01208" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="The Case for Learned Index Structures">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Case+for+Learned+Index+Structures&amp;paper=The+Case+for+Learned+Index+Structures+%28Database+Systems+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark The Case for Learned Index Structures as read"> Mark as read
@@ -524,8 +577,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Bigtable, Paxos</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Bound your clock skew, wait it out, and you can serialise transactions across continents.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://research.google/pubs/spanner-googles-globally-distributed-database/" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="Spanner: Google&#x27;s Globally-Distributed Database">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://research.google/pubs/spanner-googles-globally-distributed-database/" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="Spanner: Google&#x27;s Globally-Distributed Database">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Spanner%3A+Google%27s+Globally-Distributed+Database&amp;paper=Spanner%3A+Google%27s+Globally-Distributed+Database+%28Database+Systems+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark Spanner: Google&#x27;s Globally-Distributed Database as read"> Mark as read
@@ -547,8 +603,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Spanner, SQL internals</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most apps want SQL even when they need a distributed KV — so build the SQL layer well.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://research.google/pubs/f1-a-distributed-sql-database-that-scales/" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="F1: A Distributed SQL Database That Scales">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://research.google/pubs/f1-a-distributed-sql-database-that-scales/" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="F1: A Distributed SQL Database That Scales">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+F1%3A+A+Distributed+SQL+Database+That+Scales&amp;paper=F1%3A+A+Distributed+SQL+Database+That+Scales+%28Database+Systems+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark F1: A Distributed SQL Database That Scales as read"> Mark as read
@@ -570,8 +629,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>C-Store, cloud architecture basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Decoupled compute and storage is the right shape for the cloud.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://event.cwi.nl/lsde/papers/p215-dageville-snowflake.pdf" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="The Snowflake Elastic Data Warehouse">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://event.cwi.nl/lsde/papers/p215-dageville-snowflake.pdf" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="The Snowflake Elastic Data Warehouse">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Snowflake+Elastic+Data+Warehouse&amp;paper=The+Snowflake+Elastic+Data+Warehouse+%28Database+Systems+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark The Snowflake Elastic Data Warehouse as read"> Mark as read
@@ -593,8 +655,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Spanner, Raft</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Hybrid logical clocks and careful engineering can substitute for TrueTime.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cockroachlabs.com/guides/whitepaper-cockroachdb-the-resilient-geo-distributed-sql-database/" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="CockroachDB: The Resilient Geo-Distributed SQL Database">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cockroachlabs.com/guides/whitepaper-cockroachdb-the-resilient-geo-distributed-sql-database/" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="CockroachDB: The Resilient Geo-Distributed SQL Database">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+CockroachDB%3A+The+Resilient+Geo-Distributed+SQL+Database&amp;paper=CockroachDB%3A+The+Resilient+Geo-Distributed+SQL+Database+%28Database+Systems+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark CockroachDB: The Resilient Geo-Distributed SQL Database as read"> Mark as read
@@ -622,8 +687,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>C-Store</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most analytical workloads fit on one big modern machine, and shouldn&#x27;t pay distributed overhead.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.duckdb.org/pdf/SIGMOD2019-demo-duckdb.pdf" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="DuckDB: An Embeddable Analytical Database">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.duckdb.org/pdf/SIGMOD2019-demo-duckdb.pdf" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="DuckDB: An Embeddable Analytical Database">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+DuckDB%3A+An+Embeddable+Analytical+Database&amp;paper=DuckDB%3A+An+Embeddable+Analytical+Database+%28Database+Systems+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark DuckDB: An Embeddable Analytical Database as read"> Mark as read
@@ -645,8 +713,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Spark, vectorised execution</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can replace a slow JVM execution layer without breaking the rest of the stack.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://15721.courses.cs.cmu.edu/spring2024/papers/16-vectorization2/p2326-saxena.pdf" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="Photon: A Fast Query Engine for Lakehouse Systems">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://15721.courses.cs.cmu.edu/spring2024/papers/16-vectorization2/p2326-saxena.pdf" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="Photon: A Fast Query Engine for Lakehouse Systems">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Photon%3A+A+Fast+Query+Engine+for+Lakehouse+Systems&amp;paper=Photon%3A+A+Fast+Query+Engine+for+Lakehouse+Systems+%28Database+Systems+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark Photon: A Fast Query Engine for Lakehouse Systems as read"> Mark as read
@@ -668,8 +739,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Database internals</p></div>
     <div class="p-field"><b>Key takeaway</b><p>The DBMS itself is a control system that should learn its own configuration.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.cmu.edu/~pavlo/papers/p42-pavlo-cidr17.pdf" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="Self-Driving Database Management Systems">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.cmu.edu/~pavlo/papers/p42-pavlo-cidr17.pdf" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="Self-Driving Database Management Systems">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Self-Driving+Database+Management+Systems&amp;paper=Self-Driving+Database+Management+Systems+%28Database+Systems+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark Self-Driving Database Management Systems as read"> Mark as read
@@ -691,8 +765,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Linear algebra, basic IR</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Approximate nearest-neighbour search is mostly an indexing and quantisation problem.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1702.08734" target="_blank" rel="noopener"
-        data-paper-id="21" data-paper-title="FAISS: A Library for Efficient Similarity Search">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1702.08734" target="_blank" rel="noopener"
+          data-paper-id="21" data-paper-title="FAISS: A Library for Efficient Similarity Search">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+FAISS%3A+A+Library+for+Efficient+Similarity+Search&amp;paper=FAISS%3A+A+Library+for+Efficient+Similarity+Search+%28Database+Systems+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="21"
           aria-label="Mark FAISS: A Library for Efficient Similarity Search as read"> Mark as read
@@ -714,8 +791,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Snowflake, data lakes basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Schema, transactions, and governance can live atop open file formats.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf" target="_blank" rel="noopener"
-        data-paper-id="22" data-paper-title="Lakehouse: A New Generation of Open Platforms">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cidrdb.org/cidr2021/papers/cidr2021_paper17.pdf" target="_blank" rel="noopener"
+          data-paper-id="22" data-paper-title="Lakehouse: A New Generation of Open Platforms">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Lakehouse%3A+A+New+Generation+of+Open+Platforms&amp;paper=Lakehouse%3A+A+New+Generation+of+Open+Platforms+%28Database+Systems+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="22"
           aria-label="Mark Lakehouse: A New Generation of Open Platforms as read"> Mark as read
@@ -737,8 +817,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>LSM-tree</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Real-world priorities (efficiency, then features, then performance) shift dramatically over time.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.usenix.org/conference/fast21/presentation/dong" target="_blank" rel="noopener"
-        data-paper-id="23" data-paper-title="RocksDB: Evolution of Development Priorities in a Key-Value Store">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.usenix.org/conference/fast21/presentation/dong" target="_blank" rel="noopener"
+          data-paper-id="23" data-paper-title="RocksDB: Evolution of Development Priorities in a Key-Value Store">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+RocksDB%3A+Evolution+of+Development+Priorities+in+a+Key-Value+Store&amp;paper=RocksDB%3A+Evolution+of+Development+Priorities+in+a+Key-Value+Store+%28Database+Systems+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="23"
           aria-label="Mark RocksDB: Evolution of Development Priorities in a Key-Value Store as read"> Mark as read
@@ -760,8 +843,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>C-Store, query execution basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You don&#x27;t have to ditch your row engine — batch mode and column stores can coexist.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2013/09/Apollo3-VLDB-final.pdf" target="_blank" rel="noopener"
-        data-paper-id="24" data-paper-title="Vectorized Query Execution at Microsoft (SQL Server Batch Mode)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2013/09/Apollo3-VLDB-final.pdf" target="_blank" rel="noopener"
+          data-paper-id="24" data-paper-title="Vectorized Query Execution at Microsoft (SQL Server Batch Mode)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Vectorized+Query+Execution+at+Microsoft+%28SQL+Server+Batch+Mode%29&amp;paper=Vectorized+Query+Execution+at+Microsoft+%28SQL+Server+Batch+Mode%29+%28Database+Systems+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="24"
           aria-label="Mark Vectorized Query Execution at Microsoft (SQL Server Batch Mode) as read"> Mark as read
@@ -770,6 +856,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Database+Systems&amp;roadmap=Database+Systems">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Database+Systems+%E2%80%94+&amp;roadmap=Database+Systems"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Database+Systems+%E2%80%94+ordering&amp;roadmap=Database+Systems&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Database+Systems+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Database+Systems%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../graph-neural-networks/"><span class="dir">← Previous roadmap</span>Graph Neural Networks</a>
     <a href="../cryptography/"><span class="dir">Next roadmap →</span>Cryptography</a>

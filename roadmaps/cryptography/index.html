@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Cryptography", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/cryptography/"}]}, {"@type": "ItemList", "name": "Cryptography paper roadmap", "description": "From Shannon's information-theoretic secrecy to post-quantum lattices — the mathematical primitives, security definitions, and protocols that secure modern systems.", "numberOfItems": 22, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Communication Theory of Secrecy Systems", "url": "https://www.iacr.org/museum/shannon/shannon45.pdf"}, {"@type": "ListItem", "position": 2, "name": "New Directions in Cryptography (Diffie–Hellman)", "url": "https://ee.stanford.edu/~hellman/publications/24.pdf"}, {"@type": "ListItem", "position": 3, "name": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (RSA)", "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf"}, {"@type": "ListItem", "position": 4, "name": "A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms (ElGamal)", "url": "https://caislab.kaist.ac.kr/lecture/2010/spring/cs548/basic/B02.pdf"}, {"@type": "ListItem", "position": 5, "name": "Probabilistic Encryption", "url": "https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf"}, {"@type": "ListItem", "position": 6, "name": "The Knowledge Complexity of Interactive Proof Systems (Zero-Knowledge)", "url": "https://people.csail.mit.edu/silvio/Selected%20Scientific%20Papers/Zero%20Knowledge/The_Knowledge_Complexity_Of_Interactive_Proof_Systems.pdf"}, {"@type": "ListItem", "position": 7, "name": "Random Oracles are Practical: A Paradigm for Designing Efficient Protocols", "url": "https://cseweb.ucsd.edu/~mihir/papers/ro.pdf"}, {"@type": "ListItem", "position": 8, "name": "The Design of Rijndael (AES)", "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/aes-development/Rijndael-ammended.pdf"}, {"@type": "ListItem", "position": 9, "name": "The MD5 Message-Digest Algorithm", "url": "https://www.rfc-editor.org/rfc/rfc1321"}, {"@type": "ListItem", "position": 10, "name": "Identity-Based Encryption from the Weil Pairing", "url": "https://crypto.stanford.edu/~dabo/papers/bfibe.pdf"}, {"@type": "ListItem", "position": 11, "name": "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography", "url": "https://cims.nyu.edu/~regev/papers/qcrypto.pdf"}, {"@type": "ListItem", "position": 12, "name": "Fully Homomorphic Encryption Using Ideal Lattices", "url": "https://crypto.stanford.edu/craig/craig-thesis.pdf"}, {"@type": "ListItem", "position": 13, "name": "Differential Privacy", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/dwork.pdf"}, {"@type": "ListItem", "position": 14, "name": "The Second-Generation Onion Router (Tor)", "url": "https://svn.torproject.org/svn/projects/design-paper/tor-design.pdf"}, {"@type": "ListItem", "position": 15, "name": "The Double Ratchet Algorithm (Signal)", "url": "https://signal.org/docs/specifications/doubleratchet/"}, {"@type": "ListItem", "position": 16, "name": "Bitcoin: A Peer-to-Peer Electronic Cash System", "url": "https://bitcoin.org/bitcoin.pdf"}, {"@type": "ListItem", "position": 17, "name": "Pinocchio: Nearly Practical Verifiable Computation (zk-SNARKs)", "url": "https://eprint.iacr.org/2013/279.pdf"}, {"@type": "ListItem", "position": 18, "name": "Scalable, Transparent, and Post-Quantum Secure Computational Integrity (zk-STARKs)", "url": "https://eprint.iacr.org/2018/046.pdf"}, {"@type": "ListItem", "position": 19, "name": "CRYSTALS-Kyber: A Lattice-Based Key Encapsulation Mechanism", "url": "https://eprint.iacr.org/2017/634.pdf"}, {"@type": "ListItem", "position": 20, "name": "CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme", "url": "https://eprint.iacr.org/2017/633.pdf"}, {"@type": "ListItem", "position": 21, "name": "How to Generate and Exchange Secrets (Yao's Garbled Circuits)", "url": "https://web.cs.ucdavis.edu/~rogaway/classes/227/spring05/book/yao.pdf"}, {"@type": "ListItem", "position": 22, "name": "Differentially Private Federated Learning", "url": "https://arxiv.org/abs/1710.06963"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Cryptography", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/cryptography/"}]}, {"@type": "ItemList", "name": "Cryptography paper roadmap", "description": "From Shannon's information-theoretic secrecy to post-quantum lattices — the mathematical primitives, security definitions, and protocols that secure modern systems.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 22, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Communication Theory of Secrecy Systems", "url": "https://www.iacr.org/museum/shannon/shannon45.pdf"}, {"@type": "ListItem", "position": 2, "name": "New Directions in Cryptography (Diffie–Hellman)", "url": "https://ee.stanford.edu/~hellman/publications/24.pdf"}, {"@type": "ListItem", "position": 3, "name": "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (RSA)", "url": "https://people.csail.mit.edu/rivest/Rsapaper.pdf"}, {"@type": "ListItem", "position": 4, "name": "A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms (ElGamal)", "url": "https://caislab.kaist.ac.kr/lecture/2010/spring/cs548/basic/B02.pdf"}, {"@type": "ListItem", "position": 5, "name": "Probabilistic Encryption", "url": "https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf"}, {"@type": "ListItem", "position": 6, "name": "The Knowledge Complexity of Interactive Proof Systems (Zero-Knowledge)", "url": "https://people.csail.mit.edu/silvio/Selected%20Scientific%20Papers/Zero%20Knowledge/The_Knowledge_Complexity_Of_Interactive_Proof_Systems.pdf"}, {"@type": "ListItem", "position": 7, "name": "Random Oracles are Practical: A Paradigm for Designing Efficient Protocols", "url": "https://cseweb.ucsd.edu/~mihir/papers/ro.pdf"}, {"@type": "ListItem", "position": 8, "name": "The Design of Rijndael (AES)", "url": "https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/aes-development/Rijndael-ammended.pdf"}, {"@type": "ListItem", "position": 9, "name": "The MD5 Message-Digest Algorithm", "url": "https://www.rfc-editor.org/rfc/rfc1321"}, {"@type": "ListItem", "position": 10, "name": "Identity-Based Encryption from the Weil Pairing", "url": "https://crypto.stanford.edu/~dabo/papers/bfibe.pdf"}, {"@type": "ListItem", "position": 11, "name": "On Lattices, Learning with Errors, Random Linear Codes, and Cryptography", "url": "https://cims.nyu.edu/~regev/papers/qcrypto.pdf"}, {"@type": "ListItem", "position": 12, "name": "Fully Homomorphic Encryption Using Ideal Lattices", "url": "https://crypto.stanford.edu/craig/craig-thesis.pdf"}, {"@type": "ListItem", "position": 13, "name": "Differential Privacy", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/dwork.pdf"}, {"@type": "ListItem", "position": 14, "name": "The Second-Generation Onion Router (Tor)", "url": "https://svn.torproject.org/svn/projects/design-paper/tor-design.pdf"}, {"@type": "ListItem", "position": 15, "name": "The Double Ratchet Algorithm (Signal)", "url": "https://signal.org/docs/specifications/doubleratchet/"}, {"@type": "ListItem", "position": 16, "name": "Bitcoin: A Peer-to-Peer Electronic Cash System", "url": "https://bitcoin.org/bitcoin.pdf"}, {"@type": "ListItem", "position": 17, "name": "Pinocchio: Nearly Practical Verifiable Computation (zk-SNARKs)", "url": "https://eprint.iacr.org/2013/279.pdf"}, {"@type": "ListItem", "position": 18, "name": "Scalable, Transparent, and Post-Quantum Secure Computational Integrity (zk-STARKs)", "url": "https://eprint.iacr.org/2018/046.pdf"}, {"@type": "ListItem", "position": 19, "name": "CRYSTALS-Kyber: A Lattice-Based Key Encapsulation Mechanism", "url": "https://eprint.iacr.org/2017/634.pdf"}, {"@type": "ListItem", "position": 20, "name": "CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme", "url": "https://eprint.iacr.org/2017/633.pdf"}, {"@type": "ListItem", "position": 21, "name": "How to Generate and Exchange Secrets (Yao's Garbled Circuits)", "url": "https://web.cs.ucdavis.edu/~rogaway/classes/227/spring05/book/yao.pdf"}, {"@type": "ListItem", "position": 22, "name": "Differentially Private Federated Learning", "url": "https://arxiv.org/abs/1710.06963"}]}]}</script>
 </head>
 <body data-roadmap="cryptography">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>7</b> levels</span>
     <span>Included papers <b>1948 – 2023</b></span>
     <span>MVRP <b>3</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 22</strong> papers read. Progress stays in this browser.</div>
@@ -169,13 +182,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-2">New Directions in Cryptography (Diffie–Hellman)</a></li>
 <li><a href="#paper-16">Bitcoin: A Peer-to-Peer Electronic Cash System</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 22 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 22 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Foundations</span>
@@ -195,8 +209,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Probability, basic information theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Perfect secrecy requires a key as long as the message — and that&#x27;s a theorem, not an opinion.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.iacr.org/museum/shannon/shannon45.pdf" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="Communication Theory of Secrecy Systems">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.iacr.org/museum/shannon/shannon45.pdf" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="Communication Theory of Secrecy Systems">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Communication+Theory+of+Secrecy+Systems&amp;paper=Communication+Theory+of+Secrecy+Systems+%28Cryptography+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark Communication Theory of Secrecy Systems as read"> Mark as read
@@ -224,8 +241,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Modular arithmetic, basic group theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can establish a shared secret over a public channel using only one-way mathematical operations.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://ee.stanford.edu/~hellman/publications/24.pdf" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="New Directions in Cryptography (Diffie–Hellman)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://ee.stanford.edu/~hellman/publications/24.pdf" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="New Directions in Cryptography (Diffie–Hellman)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+New+Directions+in+Cryptography+%28Diffie%E2%80%93Hellman%29&amp;paper=New+Directions+in+Cryptography+%28Diffie%E2%80%93Hellman%29+%28Cryptography+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark New Directions in Cryptography (Diffie–Hellman) as read"> Mark as read
@@ -247,8 +267,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Diffie–Hellman, modular exponentiation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Hardness of factoring is enough to bootstrap encryption and digital signatures.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://people.csail.mit.edu/rivest/Rsapaper.pdf" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (RSA)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://people.csail.mit.edu/rivest/Rsapaper.pdf" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (RSA)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Method+for+Obtaining+Digital+Signatures+and+Public-Key+Cryptosystems+%28RSA%29&amp;paper=A+Method+for+Obtaining+Digital+Signatures+and+Public-Key+Cryptosystems+%28RSA%29+%28Cryptography+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark A Method for Obtaining Digital Signatures and Public-Key Cryptosystems (RSA) as read"> Mark as read
@@ -270,8 +293,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Diffie–Hellman, cyclic groups</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Hardness of discrete log is another viable foundation for public-key crypto.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://caislab.kaist.ac.kr/lecture/2010/spring/cs548/basic/B02.pdf" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms (ElGamal)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://caislab.kaist.ac.kr/lecture/2010/spring/cs548/basic/B02.pdf" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms (ElGamal)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Public+Key+Cryptosystem+and+a+Signature+Scheme+Based+on+Discrete+Logarithms+%28ElGamal%29&amp;paper=A+Public+Key+Cryptosystem+and+a+Signature+Scheme+Based+on+Discrete+Logarithms+%28ElGamal%29+%28Cryptography+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark A Public Key Cryptosystem and a Signature Scheme Based on Discrete Logarithms (ElGamal) as read"> Mark as read
@@ -299,8 +325,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>RSA, basic complexity theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Encryption must be randomised to be meaningfully secure.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Probabilistic Encryption">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Probabilistic Encryption">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Probabilistic+Encryption&amp;paper=Probabilistic+Encryption+%28Cryptography+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Probabilistic Encryption as read"> Mark as read
@@ -322,8 +351,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Probability, complexity theory, basic crypto</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can prove you know a secret while revealing exactly nothing about it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://people.csail.mit.edu/silvio/Selected%20Scientific%20Papers/Zero%20Knowledge/The_Knowledge_Complexity_Of_Interactive_Proof_Systems.pdf" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="The Knowledge Complexity of Interactive Proof Systems (Zero-Knowledge)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://people.csail.mit.edu/silvio/Selected%20Scientific%20Papers/Zero%20Knowledge/The_Knowledge_Complexity_Of_Interactive_Proof_Systems.pdf" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="The Knowledge Complexity of Interactive Proof Systems (Zero-Knowledge)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Knowledge+Complexity+of+Interactive+Proof+Systems+%28Zero-Knowledge%29&amp;paper=The+Knowledge+Complexity+of+Interactive+Proof+Systems+%28Zero-Knowledge%29+%28Cryptography+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark The Knowledge Complexity of Interactive Proof Systems (Zero-Knowledge) as read"> Mark as read
@@ -345,8 +377,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Probabilistic encryption, hash functions</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Idealising hashes as random oracles makes practical schemes provably secure (with caveats).</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://cseweb.ucsd.edu/~mihir/papers/ro.pdf" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="Random Oracles are Practical: A Paradigm for Designing Efficient Protocols">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://cseweb.ucsd.edu/~mihir/papers/ro.pdf" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="Random Oracles are Practical: A Paradigm for Designing Efficient Protocols">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Random+Oracles+are+Practical%3A+A+Paradigm+for+Designing+Efficient+Protocols&amp;paper=Random+Oracles+are+Practical%3A+A+Paradigm+for+Designing+Efficient+Protocols+%28Cryptography+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark Random Oracles are Practical: A Paradigm for Designing Efficient Protocols as read"> Mark as read
@@ -374,8 +409,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Linear algebra over finite fields</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Simple, well-understood algebraic structure resists nearly two decades of cryptanalysis.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/aes-development/Rijndael-ammended.pdf" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="The Design of Rijndael (AES)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://csrc.nist.gov/CSRC/media/Projects/Cryptographic-Standards-and-Guidelines/documents/aes-development/Rijndael-ammended.pdf" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="The Design of Rijndael (AES)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Design+of+Rijndael+%28AES%29&amp;paper=The+Design+of+Rijndael+%28AES%29+%28Cryptography+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark The Design of Rijndael (AES) as read"> Mark as read
@@ -397,8 +435,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic block cipher constructions</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Cryptographic hashes age — every deployed primitive has a shelf life.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.rfc-editor.org/rfc/rfc1321" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="The MD5 Message-Digest Algorithm">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.rfc-editor.org/rfc/rfc1321" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="The MD5 Message-Digest Algorithm">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+MD5+Message-Digest+Algorithm&amp;paper=The+MD5+Message-Digest+Algorithm+%28Cryptography+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark The MD5 Message-Digest Algorithm as read"> Mark as read
@@ -426,8 +467,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Elliptic curves, basic algebraic geometry</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Bilinear pairings make new cryptographic capabilities possible.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://crypto.stanford.edu/~dabo/papers/bfibe.pdf" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Identity-Based Encryption from the Weil Pairing">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://crypto.stanford.edu/~dabo/papers/bfibe.pdf" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Identity-Based Encryption from the Weil Pairing">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Identity-Based+Encryption+from+the+Weil+Pairing&amp;paper=Identity-Based+Encryption+from+the+Weil+Pairing+%28Cryptography+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Identity-Based Encryption from the Weil Pairing as read"> Mark as read
@@ -449,8 +493,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Linear algebra, basic number theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Hard lattice problems are a sturdy alternative to factoring and discrete log — and may resist quantum attack.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://cims.nyu.edu/~regev/papers/qcrypto.pdf" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="On Lattices, Learning with Errors, Random Linear Codes, and Cryptography">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://cims.nyu.edu/~regev/papers/qcrypto.pdf" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="On Lattices, Learning with Errors, Random Linear Codes, and Cryptography">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+On+Lattices%2C+Learning+with+Errors%2C+Random+Linear+Codes%2C+and+Cryptography&amp;paper=On+Lattices%2C+Learning+with+Errors%2C+Random+Linear+Codes%2C+and+Cryptography+%28Cryptography+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark On Lattices, Learning with Errors, Random Linear Codes, and Cryptography as read"> Mark as read
@@ -472,8 +519,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Lattice-based crypto, bootstrapping concept</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can do arbitrary computation on encrypted data — a problem that was open for 30 years.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://crypto.stanford.edu/craig/craig-thesis.pdf" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="Fully Homomorphic Encryption Using Ideal Lattices">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://crypto.stanford.edu/craig/craig-thesis.pdf" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="Fully Homomorphic Encryption Using Ideal Lattices">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Fully+Homomorphic+Encryption+Using+Ideal+Lattices&amp;paper=Fully+Homomorphic+Encryption+Using+Ideal+Lattices+%28Cryptography+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark Fully Homomorphic Encryption Using Ideal Lattices as read"> Mark as read
@@ -501,8 +551,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Probability, basic statistics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Privacy is best defined as a property of the algorithm, not of the data.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/dwork.pdf" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="Differential Privacy">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/dwork.pdf" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="Differential Privacy">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Differential+Privacy&amp;paper=Differential+Privacy+%28Cryptography+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark Differential Privacy as read"> Mark as read
@@ -524,8 +577,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Public-key crypto, networking basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Anonymity needs both layered encryption and a careful threat model.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://svn.torproject.org/svn/projects/design-paper/tor-design.pdf" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="The Second-Generation Onion Router (Tor)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://svn.torproject.org/svn/projects/design-paper/tor-design.pdf" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="The Second-Generation Onion Router (Tor)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Second-Generation+Onion+Router+%28Tor%29&amp;paper=The+Second-Generation+Onion+Router+%28Tor%29+%28Cryptography+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark The Second-Generation Onion Router (Tor) as read"> Mark as read
@@ -547,8 +603,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Diffie–Hellman, symmetric crypto</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can recover security after key compromise if your protocol is designed for it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://signal.org/docs/specifications/doubleratchet/" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="The Double Ratchet Algorithm (Signal)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://signal.org/docs/specifications/doubleratchet/" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="The Double Ratchet Algorithm (Signal)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Double+Ratchet+Algorithm+%28Signal%29&amp;paper=The+Double+Ratchet+Algorithm+%28Signal%29+%28Cryptography+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark The Double Ratchet Algorithm (Signal) as read"> Mark as read
@@ -576,8 +635,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Hashing, digital signatures, basic distributed consensus</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Economic incentives plus a clever hash-chain solve Byzantine consensus without identities.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="Bitcoin: A Peer-to-Peer Electronic Cash System">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="Bitcoin: A Peer-to-Peer Electronic Cash System">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Bitcoin%3A+A+Peer-to-Peer+Electronic+Cash+System&amp;paper=Bitcoin%3A+A+Peer-to-Peer+Electronic+Cash+System+%28Cryptography+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark Bitcoin: A Peer-to-Peer Electronic Cash System as read"> Mark as read
@@ -599,8 +661,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Pairings, zero-knowledge proofs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can verify huge computations in milliseconds — once you accept a trusted setup.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://eprint.iacr.org/2013/279.pdf" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="Pinocchio: Nearly Practical Verifiable Computation (zk-SNARKs)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://eprint.iacr.org/2013/279.pdf" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="Pinocchio: Nearly Practical Verifiable Computation (zk-SNARKs)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Pinocchio%3A+Nearly+Practical+Verifiable+Computation+%28zk-SNARKs%29&amp;paper=Pinocchio%3A+Nearly+Practical+Verifiable+Computation+%28zk-SNARKs%29+%28Cryptography+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark Pinocchio: Nearly Practical Verifiable Computation (zk-SNARKs) as read"> Mark as read
@@ -622,8 +687,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>zk-SNARKs, hash-based crypto</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can have succinct ZK proofs without trusted setup, at some cost in proof size.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://eprint.iacr.org/2018/046.pdf" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="Scalable, Transparent, and Post-Quantum Secure Computational Integrity (zk-STARKs)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://eprint.iacr.org/2018/046.pdf" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="Scalable, Transparent, and Post-Quantum Secure Computational Integrity (zk-STARKs)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Scalable%2C+Transparent%2C+and+Post-Quantum+Secure+Computational+Integrity+%28zk-STARKs%29&amp;paper=Scalable%2C+Transparent%2C+and+Post-Quantum+Secure+Computational+Integrity+%28zk-STARKs%29+%28Cryptography+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark Scalable, Transparent, and Post-Quantum Secure Computational Integrity (zk-STARKs) as read"> Mark as read
@@ -645,8 +713,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>LWE, ring-LWE</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Module-LWE gives a clean, efficient post-quantum KEM.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://eprint.iacr.org/2017/634.pdf" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="CRYSTALS-Kyber: A Lattice-Based Key Encapsulation Mechanism">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://eprint.iacr.org/2017/634.pdf" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="CRYSTALS-Kyber: A Lattice-Based Key Encapsulation Mechanism">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+CRYSTALS-Kyber%3A+A+Lattice-Based+Key+Encapsulation+Mechanism&amp;paper=CRYSTALS-Kyber%3A+A+Lattice-Based+Key+Encapsulation+Mechanism+%28Cryptography+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark CRYSTALS-Kyber: A Lattice-Based Key Encapsulation Mechanism as read"> Mark as read
@@ -668,8 +739,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Kyber, rejection sampling</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Lattice-based signatures are now competitive in size and speed with classical ones.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://eprint.iacr.org/2017/633.pdf" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://eprint.iacr.org/2017/633.pdf" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+CRYSTALS-Dilithium%3A+A+Lattice-Based+Digital+Signature+Scheme&amp;paper=CRYSTALS-Dilithium%3A+A+Lattice-Based+Digital+Signature+Scheme+%28Cryptography+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark CRYSTALS-Dilithium: A Lattice-Based Digital Signature Scheme as read"> Mark as read
@@ -691,8 +765,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Public-key crypto, oblivious transfer</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can compute on multiple parties&#x27; secret inputs without anyone learning anything but the result.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://web.cs.ucdavis.edu/~rogaway/classes/227/spring05/book/yao.pdf" target="_blank" rel="noopener"
-        data-paper-id="21" data-paper-title="How to Generate and Exchange Secrets (Yao&#x27;s Garbled Circuits)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://web.cs.ucdavis.edu/~rogaway/classes/227/spring05/book/yao.pdf" target="_blank" rel="noopener"
+          data-paper-id="21" data-paper-title="How to Generate and Exchange Secrets (Yao&#x27;s Garbled Circuits)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+How+to+Generate+and+Exchange+Secrets+%28Yao%27s+Garbled+Circuits%29&amp;paper=How+to+Generate+and+Exchange+Secrets+%28Yao%27s+Garbled+Circuits%29+%28Cryptography+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="21"
           aria-label="Mark How to Generate and Exchange Secrets (Yao&#x27;s Garbled Circuits) as read"> Mark as read
@@ -714,8 +791,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Differential privacy, federated learning</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Privacy mechanisms compose — and DP is the right composable primitive for federated systems.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1710.06963" target="_blank" rel="noopener"
-        data-paper-id="22" data-paper-title="Differentially Private Federated Learning">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1710.06963" target="_blank" rel="noopener"
+          data-paper-id="22" data-paper-title="Differentially Private Federated Learning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Differentially+Private+Federated+Learning&amp;paper=Differentially+Private+Federated+Learning+%28Cryptography+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="22"
           aria-label="Mark Differentially Private Federated Learning as read"> Mark as read
@@ -724,6 +804,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Cryptography&amp;roadmap=Cryptography">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Cryptography+%E2%80%94+&amp;roadmap=Cryptography"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Cryptography+%E2%80%94+ordering&amp;roadmap=Cryptography&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Cryptography+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Cryptography%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../database-systems/"><span class="dir">← Previous roadmap</span>Database Systems</a>
     <a href="../information-retrieval/"><span class="dir">Next roadmap →</span>Information Retrieval</a>

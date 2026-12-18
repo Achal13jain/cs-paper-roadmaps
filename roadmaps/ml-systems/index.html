@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Machine Learning Systems", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/ml-systems/"}]}, {"@type": "ItemList", "name": "Machine Learning Systems paper roadmap", "description": "From mixed-precision arithmetic to trillion-parameter training runs and paged KV caches — the frameworks, parallelism strategies, and serving engines that turn models into products.", "numberOfItems": 16, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Mixed Precision Training", "url": "https://arxiv.org/abs/1710.03740"}, {"@type": "ListItem", "position": 2, "name": "Horovod: Fast and Easy Distributed Deep Learning in TensorFlow", "url": "https://arxiv.org/abs/1802.05799"}, {"@type": "ListItem", "position": 3, "name": "TensorFlow: A System for Large-Scale Machine Learning", "url": "https://arxiv.org/abs/1605.08695"}, {"@type": "ListItem", "position": 4, "name": "PyTorch: An Imperative Style, High-Performance Deep Learning Library", "url": "https://arxiv.org/abs/1912.01703"}, {"@type": "ListItem", "position": 5, "name": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning", "url": "https://arxiv.org/abs/1802.04799"}, {"@type": "ListItem", "position": 6, "name": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism", "url": "https://arxiv.org/abs/1811.06965"}, {"@type": "ListItem", "position": 7, "name": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism", "url": "https://arxiv.org/abs/1909.08053"}, {"@type": "ListItem", "position": 8, "name": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models", "url": "https://arxiv.org/abs/1910.02054"}, {"@type": "ListItem", "position": 9, "name": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding", "url": "https://arxiv.org/abs/2006.16668"}, {"@type": "ListItem", "position": 10, "name": "Ray: A Distributed Framework for Emerging AI Applications", "url": "https://arxiv.org/abs/1712.05889"}, {"@type": "ListItem", "position": 11, "name": "Pathways: Asynchronous Distributed Dataflow for ML", "url": "https://arxiv.org/abs/2203.12533"}, {"@type": "ListItem", "position": 12, "name": "In-Datacenter Performance Analysis of a Tensor Processing Unit", "url": "https://arxiv.org/abs/1704.04760"}, {"@type": "ListItem", "position": 13, "name": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning", "url": "https://arxiv.org/abs/2307.08691"}, {"@type": "ListItem", "position": 14, "name": "Efficiently Scaling Transformer Inference", "url": "https://arxiv.org/abs/2211.05102"}, {"@type": "ListItem", "position": 15, "name": "Fast Inference from Transformers via Speculative Decoding", "url": "https://arxiv.org/abs/2211.17192"}, {"@type": "ListItem", "position": 16, "name": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)", "url": "https://arxiv.org/abs/2309.06180"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Machine Learning Systems", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/ml-systems/"}]}, {"@type": "ItemList", "name": "Machine Learning Systems paper roadmap", "description": "From mixed-precision arithmetic to trillion-parameter training runs and paged KV caches — the frameworks, parallelism strategies, and serving engines that turn models into products.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 16, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Mixed Precision Training", "url": "https://arxiv.org/abs/1710.03740"}, {"@type": "ListItem", "position": 2, "name": "Horovod: Fast and Easy Distributed Deep Learning in TensorFlow", "url": "https://arxiv.org/abs/1802.05799"}, {"@type": "ListItem", "position": 3, "name": "TensorFlow: A System for Large-Scale Machine Learning", "url": "https://arxiv.org/abs/1605.08695"}, {"@type": "ListItem", "position": 4, "name": "PyTorch: An Imperative Style, High-Performance Deep Learning Library", "url": "https://arxiv.org/abs/1912.01703"}, {"@type": "ListItem", "position": 5, "name": "TVM: An Automated End-to-End Optimizing Compiler for Deep Learning", "url": "https://arxiv.org/abs/1802.04799"}, {"@type": "ListItem", "position": 6, "name": "GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism", "url": "https://arxiv.org/abs/1811.06965"}, {"@type": "ListItem", "position": 7, "name": "Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism", "url": "https://arxiv.org/abs/1909.08053"}, {"@type": "ListItem", "position": 8, "name": "ZeRO: Memory Optimizations Toward Training Trillion Parameter Models", "url": "https://arxiv.org/abs/1910.02054"}, {"@type": "ListItem", "position": 9, "name": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding", "url": "https://arxiv.org/abs/2006.16668"}, {"@type": "ListItem", "position": 10, "name": "Ray: A Distributed Framework for Emerging AI Applications", "url": "https://arxiv.org/abs/1712.05889"}, {"@type": "ListItem", "position": 11, "name": "Pathways: Asynchronous Distributed Dataflow for ML", "url": "https://arxiv.org/abs/2203.12533"}, {"@type": "ListItem", "position": 12, "name": "In-Datacenter Performance Analysis of a Tensor Processing Unit", "url": "https://arxiv.org/abs/1704.04760"}, {"@type": "ListItem", "position": 13, "name": "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning", "url": "https://arxiv.org/abs/2307.08691"}, {"@type": "ListItem", "position": 14, "name": "Efficiently Scaling Transformer Inference", "url": "https://arxiv.org/abs/2211.05102"}, {"@type": "ListItem", "position": 15, "name": "Fast Inference from Transformers via Speculative Decoding", "url": "https://arxiv.org/abs/2211.17192"}, {"@type": "ListItem", "position": 16, "name": "Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)", "url": "https://arxiv.org/abs/2309.06180"}]}]}</script>
 </head>
 <body data-roadmap="ml-systems">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>5</b> levels</span>
     <span>Included papers <b>2016 – 2023</b></span>
     <span>MVRP <b>5</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 16</strong> papers read. Progress stays in this browser.</div>
@@ -171,13 +184,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-8">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a></li>
 <li><a href="#paper-16">Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 16 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 16 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Foundations</span>
@@ -197,8 +211,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Floating-point representation, backprop</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most of training tolerates low precision if you protect the accumulations.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1710.03740" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="Mixed Precision Training">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1710.03740" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="Mixed Precision Training">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Mixed+Precision+Training&amp;paper=Mixed+Precision+Training+%28Machine+Learning+Systems+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark Mixed Precision Training as read"> Mark as read
@@ -220,8 +237,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>SGD, basic networking</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Bandwidth-optimal collectives, not central servers, are the right shape for gradient exchange.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1802.05799" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="Horovod: Fast and Easy Distributed Deep Learning in TensorFlow">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1802.05799" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="Horovod: Fast and Easy Distributed Deep Learning in TensorFlow">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Horovod%3A+Fast+and+Easy+Distributed+Deep+Learning+in+TensorFlow&amp;paper=Horovod%3A+Fast+and+Easy+Distributed+Deep+Learning+in+TensorFlow+%28Machine+Learning+Systems+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark Horovod: Fast and Easy Distributed Deep Learning in TensorFlow as read"> Mark as read
@@ -249,8 +269,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Backprop, dataflow concepts</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Representing computation as a graph enables distribution, optimisation, and heterogeneity.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1605.08695" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="TensorFlow: A System for Large-Scale Machine Learning">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1605.08695" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="TensorFlow: A System for Large-Scale Machine Learning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+TensorFlow%3A+A+System+for+Large-Scale+Machine+Learning&amp;paper=TensorFlow%3A+A+System+for+Large-Scale+Machine+Learning+%28Machine+Learning+Systems+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark TensorFlow: A System for Large-Scale Machine Learning as read"> Mark as read
@@ -272,8 +295,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TensorFlow, Python</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Developer experience is a legitimate systems-design objective, not a trade-off.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1912.01703" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="PyTorch: An Imperative Style, High-Performance Deep Learning Library">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1912.01703" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="PyTorch: An Imperative Style, High-Performance Deep Learning Library">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+PyTorch%3A+An+Imperative+Style%2C+High-Performance+Deep+Learning+Library&amp;paper=PyTorch%3A+An+Imperative+Style%2C+High-Performance+Deep+Learning+Library+%28Machine+Learning+Systems+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark PyTorch: An Imperative Style, High-Performance Deep Learning Library as read"> Mark as read
@@ -295,8 +321,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Compilers basics, GPU programming</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Kernel optimisation is a search problem — and ML can drive the search.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1802.04799" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="TVM: An Automated End-to-End Optimizing Compiler for Deep Learning">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1802.04799" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="TVM: An Automated End-to-End Optimizing Compiler for Deep Learning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+TVM%3A+An+Automated+End-to-End+Optimizing+Compiler+for+Deep+Learning&amp;paper=TVM%3A+An+Automated+End-to-End+Optimizing+Compiler+for+Deep+Learning+%28Machine+Learning+Systems+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark TVM: An Automated End-to-End Optimizing Compiler for Deep Learning as read"> Mark as read
@@ -324,8 +353,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Data parallelism, backprop memory costs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Micro-batching keeps pipeline stages busy and makes re-materialisation affordable.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1811.06965" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1811.06965" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+GPipe%3A+Efficient+Training+of+Giant+Neural+Networks+using+Pipeline+Parallelism&amp;paper=GPipe%3A+Efficient+Training+of+Giant+Neural+Networks+using+Pipeline+Parallelism+%28Machine+Learning+Systems+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark GPipe: Efficient Training of Giant Neural Networks using Pipeline Parallelism as read"> Mark as read
@@ -347,8 +379,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformer, collective communication</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Partition the matmuls, not the layers, and communication stays cheap.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1909.08053" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1909.08053" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Megatron-LM%3A+Training+Multi-Billion+Parameter+Language+Models+Using+Model+Parallelism&amp;paper=Megatron-LM%3A+Training+Multi-Billion+Parameter+Language+Models+Using+Model+Parallelism+%28Machine+Learning+Systems+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark Megatron-LM: Training Multi-Billion Parameter Language Models Using Model Parallelism as read"> Mark as read
@@ -370,8 +405,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Adam, data parallelism, mixed precision</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Optimizer state, not parameters, dominates training memory — so shard it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1910.02054" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="ZeRO: Memory Optimizations Toward Training Trillion Parameter Models">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1910.02054" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="ZeRO: Memory Optimizations Toward Training Trillion Parameter Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+ZeRO%3A+Memory+Optimizations+Toward+Training+Trillion+Parameter+Models&amp;paper=ZeRO%3A+Memory+Optimizations+Toward+Training+Trillion+Parameter+Models+%28Machine+Learning+Systems+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark ZeRO: Memory Optimizations Toward Training Trillion Parameter Models as read"> Mark as read
@@ -393,8 +431,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Megatron-LM, MoE basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Let the compiler place the computation; the programmer only annotates intent.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2006.16668" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2006.16668" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+GShard%3A+Scaling+Giant+Models+with+Conditional+Computation+and+Automatic+Sharding&amp;paper=GShard%3A+Scaling+Giant+Models+with+Conditional+Computation+and+Automatic+Sharding+%28Machine+Learning+Systems+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding as read"> Mark as read
@@ -422,8 +463,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Distributed systems basics, futures/actors</p></div>
     <div class="p-field"><b>Key takeaway</b><p>ML workloads need dynamic task graphs, not just static dataflow.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1712.05889" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Ray: A Distributed Framework for Emerging AI Applications">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1712.05889" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Ray: A Distributed Framework for Emerging AI Applications">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Ray%3A+A+Distributed+Framework+for+Emerging+AI+Applications&amp;paper=Ray%3A+A+Distributed+Framework+for+Emerging+AI+Applications+%28Machine+Learning+Systems+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Ray: A Distributed Framework for Emerging AI Applications as read"> Mark as read
@@ -445,8 +489,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>TensorFlow, GPipe</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A single logical controller can scale if dispatch is asynchronous and sharded.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2203.12533" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="Pathways: Asynchronous Distributed Dataflow for ML">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2203.12533" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="Pathways: Asynchronous Distributed Dataflow for ML">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Pathways%3A+Asynchronous+Distributed+Dataflow+for+ML&amp;paper=Pathways%3A+Asynchronous+Distributed+Dataflow+for+ML+%28Machine+Learning+Systems+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark Pathways: Asynchronous Distributed Dataflow for ML as read"> Mark as read
@@ -468,8 +515,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Roofline model, matrix multiply</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Domain-specific silicon wins when the workload is one operator.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/1704.04760" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="In-Datacenter Performance Analysis of a Tensor Processing Unit">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/1704.04760" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="In-Datacenter Performance Analysis of a Tensor Processing Unit">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+In-Datacenter+Performance+Analysis+of+a+Tensor+Processing+Unit&amp;paper=In-Datacenter+Performance+Analysis+of+a+Tensor+Processing+Unit+%28Machine+Learning+Systems+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark In-Datacenter Performance Analysis of a Tensor Processing Unit as read"> Mark as read
@@ -497,8 +547,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>FlashAttention, GPU architecture</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Getting from 30% to 70% of peak is about work partitioning, not new math.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2307.08691" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2307.08691" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+FlashAttention-2%3A+Faster+Attention+with+Better+Parallelism+and+Work+Partitioning&amp;paper=FlashAttention-2%3A+Faster+Attention+with+Better+Parallelism+and+Work+Partitioning+%28Machine+Learning+Systems+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning as read"> Mark as read
@@ -520,8 +573,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Megatron-LM, Roofline model</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Decode is memory-bandwidth-bound; batch it or pay for it.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2211.05102" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="Efficiently Scaling Transformer Inference">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2211.05102" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="Efficiently Scaling Transformer Inference">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Efficiently+Scaling+Transformer+Inference&amp;paper=Efficiently+Scaling+Transformer+Inference+%28Machine+Learning+Systems+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark Efficiently Scaling Transformer Inference as read"> Mark as read
@@ -543,8 +599,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Autoregressive decoding, rejection sampling</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Verification is parallelisable even when generation isn&#x27;t.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2211.17192" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="Fast Inference from Transformers via Speculative Decoding">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2211.17192" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="Fast Inference from Transformers via Speculative Decoding">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Fast+Inference+from+Transformers+via+Speculative+Decoding&amp;paper=Fast+Inference+from+Transformers+via+Speculative+Decoding+%28Machine+Learning+Systems+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark Fast Inference from Transformers via Speculative Decoding as read"> Mark as read
@@ -566,8 +625,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Transformer KV cache, OS paging</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Classic OS ideas transplant directly into ML serving.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Efficient+Memory+Management+for+Large+Language+Model+Serving+with+PagedAttention+%28vLLM%29&amp;paper=Efficient+Memory+Management+for+Large+Language+Model+Serving+with+PagedAttention+%28vLLM%29+%28Machine+Learning+Systems+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark Efficient Memory Management for Large Language Model Serving with PagedAttention (vLLM) as read"> Mark as read
@@ -576,6 +638,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Machine+Learning+Systems&amp;roadmap=Machine+Learning+Systems">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Machine+Learning+Systems+%E2%80%94+&amp;roadmap=Machine+Learning+Systems"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Machine+Learning+Systems+%E2%80%94+ordering&amp;roadmap=Machine+Learning+Systems&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Machine+Learning+Systems+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Machine+Learning+Systems%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../programming-languages/"><span class="dir">← Previous roadmap</span>Programming Languages</a>
     <span></span>

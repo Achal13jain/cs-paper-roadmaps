@@ -54,9 +54,17 @@ a{color:var(--primary)}
 .crumbs a:hover{color:var(--primary)}
 h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacing:-.04em;margin:4px 0 10px}
 .lede{color:var(--ink-soft);max-width:64ch;margin:0 0 14px}
-.meta-row{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:14px;color:var(--ink-soft);
+.meta-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;color:var(--ink-soft);
   padding:12px 0 18px;border-bottom:1px solid var(--line-soft)}
 .meta-row b{color:var(--ink);font-weight:600}
+.meta-btn{margin-left:auto;display:inline-flex;align-items:center;padding:5px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--primary);font-size:13px;font-weight:650;text-decoration:none;transition:border-color .18s,background .18s}
+.meta-btn:hover,.meta-btn:focus-visible{border-color:var(--primary);background:var(--primary-soft)}
+.review-panel{display:grid;grid-template-columns:1fr 1fr;gap:1px;margin:40px 0 0;scroll-margin-top:92px;border:1px solid #cddbd0;border-radius:14px;background:#cddbd0;overflow:hidden;box-shadow:0 12px 28px rgba(19,60,35,.055)}
+.review-provenance,.feedback-card{padding:22px;background:var(--surface)}
+.review-kicker{margin:0 0 5px;color:var(--primary);font-size:10.5px;font-weight:760;letter-spacing:.11em;text-transform:uppercase}
+.review-panel h2{margin:0;font-size:19px;line-height:1.3;letter-spacing:-.025em}
+.review-facts{display:grid;gap:0;margin:16px 0 0}.review-facts div{display:grid;grid-template-columns:132px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft)}.review-facts dt{color:var(--ink-soft);font-size:11.5px;font-weight:650}.review-facts dd{margin:0;color:var(--ink);font-size:12.5px;font-weight:650}.review-facts dd>a{color:var(--primary);text-decoration:none}.review-facts dd>a:hover{text-decoration:underline}.review-facts dd span{display:block;margin-top:1px;color:var(--ink-soft);font-size:10.5px;font-weight:400}.review-facts .review-open{display:inline-flex;width:max-content;margin:0 0 3px;padding:3px 7px;border-radius:99px;background:#fff3cd;color:#775b00;font-size:10.5px;font-weight:720}.review-small-link{display:block;font-size:11px!important;font-weight:650!important}
+.feedback-card{background:#0b4d31;color:#fff}.feedback-card .review-kicker{color:#bef264}.feedback-card h2{color:#fff}.feedback-actions{display:grid;gap:7px;margin-top:14px}.feedback-actions a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 10px;border:1px solid rgba(255,255,255,.14);border-radius:8px;background:rgba(255,255,255,.07);color:#fff;text-decoration:none;transition:transform .18s,background .18s,border-color .18s}.feedback-actions a:hover,.feedback-actions a:focus-visible{transform:translateX(3px);background:rgba(255,255,255,.13);border-color:rgba(190,242,100,.4)}.feedback-actions b,.feedback-actions small{display:block}.feedback-actions b{font-size:12px}.feedback-actions small{margin-top:1px;color:#d8e8dd;font-size:10.5px}.feedback-actions .arrow-icon{width:15px;height:15px;flex:0 0 auto;color:#bef264}
 .section-title{font-size:24px;font-weight:750;line-height:1.3;letter-spacing:-.025em;margin:36px 0 8px}
 .mvrp-box{background:var(--surface);border:1px solid var(--line-soft);border-radius:12px;padding:16px 18px;margin-top:10px;transition:border-color .18s,box-shadow .18s}
 .mvrp-box:hover{border-color:#a9c9b0;box-shadow:0 10px 25px rgba(19,60,35,.06)}
@@ -100,6 +108,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
 .paper-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px}
+.paper-links{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.p-report{color:var(--ink-soft);font-size:12px;font-weight:600;text-decoration:none;border-bottom:1px solid var(--line);transition:color .18s,border-color .18s}.p-report:hover,.p-report:focus-visible{color:var(--primary);border-bottom-color:var(--primary)}
 .read-check{display:inline-flex;align-items:center;gap:7px;font-size:14px;color:var(--ink-soft);cursor:pointer}
 .read-check input{width:17px;height:17px;accent-color:var(--primary)}
 .paper.is-read{opacity:.72}
@@ -120,14 +129,16 @@ mark{background:var(--primary-soft);color:inherit}
   .head-links a:not(.nav-cta){display:none}
   .brand-name{font-size:15px}
   .paper summary{flex-wrap:wrap}
+  .meta-btn{margin-left:0}
+  .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
   .roadmap-foot-links{flex-wrap:wrap}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Programming Languages", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/programming-languages/"}]}, {"@type": "ItemList", "name": "Programming Languages paper roadmap", "description": "From Turing's computable numbers to verified compilers and dependent types — the type theories, semantics, and verification techniques that decide what counts as a correct program.", "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "On Computable Numbers, with an Application to the Entscheidungsproblem", "url": "https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf"}, {"@type": "ListItem", "position": 2, "name": "An Unsolvable Problem of Elementary Number Theory (Lambda Calculus)", "url": "https://www.jstor.org/stable/2371045"}, {"@type": "ListItem", "position": 3, "name": "Recursive Functions of Symbolic Expressions and Their Computation by Machine (LISP)", "url": "http://www-formal.stanford.edu/jmc/recursive.pdf"}, {"@type": "ListItem", "position": 4, "name": "An Axiomatic Basis for Computer Programming (Hoare Logic)", "url": "https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf"}, {"@type": "ListItem", "position": 5, "name": "Communicating Sequential Processes", "url": "https://www.cs.cmu.edu/~crary/819-f09/Hoare78.pdf"}, {"@type": "ListItem", "position": 6, "name": "Towards a Theory of Type Structure", "url": "https://www.cs.cmu.edu/~jcr/typestructure.pdf"}, {"@type": "ListItem", "position": 7, "name": "A Theory of Type Polymorphism in Programming", "url": "https://www.research.ed.ac.uk/files/15143545/A_Theory_of_Type_Polymorphism_in_Programming.pdf"}, {"@type": "ListItem", "position": 8, "name": "Principal Type-Schemes for Functional Programs (Damas–Milner)", "url": "https://web.cs.wpi.edu/~cs4536/c12/milner-damas_principal_types.pdf"}, {"@type": "ListItem", "position": 9, "name": "A Syntactic Approach to Type Soundness", "url": "https://www.cs.cmu.edu/~rwh/courses/refinements/papers/WrightFelleisen94/wf.pdf"}, {"@type": "ListItem", "position": 10, "name": "Monads for Functional Programming", "url": "https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf"}, {"@type": "ListItem", "position": 11, "name": "Definitional Interpreters for Higher-Order Programming Languages", "url": "https://www.cs.tufts.edu/~nr/cs257/archive/john-reynolds/definterp.pdf"}, {"@type": "ListItem", "position": 12, "name": "Region-Based Memory Management", "url": "https://www.irisa.fr/prive/talpin/papers/ic97.pdf"}, {"@type": "ListItem", "position": 13, "name": "RustBelt: Securing the Foundations of the Rust Programming Language", "url": "https://plv.mpi-sws.org/rustbelt/popl18/paper.pdf"}, {"@type": "ListItem", "position": 14, "name": "Efficiently Computing Static Single Assignment Form (SSA)", "url": "https://c9x.me/compile/bib/ssa.pdf"}, {"@type": "ListItem", "position": 15, "name": "LLVM: A Compilation Framework for Lifelong Program Analysis & Transformation", "url": "https://llvm.org/pubs/2004-01-30-CGO-LLVM.pdf"}, {"@type": "ListItem", "position": 16, "name": "A Catalogue of Optimizing Transformations", "url": "https://www.cse.psu.edu/~gxt29/historical/AllenCockeCatalogue.pdf"}, {"@type": "ListItem", "position": 17, "name": "Liquid Types", "url": "https://goto.ucsd.edu/~rjhala/papers/liquid_types.pdf"}, {"@type": "ListItem", "position": 18, "name": "CompCert: A Formally Verified Optimizing Compiler", "url": "https://xavierleroy.org/publi/compcert-CACM.pdf"}, {"@type": "ListItem", "position": 19, "name": "The Coq Proof Assistant: Reference Manual / Calculus of Inductive Constructions", "url": "https://coq.inria.fr/refman/"}, {"@type": "ListItem", "position": 20, "name": "The Lean Theorem Prover (System Description)", "url": "https://leanprover.github.io/papers/system.pdf"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Programming Languages", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/programming-languages/"}]}, {"@type": "ItemList", "name": "Programming Languages paper roadmap", "description": "From Turing's computable numbers to verified compilers and dependent types — the type theories, semantics, and verification techniques that decide what counts as a correct program.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "On Computable Numbers, with an Application to the Entscheidungsproblem", "url": "https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf"}, {"@type": "ListItem", "position": 2, "name": "An Unsolvable Problem of Elementary Number Theory (Lambda Calculus)", "url": "https://www.jstor.org/stable/2371045"}, {"@type": "ListItem", "position": 3, "name": "Recursive Functions of Symbolic Expressions and Their Computation by Machine (LISP)", "url": "http://www-formal.stanford.edu/jmc/recursive.pdf"}, {"@type": "ListItem", "position": 4, "name": "An Axiomatic Basis for Computer Programming (Hoare Logic)", "url": "https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf"}, {"@type": "ListItem", "position": 5, "name": "Communicating Sequential Processes", "url": "https://www.cs.cmu.edu/~crary/819-f09/Hoare78.pdf"}, {"@type": "ListItem", "position": 6, "name": "Towards a Theory of Type Structure", "url": "https://www.cs.cmu.edu/~jcr/typestructure.pdf"}, {"@type": "ListItem", "position": 7, "name": "A Theory of Type Polymorphism in Programming", "url": "https://www.research.ed.ac.uk/files/15143545/A_Theory_of_Type_Polymorphism_in_Programming.pdf"}, {"@type": "ListItem", "position": 8, "name": "Principal Type-Schemes for Functional Programs (Damas–Milner)", "url": "https://web.cs.wpi.edu/~cs4536/c12/milner-damas_principal_types.pdf"}, {"@type": "ListItem", "position": 9, "name": "A Syntactic Approach to Type Soundness", "url": "https://www.cs.cmu.edu/~rwh/courses/refinements/papers/WrightFelleisen94/wf.pdf"}, {"@type": "ListItem", "position": 10, "name": "Monads for Functional Programming", "url": "https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf"}, {"@type": "ListItem", "position": 11, "name": "Definitional Interpreters for Higher-Order Programming Languages", "url": "https://www.cs.tufts.edu/~nr/cs257/archive/john-reynolds/definterp.pdf"}, {"@type": "ListItem", "position": 12, "name": "Region-Based Memory Management", "url": "https://www.irisa.fr/prive/talpin/papers/ic97.pdf"}, {"@type": "ListItem", "position": 13, "name": "RustBelt: Securing the Foundations of the Rust Programming Language", "url": "https://plv.mpi-sws.org/rustbelt/popl18/paper.pdf"}, {"@type": "ListItem", "position": 14, "name": "Efficiently Computing Static Single Assignment Form (SSA)", "url": "https://c9x.me/compile/bib/ssa.pdf"}, {"@type": "ListItem", "position": 15, "name": "LLVM: A Compilation Framework for Lifelong Program Analysis & Transformation", "url": "https://llvm.org/pubs/2004-01-30-CGO-LLVM.pdf"}, {"@type": "ListItem", "position": 16, "name": "A Catalogue of Optimizing Transformations", "url": "https://www.cse.psu.edu/~gxt29/historical/AllenCockeCatalogue.pdf"}, {"@type": "ListItem", "position": 17, "name": "Liquid Types", "url": "https://goto.ucsd.edu/~rjhala/papers/liquid_types.pdf"}, {"@type": "ListItem", "position": 18, "name": "CompCert: A Formally Verified Optimizing Compiler", "url": "https://xavierleroy.org/publi/compcert-CACM.pdf"}, {"@type": "ListItem", "position": 19, "name": "The Coq Proof Assistant: Reference Manual / Calculus of Inductive Constructions", "url": "https://coq.inria.fr/refman/"}, {"@type": "ListItem", "position": 20, "name": "The Lean Theorem Prover (System Description)", "url": "https://leanprover.github.io/papers/system.pdf"}]}]}</script>
 </head>
 <body data-roadmap="programming-languages">
 <a class="skip" href="#main">Skip to main content</a>
@@ -154,6 +165,8 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>7</b> levels</span>
     <span>Included papers <b>1936 – 2023</b></span>
     <span>MVRP <b>7</b> papers</span>
+    <span>Reviewed <b>September 2026</b></span>
+    <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
     <div class="progress-copy"><strong><span id="progress-count">0</span> of 20</strong> papers read. Progress stays in this browser.</div>
@@ -173,13 +186,14 @@ mark{background:var(--primary-soft);color:inherit}
 <li><a href="#paper-15">LLVM: A Compilation Framework for Lifelong Program Analysis &amp; Transformation</a></li>
 <li><a href="#paper-18">CompCert: A Formally Verified Optimizing Compiler</a></li></ol>
 </div>
-  <div class="toolbar">
-    <label for="paper-filter" class="sr-only">Filter papers</label>
-    <input id="paper-filter" type="search"
-      placeholder="Filter 20 papers by title, author, or summary…" autocomplete="off">
-    <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
-  </div>
-  <section class="level-block" id="level-0">
+  <div class="papers-wrap">
+    <div class="toolbar">
+      <label for="paper-filter" class="sr-only">Filter papers</label>
+      <input id="paper-filter" type="search"
+        placeholder="Filter 20 papers by title, author, or summary…" autocomplete="off">
+      <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
+    </div>
+    <section class="level-block" id="level-0">
   <div class="level-head">
     <span class="level-badge">Level 0</span>
     <span class="level-name">Foundations of computation</span>
@@ -199,8 +213,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic logic, mathematical maturity</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Computation has a universal model — and inherent limits no clever programming can escape.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf" target="_blank" rel="noopener"
-        data-paper-id="1" data-paper-title="On Computable Numbers, with an Application to the Entscheidungsproblem">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf" target="_blank" rel="noopener"
+          data-paper-id="1" data-paper-title="On Computable Numbers, with an Application to the Entscheidungsproblem">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+On+Computable+Numbers%2C+with+an+Application+to+the+Entscheidungsproblem&amp;paper=On+Computable+Numbers%2C+with+an+Application+to+the+Entscheidungsproblem+%28Programming+Languages+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="1"
           aria-label="Mark On Computable Numbers, with an Application to the Entscheidungsproblem as read"> Mark as read
@@ -222,8 +239,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic logic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Functions and substitution are enough to express any computation.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.jstor.org/stable/2371045" target="_blank" rel="noopener"
-        data-paper-id="2" data-paper-title="An Unsolvable Problem of Elementary Number Theory (Lambda Calculus)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.jstor.org/stable/2371045" target="_blank" rel="noopener"
+          data-paper-id="2" data-paper-title="An Unsolvable Problem of Elementary Number Theory (Lambda Calculus)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+An+Unsolvable+Problem+of+Elementary+Number+Theory+%28Lambda+Calculus%29&amp;paper=An+Unsolvable+Problem+of+Elementary+Number+Theory+%28Lambda+Calculus%29+%28Programming+Languages+roadmap%2C+Level+0%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="2"
           aria-label="Mark An Unsolvable Problem of Elementary Number Theory (Lambda Calculus) as read"> Mark as read
@@ -251,8 +271,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Lambda calculus, basic recursion</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A small set of primitives is enough to bootstrap an entire language.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="http://www-formal.stanford.edu/jmc/recursive.pdf" target="_blank" rel="noopener"
-        data-paper-id="3" data-paper-title="Recursive Functions of Symbolic Expressions and Their Computation by Machine (LISP)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="http://www-formal.stanford.edu/jmc/recursive.pdf" target="_blank" rel="noopener"
+          data-paper-id="3" data-paper-title="Recursive Functions of Symbolic Expressions and Their Computation by Machine (LISP)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Recursive+Functions+of+Symbolic+Expressions+and+Their+Computation+by+Machine+%28LISP%29&amp;paper=Recursive+Functions+of+Symbolic+Expressions+and+Their+Computation+by+Machine+%28LISP%29+%28Programming+Languages+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="3"
           aria-label="Mark Recursive Functions of Symbolic Expressions and Their Computation by Machine (LISP) as read"> Mark as read
@@ -274,8 +297,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>First-order logic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can specify what a program does separately from how it does it, and prove they match.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf" target="_blank" rel="noopener"
-        data-paper-id="4" data-paper-title="An Axiomatic Basis for Computer Programming (Hoare Logic)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.cmu.edu/~crary/819-f09/Hoare69.pdf" target="_blank" rel="noopener"
+          data-paper-id="4" data-paper-title="An Axiomatic Basis for Computer Programming (Hoare Logic)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+An+Axiomatic+Basis+for+Computer+Programming+%28Hoare+Logic%29&amp;paper=An+Axiomatic+Basis+for+Computer+Programming+%28Hoare+Logic%29+%28Programming+Languages+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="4"
           aria-label="Mark An Axiomatic Basis for Computer Programming (Hoare Logic) as read"> Mark as read
@@ -297,8 +323,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic concurrency, first-order logic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Concurrency is communication, not shared memory.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.cmu.edu/~crary/819-f09/Hoare78.pdf" target="_blank" rel="noopener"
-        data-paper-id="5" data-paper-title="Communicating Sequential Processes">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.cmu.edu/~crary/819-f09/Hoare78.pdf" target="_blank" rel="noopener"
+          data-paper-id="5" data-paper-title="Communicating Sequential Processes">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Communicating+Sequential+Processes&amp;paper=Communicating+Sequential+Processes+%28Programming+Languages+roadmap%2C+Level+1%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="5"
           aria-label="Mark Communicating Sequential Processes as read"> Mark as read
@@ -326,8 +355,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Lambda calculus, basic type systems</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Polymorphism can be a precise type-theoretic concept, not just a programming convenience.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.cmu.edu/~jcr/typestructure.pdf" target="_blank" rel="noopener"
-        data-paper-id="6" data-paper-title="Towards a Theory of Type Structure">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.cmu.edu/~jcr/typestructure.pdf" target="_blank" rel="noopener"
+          data-paper-id="6" data-paper-title="Towards a Theory of Type Structure">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Towards+a+Theory+of+Type+Structure&amp;paper=Towards+a+Theory+of+Type+Structure+%28Programming+Languages+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="6"
           aria-label="Mark Towards a Theory of Type Structure as read"> Mark as read
@@ -349,8 +381,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>System F, unification</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Polymorphism plus type inference is decidable and practical.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.research.ed.ac.uk/files/15143545/A_Theory_of_Type_Polymorphism_in_Programming.pdf" target="_blank" rel="noopener"
-        data-paper-id="7" data-paper-title="A Theory of Type Polymorphism in Programming">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.research.ed.ac.uk/files/15143545/A_Theory_of_Type_Polymorphism_in_Programming.pdf" target="_blank" rel="noopener"
+          data-paper-id="7" data-paper-title="A Theory of Type Polymorphism in Programming">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Theory+of+Type+Polymorphism+in+Programming&amp;paper=A+Theory+of+Type+Polymorphism+in+Programming+%28Programming+Languages+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="7"
           aria-label="Mark A Theory of Type Polymorphism in Programming as read"> Mark as read
@@ -372,8 +407,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Milner type polymorphism, unification</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Type inference is a constraint-solving problem with a clean algorithmic solution.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://web.cs.wpi.edu/~cs4536/c12/milner-damas_principal_types.pdf" target="_blank" rel="noopener"
-        data-paper-id="8" data-paper-title="Principal Type-Schemes for Functional Programs (Damas–Milner)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://web.cs.wpi.edu/~cs4536/c12/milner-damas_principal_types.pdf" target="_blank" rel="noopener"
+          data-paper-id="8" data-paper-title="Principal Type-Schemes for Functional Programs (Damas–Milner)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Principal+Type-Schemes+for+Functional+Programs+%28Damas%E2%80%93Milner%29&amp;paper=Principal+Type-Schemes+for+Functional+Programs+%28Damas%E2%80%93Milner%29+%28Programming+Languages+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="8"
           aria-label="Mark Principal Type-Schemes for Functional Programs (Damas–Milner) as read"> Mark as read
@@ -395,8 +433,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Operational semantics, basic type theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Type soundness is two lemmas: well-typed programs don&#x27;t get stuck and types are preserved.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.cmu.edu/~rwh/courses/refinements/papers/WrightFelleisen94/wf.pdf" target="_blank" rel="noopener"
-        data-paper-id="9" data-paper-title="A Syntactic Approach to Type Soundness">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.cmu.edu/~rwh/courses/refinements/papers/WrightFelleisen94/wf.pdf" target="_blank" rel="noopener"
+          data-paper-id="9" data-paper-title="A Syntactic Approach to Type Soundness">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Syntactic+Approach+to+Type+Soundness&amp;paper=A+Syntactic+Approach+to+Type+Soundness+%28Programming+Languages+roadmap%2C+Level+2%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="9"
           aria-label="Mark A Syntactic Approach to Type Soundness as read"> Mark as read
@@ -424,8 +465,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Lambda calculus, basic Haskell helpful</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Side effects can be threaded through pure code as values of a parameterised type.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf" target="_blank" rel="noopener"
-        data-paper-id="10" data-paper-title="Monads for Functional Programming">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://homepages.inf.ed.ac.uk/wadler/papers/marktoberdorf/baastad.pdf" target="_blank" rel="noopener"
+          data-paper-id="10" data-paper-title="Monads for Functional Programming">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Monads+for+Functional+Programming&amp;paper=Monads+for+Functional+Programming+%28Programming+Languages+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="10"
           aria-label="Mark Monads for Functional Programming as read"> Mark as read
@@ -447,8 +491,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Lambda calculus, basic interpreters</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can specify a language&#x27;s meaning by writing an interpreter for it in another language.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cs.tufts.edu/~nr/cs257/archive/john-reynolds/definterp.pdf" target="_blank" rel="noopener"
-        data-paper-id="11" data-paper-title="Definitional Interpreters for Higher-Order Programming Languages">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cs.tufts.edu/~nr/cs257/archive/john-reynolds/definterp.pdf" target="_blank" rel="noopener"
+          data-paper-id="11" data-paper-title="Definitional Interpreters for Higher-Order Programming Languages">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Definitional+Interpreters+for+Higher-Order+Programming+Languages&amp;paper=Definitional+Interpreters+for+Higher-Order+Programming+Languages+%28Programming+Languages+roadmap%2C+Level+3%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="11"
           aria-label="Mark Definitional Interpreters for Higher-Order Programming Languages as read"> Mark as read
@@ -476,8 +523,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Type theory, lambda calculus</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Compile-time region annotations can replace runtime garbage collection in a typed setting.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.irisa.fr/prive/talpin/papers/ic97.pdf" target="_blank" rel="noopener"
-        data-paper-id="12" data-paper-title="Region-Based Memory Management">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.irisa.fr/prive/talpin/papers/ic97.pdf" target="_blank" rel="noopener"
+          data-paper-id="12" data-paper-title="Region-Based Memory Management">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Region-Based+Memory+Management&amp;paper=Region-Based+Memory+Management+%28Programming+Languages+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="12"
           aria-label="Mark Region-Based Memory Management as read"> Mark as read
@@ -499,8 +549,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Region-based memory management, separation logic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Even unsafe code can be encapsulated soundly inside a strongly-typed language.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://plv.mpi-sws.org/rustbelt/popl18/paper.pdf" target="_blank" rel="noopener"
-        data-paper-id="13" data-paper-title="RustBelt: Securing the Foundations of the Rust Programming Language">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://plv.mpi-sws.org/rustbelt/popl18/paper.pdf" target="_blank" rel="noopener"
+          data-paper-id="13" data-paper-title="RustBelt: Securing the Foundations of the Rust Programming Language">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+RustBelt%3A+Securing+the+Foundations+of+the+Rust+Programming+Language&amp;paper=RustBelt%3A+Securing+the+Foundations+of+the+Rust+Programming+Language+%28Programming+Languages+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="13"
           aria-label="Mark RustBelt: Securing the Foundations of the Rust Programming Language as read"> Mark as read
@@ -528,8 +581,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Compilers, control-flow graphs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A canonical IR where every variable is assigned once unlocks dataflow analysis at scale.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://c9x.me/compile/bib/ssa.pdf" target="_blank" rel="noopener"
-        data-paper-id="14" data-paper-title="Efficiently Computing Static Single Assignment Form (SSA)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://c9x.me/compile/bib/ssa.pdf" target="_blank" rel="noopener"
+          data-paper-id="14" data-paper-title="Efficiently Computing Static Single Assignment Form (SSA)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Efficiently+Computing+Static+Single+Assignment+Form+%28SSA%29&amp;paper=Efficiently+Computing+Static+Single+Assignment+Form+%28SSA%29+%28Programming+Languages+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="14"
           aria-label="Mark Efficiently Computing Static Single Assignment Form (SSA) as read"> Mark as read
@@ -551,8 +607,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>SSA, basic compilers</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A clean, typed, modular IR is the right substrate for an entire family of language tools.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://llvm.org/pubs/2004-01-30-CGO-LLVM.pdf" target="_blank" rel="noopener"
-        data-paper-id="15" data-paper-title="LLVM: A Compilation Framework for Lifelong Program Analysis &amp; Transformation">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://llvm.org/pubs/2004-01-30-CGO-LLVM.pdf" target="_blank" rel="noopener"
+          data-paper-id="15" data-paper-title="LLVM: A Compilation Framework for Lifelong Program Analysis &amp; Transformation">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+LLVM%3A+A+Compilation+Framework+for+Lifelong+Program+Analysis+%26+Transformation&amp;paper=LLVM%3A+A+Compilation+Framework+for+Lifelong+Program+Analysis+%26+Transformation+%28Programming+Languages+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="15"
           aria-label="Mark LLVM: A Compilation Framework for Lifelong Program Analysis &amp; Transformation as read"> Mark as read
@@ -574,8 +633,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Basic compilers</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Most &quot;modern&quot; compiler optimisations were already named and described in 1972.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://www.cse.psu.edu/~gxt29/historical/AllenCockeCatalogue.pdf" target="_blank" rel="noopener"
-        data-paper-id="16" data-paper-title="A Catalogue of Optimizing Transformations">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://www.cse.psu.edu/~gxt29/historical/AllenCockeCatalogue.pdf" target="_blank" rel="noopener"
+          data-paper-id="16" data-paper-title="A Catalogue of Optimizing Transformations">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+A+Catalogue+of+Optimizing+Transformations&amp;paper=A+Catalogue+of+Optimizing+Transformations+%28Programming+Languages+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="16"
           aria-label="Mark A Catalogue of Optimizing Transformations as read"> Mark as read
@@ -603,8 +665,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Type inference, basic logic</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Predicate-rich types can be inferred automatically — and that changes who can use them.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://goto.ucsd.edu/~rjhala/papers/liquid_types.pdf" target="_blank" rel="noopener"
-        data-paper-id="17" data-paper-title="Liquid Types">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://goto.ucsd.edu/~rjhala/papers/liquid_types.pdf" target="_blank" rel="noopener"
+          data-paper-id="17" data-paper-title="Liquid Types">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Liquid+Types&amp;paper=Liquid+Types+%28Programming+Languages+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="17"
           aria-label="Mark Liquid Types as read"> Mark as read
@@ -626,8 +691,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Coq, semantics, compilers</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A real, optimising compiler can be proven correct from end to end.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://xavierleroy.org/publi/compcert-CACM.pdf" target="_blank" rel="noopener"
-        data-paper-id="18" data-paper-title="CompCert: A Formally Verified Optimizing Compiler">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://xavierleroy.org/publi/compcert-CACM.pdf" target="_blank" rel="noopener"
+          data-paper-id="18" data-paper-title="CompCert: A Formally Verified Optimizing Compiler">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+CompCert%3A+A+Formally+Verified+Optimizing+Compiler&amp;paper=CompCert%3A+A+Formally+Verified+Optimizing+Compiler+%28Programming+Languages+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="18"
           aria-label="Mark CompCert: A Formally Verified Optimizing Compiler as read"> Mark as read
@@ -649,8 +717,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Lambda calculus, type theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A dependently-typed language can serve simultaneously as a logic and a programming language.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://coq.inria.fr/refman/" target="_blank" rel="noopener"
-        data-paper-id="19" data-paper-title="The Coq Proof Assistant: Reference Manual / Calculus of Inductive Constructions">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://coq.inria.fr/refman/" target="_blank" rel="noopener"
+          data-paper-id="19" data-paper-title="The Coq Proof Assistant: Reference Manual / Calculus of Inductive Constructions">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Coq+Proof+Assistant%3A+Reference+Manual+%2F+Calculus+of+Inductive+Constructions&amp;paper=The+Coq+Proof+Assistant%3A+Reference+Manual+%2F+Calculus+of+Inductive+Constructions+%28Programming+Languages+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="19"
           aria-label="Mark The Coq Proof Assistant: Reference Manual / Calculus of Inductive Constructions as read"> Mark as read
@@ -672,8 +743,11 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="p-field"><b>Prerequisites</b><p>Coq, type theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A well-designed elaborator and tactic framework can make formal mathematics genuinely productive.</p></div>
     <div class="paper-actions">
-      <a class="p-link" href="https://leanprover.github.io/papers/system.pdf" target="_blank" rel="noopener"
-        data-paper-id="20" data-paper-title="The Lean Theorem Prover (System Description)">Read the paper</a>
+      <div class="paper-links">
+        <a class="p-link" href="https://leanprover.github.io/papers/system.pdf" target="_blank" rel="noopener"
+          data-paper-id="20" data-paper-title="The Lean Theorem Prover (System Description)">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+The+Lean+Theorem+Prover+%28System+Description%29&amp;paper=The+Lean+Theorem+Prover+%28System+Description%29+%28Programming+Languages+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
       <label class="read-check">
         <input class="paper-done" type="checkbox" data-paper-id="20"
           aria-label="Mark The Lean Theorem Prover (System Description) as read"> Mark as read
@@ -682,6 +756,27 @@ mark{background:var(--primary-soft);color:inherit}
   </div>
 </details>
 </section>
+  </div>
+  <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
+    <div class="review-provenance">
+      <p class="review-kicker">Review provenance</p>
+      <h2 id="review-heading">Who checked this roadmap?</h2>
+      <dl class="review-facts">
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
+        <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Programming+Languages&amp;roadmap=Programming+Languages">Volunteer for this field</a></dd></div>
+      </dl>
+    </div>
+    <div class="feedback-card">
+      <p class="review-kicker">Challenge the path</p>
+      <h2>Help make it more trustworthy.</h2>
+      <nav class="feedback-actions" aria-label="Roadmap feedback">
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Programming+Languages+%E2%80%94+&amp;roadmap=Programming+Languages"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Programming+Languages+%E2%80%94+ordering&amp;roadmap=Programming+Languages&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Programming+Languages+roadmap+%E2%80%94+&amp;paper=Roadmap-level+issue+%28Programming+Languages%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+      </nav>
+    </div>
+  </section>
   <nav class="pager">
     <a href="../computational-biology/"><span class="dir">← Previous roadmap</span>Computational Biology</a>
     <a href="../ml-systems/"><span class="dir">Next roadmap →</span>Machine Learning Systems</a>
