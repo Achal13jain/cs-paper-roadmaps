@@ -149,10 +149,10 @@ def main() -> int:
         _roadmap_id, _paper_id, roadmap_title, paper_title, url = entry
         if ok:
             ok_count += 1
-            print(f"✅ OK    {url} — {roadmap_title}: {paper_title}")
+            print(f"✅ OK    {url} ({roadmap_title}: {paper_title})")
         else:
             label = "DEAD " if detail.startswith("HTTP ") else "ERROR"
-            print(f"❌ {label} {url} — {roadmap_title}: {paper_title} ({detail})")
+            print(f"❌ {label} {url} ({roadmap_title}: {paper_title}, {detail})")
 
     total = len(links)
     print(f"{ok_count}/{total} links OK.")

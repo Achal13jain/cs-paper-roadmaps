@@ -239,7 +239,7 @@ def main() -> int:
 
     roadmap_count = len(data["roadmaps"])
     paper_count = sum(len(roadmap["papers"]) for roadmap in data["roadmaps"])
-    print(f"✅ papers.yml validated — {roadmap_count} roadmaps, {paper_count} papers.")
+    print(f"✅ papers.yml validated: {roadmap_count} roadmaps, {paper_count} papers.")
     return 0
 
 

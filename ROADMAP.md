@@ -2,7 +2,7 @@
 
 This roadmap prioritizes reader value and trustworthy curation over raw paper count.
 
-## Now — trust and external validation
+## Now: trust and external validation
 
 - Display review dates and reviewer attribution on every roadmap.
 - Recruit independent subject reviewers, beginning with LLMs, distributed systems, and databases.

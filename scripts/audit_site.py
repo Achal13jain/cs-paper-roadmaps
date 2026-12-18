@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -136,6 +137,8 @@ def main() -> int:
                 )
             if 'id="roadmaps"' not in text:
                 errors.append("index.html: missing roadmap catalog anchor")
+            if "MVRP" not in text:
+                errors.append("index.html: should explain/use MVRP terminology consistently")
             if "ROADMAP_DATA" in text or '<details class="paper"' in text:
                 errors.append("index.html: home page should not embed the paper-reading application")
             if text.count('class="card-icon"') != len(expected_roadmaps):
@@ -176,6 +179,10 @@ def main() -> int:
                 errors.append(f"{label}: maintainer review attribution differs from papers.yml")
             if text.count('class="p-report"') != len(roadmap["papers"]):
                 errors.append(f"{label}: every paper should have a pre-filled report action")
+            displayed_nums = re.findall(r'<span class="p-num">(\d+)</span>', text)
+            expected_nums = [f"{idx:02d}" for idx in range(1, len(roadmap["papers"]) + 1)]
+            if displayed_nums != expected_nums:
+                errors.append(f"{label}: displayed paper numbers should be sequential 01..{len(roadmap['papers']):02d}")
             issue_queries = [
                 parse_qs(urlsplit(href).query)
                 for href in parser.hrefs
@@ -222,7 +229,7 @@ def main() -> int:
             print(f"❌ {error}")
         return 1
 
-    print(f"✅ Site audit passed — {len(pages)} pages, {len(canonical_urls)} canonical URLs, no broken internal links.")
+    print(f"✅ Site audit passed: {len(pages)} pages, {len(canonical_urls)} canonical URLs, no broken internal links.")
     return 0
 
 

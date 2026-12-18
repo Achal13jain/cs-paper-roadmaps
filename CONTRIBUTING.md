@@ -15,7 +15,7 @@ Do not edit `index.html` in paper contribution PRs. The site is regenerated from
 3. Find the right roadmap by `id`.
 4. Add the paper under the correct roadmap and level.
 5. Optionally run `python scripts/validate_papers.py` locally.
-6. Open a PR titled `[Add Paper] <Roadmap> — <Paper Title>`.
+6. Open a PR titled `[Add Paper] <Roadmap>: <Paper Title>`.
 
 Use this schema for each paper:
 
