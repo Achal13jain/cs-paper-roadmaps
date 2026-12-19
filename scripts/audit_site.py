@@ -139,6 +139,8 @@ def main() -> int:
                 errors.append("index.html: missing roadmap catalog anchor")
             if "MVRP" not in text:
                 errors.append("index.html: should explain/use MVRP terminology consistently")
+            if 'id="global-paper-search"' not in text:
+                errors.append("index.html: missing global paper search input")
             if "ROADMAP_DATA" in text or '<details class="paper"' in text:
                 errors.append("index.html: home page should not embed the paper-reading application")
             if text.count('class="card-icon"') != len(expected_roadmaps):
@@ -223,6 +225,31 @@ def main() -> int:
     expected_sitemap = f"{home_canonical.rstrip('/')}/sitemap.xml"
     if not home_canonical or expected_sitemap not in robots_text:
         errors.append("robots.txt does not reference the generated sitemap")
+
+    search_index_file = ROOT / "search-index.json"
+    if not search_index_file.exists():
+        errors.append("search-index.json is missing")
+    else:
+        try:
+            search_entries = json.loads(search_index_file.read_text(encoding="utf-8"))
+            expected_pairs = {
+                (r["id"], p["id"]) for r in data["roadmaps"] for p in r["papers"]
+            }
+            if not isinstance(search_entries, list):
+                errors.append("search-index.json must be a JSON array")
+            else:
+                indexed_pairs = {
+                    (entry.get("r"), entry.get("id"))
+                    for entry in search_entries
+                    if isinstance(entry, dict)
+                }
+                if len(search_entries) != len(expected_pairs) or indexed_pairs != expected_pairs:
+                    errors.append(
+                        "search-index.json entries do not match papers.yml "
+                        f"({len(search_entries)} vs {len(expected_pairs)})"
+                    )
+        except json.JSONDecodeError as exc:
+            errors.append(f"search-index.json is invalid JSON: {exc}")
 
     if errors:
         for error in errors:
