@@ -116,21 +116,36 @@ def check_url(url: str) -> tuple[bool, str]:
     last_error = ""
     host_lock = _lock_for(url)
     for attempt in range(1, attempts + 1):
+        response = None
         try:
             with host_lock:
-                response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS, allow_redirects=True)
+                response = requests.get(
+                    url,
+                    headers=HEADERS,
+                    timeout=TIMEOUT_SECONDS,
+                    allow_redirects=True,
+                    stream=True,
+                )
+                status_code = response.status_code
                 response.close()
-            if 200 <= response.status_code < 300:
-                return True, f"HTTP {response.status_code}"
-            last_error = f"HTTP {response.status_code}"
-            if response.status_code in RETRY_STATUSES and attempt < attempts:
+            if 200 <= status_code < 300:
+                return True, f"HTTP {status_code}"
+            last_error = f"HTTP {status_code}"
+            if status_code in RETRY_STATUSES and attempt < attempts:
                 time.sleep(2 * attempt)
                 continue
             return False, last_error
-        except (requests.Timeout, requests.ConnectionError) as exc:
+        except (requests.Timeout, requests.ConnectionError, requests.exceptions.ChunkedEncodingError) as exc:
             last_error = exc.__class__.__name__
-            if attempt == attempts:
-                return False, last_error
+            if attempt < attempts:
+                time.sleep(2 * attempt)
+                continue
+            return False, last_error
+        except requests.RequestException as exc:
+            return False, exc.__class__.__name__
+        finally:
+            if response is not None:
+                response.close()
     return False, last_error or "unknown error"
 
 

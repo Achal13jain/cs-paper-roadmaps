@@ -55,7 +55,7 @@ roadmaps:
     tldr: Factorises the global word co-occurrence matrix to learn vectors that capture linear semantic structure.
     why: The other half of the embedding canon, offering a useful contrast to Word2Vec's local-context approach.
     prerequisites:
-    - Word2Vec
+    - 1
     - matrix factorisation
     key_takeaway: Co-occurrence ratios, not raw counts, are what encode meaning.
     minimum_viable_path: false
@@ -97,7 +97,7 @@ roadmaps:
     tldr: Trains a bidirectional LSTM language model and uses its hidden states as context-sensitive word features.
     why: The first widely-used "context-aware" embedding, bridging static vectors and full pretraining.
     prerequisites:
-    - Word2Vec
+    - 1
     - LSTMs
     key_takeaway: The same word should have different vectors in different sentences.
     minimum_viable_path: false
@@ -126,7 +126,7 @@ roadmaps:
     why: Read against GPT-1 to understand the encoder-vs-decoder split that dominated 2018–2020 NLP.
     prerequisites:
     - Transformer architecture
-    - GPT-1
+    - 6
     key_takeaway: Bidirectional context (mask-fill) makes a far stronger representation than left-to-right alone.
     minimum_viable_path: false
   - id: 8
@@ -139,7 +139,7 @@ roadmaps:
     tldr: Scales GPT-1 to 1.5B parameters on a 40GB web corpus and shows surprising zero-shot abilities.
     why: The first hint that scale alone unlocks new capabilities without task-specific training.
     prerequisites:
-    - GPT-1
+    - 6
     - basic information theory
     key_takeaway: A big enough language model is implicitly a multi-task learner.
     minimum_viable_path: true
@@ -153,7 +153,7 @@ roadmaps:
     tldr: Trains BERT longer, on more data, with bigger batches and no NSP, beating every BERT variant.
     why: A masterclass in how much pretraining hyperparameters matter.
     prerequisites:
-    - BERT
+    - 7
     key_takeaway: Many architectural "improvements" are really just under-trained baselines.
     minimum_viable_path: false
   - id: 10
@@ -166,7 +166,7 @@ roadmaps:
     tldr: A 175B-parameter Transformer that performs many tasks via in-context examples, no gradient updates.
     why: The paper that launched the modern era; in-context learning is the central abstraction of the LLM stack.
     prerequisites:
-    - GPT-2
+    - 8
     - basic prompting
     key_takeaway: At sufficient scale, "show, don't train" becomes a viable interface to a model.
     minimum_viable_path: true
@@ -180,7 +180,7 @@ roadmaps:
     tldr: Casts every NLP task as text-to-text and pretrains a giant encoder-decoder on a clean web corpus (C4).
     why: The clearest empirical study of pretraining design choices, plus the C4 dataset most LLMs still use.
     prerequisites:
-    - BERT
+    - 7
     - seq2seq
     key_takeaway: Unify your tasks as text-to-text and almost everything becomes simpler.
     minimum_viable_path: false
@@ -194,7 +194,7 @@ roadmaps:
     tldr: Empirically derives smooth power-law relationships between loss, parameters, data, and compute.
     why: Establishes that LLM progress is predictable and that you can budget compute analytically.
     prerequisites:
-    - GPT-2
+    - 8
     - basic statistics
     key_takeaway: Loss falls as a power law in compute, and the exponent tells you exactly how to spend it.
     minimum_viable_path: false
@@ -208,7 +208,7 @@ roadmaps:
     tldr: Re-runs scaling laws and shows existing models are massively under-trained relative to their size.
     why: Corrects Kaplan's recipe; sets the modern data-to-parameters ratio used by Llama and beyond.
     prerequisites:
-    - Kaplan scaling laws
+    - 12
     key_takeaway: For a fixed compute budget, you should scale parameters and tokens roughly equally.
     minimum_viable_path: false
   - id: 14
@@ -221,8 +221,8 @@ roadmaps:
     tldr: A 540B dense Transformer trained on Google's Pathways system, surfacing emergent reasoning capabilities.
     why: The high-water mark for dense models pre-Chinchilla and a careful study of capability emergence.
     prerequisites:
-    - GPT-3
-    - scaling laws
+    - 10
+    - 12
     key_takeaway: Some abilities appear suddenly and only at scale; they aren't visible at smaller sizes.
     minimum_viable_path: false
   - id: 15
@@ -235,7 +235,7 @@ roadmaps:
     tldr: Fine-tunes GPT-3 with supervised demonstrations and PPO against a learned reward model (RLHF).
     why: 'The recipe that turned a raw language model into a usable assistant: the real ChatGPT precursor.'
     prerequisites:
-    - GPT-3
+    - 10
     - basic RL (policy gradients)
     key_takeaway: A small amount of human feedback beats a huge amount of next-token training for usefulness.
     minimum_viable_path: true
@@ -249,7 +249,7 @@ roadmaps:
     tldr: Replaces human preference labels with model-generated critiques guided by a written "constitution".
     why: A scalable alternative to RLHF that frames alignment as supervisable principles, not just preferences.
     prerequisites:
-    - InstructGPT
+    - 15
     - RLHF
     key_takeaway: You can train safety using the model itself as the labeler, provided the principles are explicit.
     minimum_viable_path: false
@@ -263,7 +263,7 @@ roadmaps:
     tldr: Derives a closed-form loss that fits a preference dataset directly, no reward model or PPO required.
     why: Drastically simpler than RLHF; now the default for open-source preference tuning.
     prerequisites:
-    - InstructGPT
+    - 15
     - KL divergence
     key_takeaway: Preference learning can be a one-stage classification problem rather than two-stage RL.
     minimum_viable_path: false
@@ -277,8 +277,8 @@ roadmaps:
     tldr: A family of 7B–65B Chinchilla-style models trained on public data, released to researchers.
     why: The leak-and-release that catalyzed the modern open-weight LLM ecosystem and birthed the open-weight ecosystem.
     prerequisites:
-    - GPT-3
-    - Chinchilla
+    - 10
+    - 13
     key_takeaway: A well-trained 7B model can rival GPT-3; open weights matter.
     minimum_viable_path: true
   - id: 19
@@ -291,8 +291,8 @@ roadmaps:
     tldr: Successor to LLaMA, with full RLHF chat variants, more pretraining data, and a permissive license.
     why: The first commercially-usable competitive open model, making it a watershed for industry adoption.
     prerequisites:
-    - LLaMA
-    - InstructGPT
+    - 18
+    - 15
     key_takeaway: Open + commercial-friendly + RLHF'd turned out to be the unlock for adoption.
     minimum_viable_path: false
   - id: 20
@@ -305,7 +305,7 @@ roadmaps:
     tldr: A 7B model with grouped-query and sliding-window attention that beats Llama 2 13B on most benchmarks.
     why: Demonstrates how much performance is left on the table by architectural choices at small scale.
     prerequisites:
-    - Llama 2
+    - 19
     - attention variants
     key_takeaway: Smarter attention beats bigger model size, dollar for dollar.
     minimum_viable_path: false
@@ -319,7 +319,7 @@ roadmaps:
     tldr: A sparse mixture-of-experts model where each token routes to 2 of 8 expert FFNs per layer.
     why: The clearest example of MoE at production scale; shows where dense scaling is heading.
     prerequisites:
-    - Mistral 7B
+    - 20
     - Switch Transformer
     key_takeaway: Activate only a fraction of parameters per token and you get bigger-model quality at smaller-model cost.
     minimum_viable_path: false
@@ -333,7 +333,7 @@ roadmaps:
     tldr: Adding "let's think step by step" exemplars to prompts massively improves multi-step reasoning.
     why: The most influential prompting paper; reframes inference-time compute as a useful lever.
     prerequisites:
-    - GPT-3
+    - 10
     - few-shot prompting
     key_takeaway: Letting the model show its work makes it correct more often, though only at scale.
     minimum_viable_path: true
@@ -347,7 +347,7 @@ roadmaps:
     tldr: Interleaves chain-of-thought with tool calls, letting the model think and act in alternating steps.
     why: The conceptual spine of every "agent" framework; read this before any agent paper.
     prerequisites:
-    - Chain-of-Thought
+    - 22
     - basic API/tool concepts
     key_takeaway: Reasoning and acting are stronger together than either alone.
     minimum_viable_path: false
@@ -375,7 +375,7 @@ roadmaps:
     tldr: Sample many CoT trajectories and majority-vote the final answer, instead of greedy decoding.
     why: A simple, free win on top of any CoT model, and the conceptual ancestor of test-time scaling.
     prerequisites:
-    - Chain-of-Thought
+    - 22
     key_takeaway: Many noisy answers can be aggregated into one good answer.
     minimum_viable_path: false
   - id: 26
@@ -402,7 +402,7 @@ roadmaps:
     tldr: Combines 4-bit base model quantization with LoRA adapters and paged optimizers.
     why: Brings 65B-parameter fine-tuning to a single consumer GPU.
     prerequisites:
-    - LoRA
+    - 26
     - quantization basics
     key_takeaway: 4-bit + low-rank is enough to match full-precision fine-tuning quality.
     minimum_viable_path: false
@@ -430,8 +430,8 @@ roadmaps:
     tldr: A detailed engineering report on training Llama 3 (8B, 70B, 405B) on 15T tokens.
     why: The most thorough open engineering description of a frontier-grade training run, covering data curation, infra, and post-training at 405B scale.
     prerequisites:
-    - Llama 2
-    - Chinchilla
+    - 19
+    - 13
     - modern alignment
     key_takeaway: 'Frontier models are mostly an engineering problem now: data, infra, and post-training quality.'
     minimum_viable_path: true
@@ -444,8 +444,8 @@ roadmaps:
     tldr: Routes each token to a single expert FFN, training trillion-parameter sparse models with dense-model stability.
     why: The paper that made mixture-of-experts practical at scale; read it before Mixtral or any modern MoE.
     prerequisites:
-    - T5
-    - scaling laws
+    - 11
+    - 12
     key_takeaway: Sparsity lets parameter count and compute cost scale independently.
     id: 30
     minimum_viable_path: false
@@ -458,8 +458,8 @@ roadmaps:
     tldr: Catalogues abilities that appear abruptly at scale rather than improving smoothly.
     why: Frames the central scientific puzzle of scaling, and the debate over whether emergence is real or a metric artefact.
     prerequisites:
-    - Scaling laws
-    - GPT-3
+    - 12
+    - 10
     key_takeaway: Some capabilities are invisible at small scale, which makes extrapolation genuinely hard.
     id: 31
     minimum_viable_path: false
@@ -472,8 +472,8 @@ roadmaps:
     tldr: Reports GPT-4's capabilities, evals, and safety work, while withholding architecture and training details.
     why: A milestone in capability and a turning point in (non-)openness; also introduces predictable-scaling loss forecasts.
     prerequisites:
-    - GPT-3
-    - InstructGPT
+    - 10
+    - 15
     key_takeaway: Frontier performance became predictable from small-scale runs, and frontier papers stopped disclosing how.
     id: 32
     minimum_viable_path: false
@@ -486,8 +486,8 @@ roadmaps:
     tldr: A 671B-parameter MoE (37B active) trained for ~$5.5M using MLA attention, FP8, and aggressive systems co-design.
     why: Rewrote assumptions about frontier training costs; the strongest open-weight base model of its moment.
     prerequisites:
-    - Mixtral
-    - FlashAttention
+    - 21
+    - 28
     key_takeaway: Model architecture and training systems co-designed together beat either optimised alone.
     id: 33
     minimum_viable_path: false
@@ -500,8 +500,8 @@ roadmaps:
     tldr: Self-supervised annotation teaches an LM when and how to call APIs like calculators and search.
     why: The cleanest early statement of tool use as a learned capability rather than a prompt hack.
     prerequisites:
-    - GPT-3
-    - ReAct
+    - 10
+    - 23
     key_takeaway: A model can bootstrap its own tool-use training data by checking which calls reduce its loss.
     id: 34
     minimum_viable_path: false
@@ -514,8 +514,8 @@ roadmaps:
     tldr: Generalises chain-of-thought into a search tree with lookahead, backtracking, and self-evaluation.
     why: A conceptual bridge from prompting tricks to genuine inference-time search.
     prerequisites:
-    - Chain-of-Thought
-    - Self-Consistency
+    - 22
+    - 25
     key_takeaway: Reasoning improves when the model can explore and prune alternatives, not just sample forward.
     id: 35
     minimum_viable_path: false
@@ -528,9 +528,9 @@ roadmaps:
     tldr: Pure RL on verifiable rewards elicits long chain-of-thought reasoning, distilled into open models.
     why: The open counterpart to o1-style reasoning models; it made test-time-compute training reproducible.
     prerequisites:
-    - Chain-of-Thought
+    - 22
     - PPO/GRPO
-    - DeepSeek-V3
+    - 33
     key_takeaway: Reasoning behaviour can emerge from RL against checkable answers, without human reasoning traces.
     minimum_viable_path: true
     id: 36
@@ -558,8 +558,8 @@ roadmaps:
     tldr: Adds a deep neural long-term memory module updated at test time alongside short-term sliding attention.
     why: Moves beyond fixed-size RNN/SSM states toward learnable online memory over multi-million-token contexts.
     prerequisites:
-    - Attention Is All You Need
-    - Mamba
+    - 4
+    - 37
     key_takeaway: Surprise-driven gradient updates turn test-time memory itself into an adaptive neural network.
     minimum_viable_path: false
   - id: 39
@@ -572,8 +572,8 @@ roadmaps:
     tldr: Reproduces test-time compute scaling with budget forcing and 1,000 curated reasoning traces via supervised fine-tuning.
     why: Shows that strong test-time scaling can emerge from targeted curation and simple decoding control without massive RL.
     prerequisites:
-    - Chain-of-Thought
-    - DeepSeek-R1
+    - 22
+    - 36
     key_takeaway: Controlling thinking token budgets at inference reliably trades compute for accuracy on hard reasoning tasks.
     minimum_viable_path: false
   - id: 40
@@ -587,7 +587,7 @@ roadmaps:
     why: Unpacks practical failure modes of GRPO at scale, including entropy collapse, clipping bias, and reward noise.
     prerequisites:
     - PPO
-    - DeepSeek-R1
+    - 36
     key_takeaway: Decoupled clipping and dynamic sampling keep long-horizon reasoning RL stable and reproducible.
     minimum_viable_path: false
   - id: 41
@@ -600,8 +600,8 @@ roadmaps:
     tldr: Unifies thinking and non-thinking modes inside dense and MoE open-weight models trained up to 36T tokens.
     why: Set the mid-2025 open-weight standard across compact edge models and frontier MoE checkpoints with controllable thinking budgets.
     prerequisites:
-    - Llama 3
-    - DeepSeek-R1
+    - 29
+    - 36
     key_takeaway: A single model can switch cleanly between fast dialogue and deep chain-of-thought reasoning via mode-aware post-training.
     minimum_viable_path: false
   - id: 42
@@ -614,8 +614,8 @@ roadmaps:
     tldr: A 1T-total / 32B-active MoE model trained stably with the MuonClip optimizer and synthetic tool-use RL.
     why: Marks the shift in open-weight frontier models from pure chat and math to multi-step software and tool-using agents.
     prerequisites:
-    - Mixtral of Experts
-    - ReAct
+    - 21
+    - 23
     key_takeaway: Optimizer stability at trillion-parameter scale paired with verifiable agentic environments unlocks autonomous tool use.
     minimum_viable_path: false
   - id: 43
@@ -628,8 +628,8 @@ roadmaps:
     tldr: Pairs DeepSeek Sparse Attention with scaled RL compute and large-scale agentic task synthesis to match closed frontier models.
     why: Demonstrates how sparse long-context attention and post-training RL scaling push open models to parity with closed systems.
     prerequisites:
-    - DeepSeek-V3
-    - DeepSeek-R1
+    - 33
+    - 36
     key_takeaway: Post-training RL compute and fine-grained sparse attention scale open reasoning and long-context efficiency together.
     minimum_viable_path: false
 - id: computer-vision
