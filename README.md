@@ -17,9 +17,9 @@
 
 🌐 **[Browse the interactive website →](https://achal13jain.github.io/cs-paper-roadmaps)**
 
-> Filter papers by level, expand concise explanations inline, and save progress on every standalone roadmap page.
+> Search across all 318 papers from the homepage, filter roadmaps by area, jump straight to your experience level, expand concise explanations inline, explore related fields, and track progress in your browser.
 >
-> Every roadmap also has its own shareable URL (e.g. [`/roadmaps/llm-transformers/`](https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/llm-transformers/)) so you can link someone straight to one field.
+> Every roadmap also has its own shareable URL (e.g. [`/roadmaps/llm-transformers/`](https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/llm-transformers/)), plus an [RSS updates feed](https://achal13jain.github.io/cs-paper-roadmaps/feed.xml).
 
 <br/>
 
@@ -55,8 +55,8 @@ Don't have time to read everything? Each roadmap has a curated **minimum viable 
 
 ```
 [04] Attention Is All You Need  →  [06] GPT-1  →  [08] GPT-2  →  [10] GPT-3
-→  [15] InstructGPT  →  [18] LLaMA  →  [22] Chain-of-Thought
-→  [24] RAG  →  [26] LoRA  →  [29] Llama 3
+→  [18] InstructGPT  →  [21] LLaMA  →  [25] Llama 3  →  [30] Chain-of-Thought
+→  [32] RAG  →  [36] DeepSeek-R1  →  [39] LoRA
 ```
 
 ---
@@ -85,12 +85,12 @@ Don't have time to read everything? Each roadmap has a curated **minimum viable 
 `papers.yml` is the single source of truth:
 
 ```text
-papers.yml → scripts/validate_papers.py → scripts/generate_html.py → index.html + roadmaps/<id>/ + sitemap.xml → GitHub Pages
+papers.yml → scripts/validate_papers.py → scripts/generate_html.py → index.html + roadmaps/<id>/ + search-index.json + feed.xml + sitemap.xml → scripts/audit_site.py → GitHub Pages
 ```
 
-Contributors edit `papers.yml`. The generated `index.html`, per-roadmap pages under `roadmaps/`, and `sitemap.xml` are rebuilt automatically after merge and deployed to GitHub Pages.
+For paper additions, contributors edit `papers.yml`. The generated `index.html`, per-roadmap pages under `roadmaps/`, `search-index.json`, `feed.xml`, `sitemap.xml`, and `robots.txt` are rebuilt automatically after merge and deployed to GitHub Pages.
 
-PR validation checks the YAML schema and only verifies **new or changed links**. Full link checking is still available locally with `make check-links`.
+PR validation checks the YAML schema and only verifies **new or changed links**. Full link checking is available locally with `make check-links` (or `python scripts/check_links.py`).
 
 ---
 
@@ -102,26 +102,34 @@ cs-paper-roadmaps/
 ├── README.md
 ├── index.html                        ← auto-generated; do NOT edit manually
 ├── roadmaps/<id>/index.html          ← auto-generated shareable page per roadmap
+├── search-index.json                 ← auto-generated homepage search index
+├── feed.xml                          ← auto-generated RSS 2.0 feed from CHANGELOG.md
 ├── sitemap.xml / robots.txt          ← auto-generated
-├── papers.yml                        ← single source of truth (EDIT THIS)
+├── papers.yml                        ← single source of truth for content (EDIT THIS)
 ├── CONTRIBUTING.md
 ├── EDITORIAL_POLICY.md                ← inclusion, ordering, and review standard
 ├── CHANGELOG.md / ROADMAP.md           ← releases and product direction
+├── CITATION.cff / CODE_OF_CONDUCT.md / SECURITY.md
 ├── docs/DEPLOYMENT.md                  ← GitHub Pages and Cloudflare configuration
 ├── LICENSE-CODE
 ├── LICENSE-CONTENT
 ├── scripts/
-│   ├── validate_papers.py            ← schema validation
+│   ├── validate_papers.py            ← schema and rule validation
 │   ├── check_links.py                ← link health checker
-│   ├── generate_html.py              ← regenerates index.html from papers.yml
+│   ├── generate_html.py              ← regenerates homepage, roadmaps, search index, feed, sitemap
+│   ├── audit_site.py                 ← verifies generated pages, canonicals, JSON-LD, index, RSS
 │   └── README.md
 └── .github/
     ├── workflows/
-    │   ├── validate-pr.yml           ← runs on every PR
-    │   ├── pr-metadata.yml           ← comments on PRs and labels review status
-    │   ├── build-site.yml            ← runs on merge to main
-    │   └── greet-contributor.yml     ← welcome message on new PRs
+    │   ├── validate-pr.yml           ← validates schema and changed links on PRs
+    │   └── build-site.yml            ← validates, regenerates, audits, and deploys to Pages
     ├── ISSUE_TEMPLATE/
+    │   ├── bug-report.yml
+    │   ├── config.yml
+    │   ├── correction.yml
+    │   ├── reader-feedback.yml
+    │   ├── roadmap-review.yml
+    │   ├── subject-review.yml
     │   ├── suggest-paper.yml
     │   └── suggest-topic.yml
     └── PULL_REQUEST_TEMPLATE.md
@@ -144,8 +152,9 @@ Contributions are very welcome. If you know a paper that belongs in a roadmap, a
 **Useful local commands:**
 
 ```bash
-make validate      # validate papers.yml
-make generate      # regenerate index.html from papers.yml
+make validate      # validate papers.yml (or: python scripts/validate_papers.py)
+make generate      # regenerate site outputs (or: python scripts/generate_html.py)
+make audit         # validate generated HTML, search index, and RSS feed
 make dev           # serve the generated site at http://localhost:8080
 ```
 
@@ -191,6 +200,6 @@ All linked papers remain the intellectual property of their respective authors a
 
 Built for readers who want understanding, not an endless bookmark folder.
 
-[Website](https://Achal13jain.github.io/cs-paper-roadmaps) · [Contribute](CONTRIBUTING.md) · [Issues](https://github.com/Achal13jain/cs-paper-roadmaps/issues)
+[Website](https://achal13jain.github.io/cs-paper-roadmaps) · [Contribute](CONTRIBUTING.md) · [Issues](https://github.com/Achal13jain/cs-paper-roadmaps/issues)
 
 </div>

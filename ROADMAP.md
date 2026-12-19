@@ -28,7 +28,6 @@ This roadmap prioritizes reader value and trustworthy curation over raw paper co
 
 - Visualize paper dependencies as a compact graph.
 - Add optional personal notes without requiring an account.
-- Publish an RSS/Atom feed for curated additions.
 - Provide four-week and eight-week reading-group schedules.
 
 Feature requests should explain the reader problem they solve. New features should keep the static site fast, accessible, and usable without an account.

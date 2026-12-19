@@ -117,6 +117,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
 .p-field{margin:10px 0}
 .p-field b{display:block;font-size:12.5px;font-weight:600;color:var(--primary);margin-bottom:2px}
 .p-field p{margin:0;font-size:15px}
+.p-prereq{color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);font-weight:560}.p-prereq:hover,.p-prereq:focus-visible{border-bottom-color:var(--primary)}
 .p-link{display:inline-block;margin-top:12px;font-size:14.5px;font-weight:650;
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
@@ -223,7 +224,6 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">01</span>
     <span class="p-title">Efficient Estimation of Word Representations in Vector Space (Word2Vec)</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Mikolov et al. · Google · Jan 2013</p>
@@ -249,13 +249,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">02</span>
     <span class="p-title">GloVe: Global Vectors for Word Representation</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Pennington, Socher, Manning · Stanford · Oct 2014</p>
     <div class="p-field"><b>TL;DR</b><p>Factorises the global word co-occurrence matrix to learn vectors that capture linear semantic structure.</p></div>
     <div class="p-field"><b>Why read this</b><p>The other half of the embedding canon, offering a useful contrast to Word2Vec&#x27;s local-context approach.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Word2Vec, matrix factorisation</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-1">Efficient Estimation of Word Representations in Vector Space (Word2Vec)</a>, matrix factorisation</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Co-occurrence ratios, not raw counts, are what encode meaning.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -275,7 +274,6 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">03</span>
     <span class="p-title">Sequence to Sequence Learning with Neural Networks</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Sutskever, Vinyals, Le · Google · Sep 2014</p>
@@ -339,13 +337,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">05</span>
     <span class="p-title">Deep Contextualized Word Representations (ELMo)</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Peters et al. · Allen Institute for AI · Feb 2018</p>
     <div class="p-field"><b>TL;DR</b><p>Trains a bidirectional LSTM language model and uses its hidden states as context-sensitive word features.</p></div>
     <div class="p-field"><b>Why read this</b><p>The first widely-used &quot;context-aware&quot; embedding, bridging static vectors and full pretraining.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Word2Vec, LSTMs</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-1">Efficient Estimation of Word Representations in Vector Space (Word2Vec)</a>, LSTMs</p></div>
     <div class="p-field"><b>Key takeaway</b><p>The same word should have different vectors in different sentences.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -391,13 +388,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">07</span>
     <span class="p-title">BERT: Pre-training of Deep Bidirectional Transformers</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Devlin, Chang, Lee, Toutanova · Google · Oct 2018</p>
     <div class="p-field"><b>TL;DR</b><p>Encoder-only Transformer pretrained with masked-language-modeling and next-sentence prediction.</p></div>
     <div class="p-field"><b>Why read this</b><p>Read against GPT-1 to understand the encoder-vs-decoder split that dominated 2018–2020 NLP.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Transformer architecture, GPT-1</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>Transformer architecture, <a class="p-prereq" href="#paper-6">Improving Language Understanding by Generative Pre-Training (GPT-1)</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Bidirectional context (mask-fill) makes a far stronger representation than left-to-right alone.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -429,7 +425,7 @@ mark{background:var(--primary-soft);color:inherit}
     <p class="p-byline">Radford et al. · OpenAI · Feb 2019</p>
     <div class="p-field"><b>TL;DR</b><p>Scales GPT-1 to 1.5B parameters on a 40GB web corpus and shows surprising zero-shot abilities.</p></div>
     <div class="p-field"><b>Why read this</b><p>The first hint that scale alone unlocks new capabilities without task-specific training.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-1, basic information theory</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-6">Improving Language Understanding by Generative Pre-Training (GPT-1)</a>, basic information theory</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A big enough language model is implicitly a multi-task learner.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -449,13 +445,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">09</span>
     <span class="p-title">RoBERTa: A Robustly Optimized BERT Pretraining Approach</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Liu et al. · Meta AI · Jul 2019</p>
     <div class="p-field"><b>TL;DR</b><p>Trains BERT longer, on more data, with bigger batches and no NSP, beating every BERT variant.</p></div>
     <div class="p-field"><b>Why read this</b><p>A masterclass in how much pretraining hyperparameters matter.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>BERT</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-7">BERT: Pre-training of Deep Bidirectional Transformers</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Many architectural &quot;improvements&quot; are really just under-trained baselines.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -481,7 +476,7 @@ mark{background:var(--primary-soft);color:inherit}
     <p class="p-byline">Brown et al. · OpenAI · May 2020</p>
     <div class="p-field"><b>TL;DR</b><p>A 175B-parameter Transformer that performs many tasks via in-context examples, no gradient updates.</p></div>
     <div class="p-field"><b>Why read this</b><p>The paper that launched the modern era; in-context learning is the central abstraction of the LLM stack.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-2, basic prompting</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-8">Language Models are Unsupervised Multitask Learners (GPT-2)</a>, basic prompting</p></div>
     <div class="p-field"><b>Key takeaway</b><p>At sufficient scale, &quot;show, don&#x27;t train&quot; becomes a viable interface to a model.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -501,13 +496,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">11</span>
     <span class="p-title">Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5)</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Raffel et al. · Google · Oct 2019</p>
     <div class="p-field"><b>TL;DR</b><p>Casts every NLP task as text-to-text and pretrains a giant encoder-decoder on a clean web corpus (C4).</p></div>
     <div class="p-field"><b>Why read this</b><p>The clearest empirical study of pretraining design choices, plus the C4 dataset most LLMs still use.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>BERT, seq2seq</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-7">BERT: Pre-training of Deep Bidirectional Transformers</a>, seq2seq</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Unify your tasks as text-to-text and almost everything becomes simpler.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -533,13 +527,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">12</span>
     <span class="p-title">Scaling Laws for Neural Language Models</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Kaplan et al. · OpenAI · Jan 2020</p>
     <div class="p-field"><b>TL;DR</b><p>Empirically derives smooth power-law relationships between loss, parameters, data, and compute.</p></div>
     <div class="p-field"><b>Why read this</b><p>Establishes that LLM progress is predictable and that you can budget compute analytically.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-2, basic statistics</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-8">Language Models are Unsupervised Multitask Learners (GPT-2)</a>, basic statistics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Loss falls as a power law in compute, and the exponent tells you exactly how to spend it.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -559,13 +552,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">13</span>
     <span class="p-title">Training Compute-Optimal Large Language Models (Chinchilla)</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Hoffmann et al. · DeepMind · Mar 2022</p>
     <div class="p-field"><b>TL;DR</b><p>Re-runs scaling laws and shows existing models are massively under-trained relative to their size.</p></div>
     <div class="p-field"><b>Why read this</b><p>Corrects Kaplan&#x27;s recipe; sets the modern data-to-parameters ratio used by Llama and beyond.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Kaplan scaling laws</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-12">Scaling Laws for Neural Language Models</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>For a fixed compute budget, you should scale parameters and tokens roughly equally.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -585,13 +577,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">14</span>
     <span class="p-title">PaLM: Scaling Language Modeling with Pathways</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Chowdhery et al. · Google · Apr 2022</p>
     <div class="p-field"><b>TL;DR</b><p>A 540B dense Transformer trained on Google&#x27;s Pathways system, surfacing emergent reasoning capabilities.</p></div>
     <div class="p-field"><b>Why read this</b><p>The high-water mark for dense models pre-Chinchilla and a careful study of capability emergence.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-3, scaling laws</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-10">Language Models are Few-Shot Learners (GPT-3)</a>, <a class="p-prereq" href="#paper-12">Scaling Laws for Neural Language Models</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Some abilities appear suddenly and only at scale; they aren&#x27;t visible at smaller sizes.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -611,13 +602,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">15</span>
     <span class="p-title">Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Fedus, Zoph, Shazeer · Google · Jan 2021</p>
     <div class="p-field"><b>TL;DR</b><p>Routes each token to a single expert FFN, training trillion-parameter sparse models with dense-model stability.</p></div>
     <div class="p-field"><b>Why read this</b><p>The paper that made mixture-of-experts practical at scale; read it before Mixtral or any modern MoE.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>T5, scaling laws</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-11">Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer (T5)</a>, <a class="p-prereq" href="#paper-12">Scaling Laws for Neural Language Models</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Sparsity lets parameter count and compute cost scale independently.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -637,13 +627,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">16</span>
     <span class="p-title">Emergent Abilities of Large Language Models</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Wei et al. · Google, DeepMind, Stanford · Jun 2022</p>
     <div class="p-field"><b>TL;DR</b><p>Catalogues abilities that appear abruptly at scale rather than improving smoothly.</p></div>
     <div class="p-field"><b>Why read this</b><p>Frames the central scientific puzzle of scaling, and the debate over whether emergence is real or a metric artefact.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Scaling laws, GPT-3</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-12">Scaling Laws for Neural Language Models</a>, <a class="p-prereq" href="#paper-10">Language Models are Few-Shot Learners (GPT-3)</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Some capabilities are invisible at small scale, which makes extrapolation genuinely hard.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -663,13 +652,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">17</span>
     <span class="p-title">GPT-4 Technical Report</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">OpenAI · OpenAI · Mar 2023</p>
     <div class="p-field"><b>TL;DR</b><p>Reports GPT-4&#x27;s capabilities, evals, and safety work, while withholding architecture and training details.</p></div>
     <div class="p-field"><b>Why read this</b><p>A milestone in capability and a turning point in (non-)openness; also introduces predictable-scaling loss forecasts.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-3, InstructGPT</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-10">Language Models are Few-Shot Learners (GPT-3)</a>, <a class="p-prereq" href="#paper-15">Training Language Models to Follow Instructions with Human Feedback (InstructGPT)</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Frontier performance became predictable from small-scale runs, and frontier papers stopped disclosing how.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -701,7 +689,7 @@ mark{background:var(--primary-soft);color:inherit}
     <p class="p-byline">Ouyang et al. · OpenAI · Mar 2022</p>
     <div class="p-field"><b>TL;DR</b><p>Fine-tunes GPT-3 with supervised demonstrations and PPO against a learned reward model (RLHF).</p></div>
     <div class="p-field"><b>Why read this</b><p>The recipe that turned a raw language model into a usable assistant: the real ChatGPT precursor.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-3, basic RL (policy gradients)</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-10">Language Models are Few-Shot Learners (GPT-3)</a>, basic RL (policy gradients)</p></div>
     <div class="p-field"><b>Key takeaway</b><p>A small amount of human feedback beats a huge amount of next-token training for usefulness.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -721,13 +709,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">19</span>
     <span class="p-title">Constitutional AI: Harmlessness from AI Feedback</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Bai et al. · Anthropic · Dec 2022</p>
     <div class="p-field"><b>TL;DR</b><p>Replaces human preference labels with model-generated critiques guided by a written &quot;constitution&quot;.</p></div>
     <div class="p-field"><b>Why read this</b><p>A scalable alternative to RLHF that frames alignment as supervisable principles, not just preferences.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>InstructGPT, RLHF</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-15">Training Language Models to Follow Instructions with Human Feedback (InstructGPT)</a>, RLHF</p></div>
     <div class="p-field"><b>Key takeaway</b><p>You can train safety using the model itself as the labeler, provided the principles are explicit.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -747,13 +734,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">20</span>
     <span class="p-title">Direct Preference Optimization (DPO)</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Rafailov et al. · Stanford · May 2023</p>
     <div class="p-field"><b>TL;DR</b><p>Derives a closed-form loss that fits a preference dataset directly, no reward model or PPO required.</p></div>
     <div class="p-field"><b>Why read this</b><p>Drastically simpler than RLHF; now the default for open-source preference tuning.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>InstructGPT, KL divergence</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-15">Training Language Models to Follow Instructions with Human Feedback (InstructGPT)</a>, KL divergence</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Preference learning can be a one-stage classification problem rather than two-stage RL.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -785,7 +771,7 @@ mark{background:var(--primary-soft);color:inherit}
     <p class="p-byline">Touvron et al. · Meta AI · Feb 2023</p>
     <div class="p-field"><b>TL;DR</b><p>A family of 7B–65B Chinchilla-style models trained on public data, released to researchers.</p></div>
     <div class="p-field"><b>Why read this</b><p>The leak-and-release that catalyzed the modern open-weight LLM ecosystem and birthed the open-weight ecosystem.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-3, Chinchilla</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-10">Language Models are Few-Shot Learners (GPT-3)</a>, <a class="p-prereq" href="#paper-13">Training Compute-Optimal Large Language Models (Chinchilla)</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>A well-trained 7B model can rival GPT-3; open weights matter.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -805,13 +791,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">22</span>
     <span class="p-title">Llama 2: Open Foundation and Fine-Tuned Chat Models</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Touvron et al. · Meta AI · Jul 2023</p>
     <div class="p-field"><b>TL;DR</b><p>Successor to LLaMA, with full RLHF chat variants, more pretraining data, and a permissive license.</p></div>
     <div class="p-field"><b>Why read this</b><p>The first commercially-usable competitive open model, making it a watershed for industry adoption.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>LLaMA, InstructGPT</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-18">LLaMA: Open and Efficient Foundation Language Models</a>, <a class="p-prereq" href="#paper-15">Training Language Models to Follow Instructions with Human Feedback (InstructGPT)</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Open + commercial-friendly + RLHF&#x27;d turned out to be the unlock for adoption.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -831,13 +816,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">23</span>
     <span class="p-title">Mistral 7B</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Jiang et al. · Mistral AI · Oct 2023</p>
     <div class="p-field"><b>TL;DR</b><p>A 7B model with grouped-query and sliding-window attention that beats Llama 2 13B on most benchmarks.</p></div>
     <div class="p-field"><b>Why read this</b><p>Demonstrates how much performance is left on the table by architectural choices at small scale.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Llama 2, attention variants</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-19">Llama 2: Open Foundation and Fine-Tuned Chat Models</a>, attention variants</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Smarter attention beats bigger model size, dollar for dollar.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -857,13 +841,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">24</span>
     <span class="p-title">Mixtral of Experts</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Jiang et al. · Mistral AI · Jan 2024</p>
     <div class="p-field"><b>TL;DR</b><p>A sparse mixture-of-experts model where each token routes to 2 of 8 expert FFNs per layer.</p></div>
     <div class="p-field"><b>Why read this</b><p>The clearest example of MoE at production scale; shows where dense scaling is heading.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Mistral 7B, Switch Transformer</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-20">Mistral 7B</a>, Switch Transformer</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Activate only a fraction of parameters per token and you get bigger-model quality at smaller-model cost.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -889,7 +872,7 @@ mark{background:var(--primary-soft);color:inherit}
     <p class="p-byline">Llama Team · Meta AI · Jul 2024</p>
     <div class="p-field"><b>TL;DR</b><p>A detailed engineering report on training Llama 3 (8B, 70B, 405B) on 15T tokens.</p></div>
     <div class="p-field"><b>Why read this</b><p>The most thorough open engineering description of a frontier-grade training run, covering data curation, infra, and post-training at 405B scale.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Llama 2, Chinchilla, modern alignment</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-19">Llama 2: Open Foundation and Fine-Tuned Chat Models</a>, <a class="p-prereq" href="#paper-13">Training Compute-Optimal Large Language Models (Chinchilla)</a>, modern alignment</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Frontier models are mostly an engineering problem now: data, infra, and post-training quality.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -909,13 +892,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">26</span>
     <span class="p-title">DeepSeek-V3 Technical Report</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">DeepSeek-AI · DeepSeek · Dec 2024</p>
     <div class="p-field"><b>TL;DR</b><p>A 671B-parameter MoE (37B active) trained for ~$5.5M using MLA attention, FP8, and aggressive systems co-design.</p></div>
     <div class="p-field"><b>Why read this</b><p>Rewrote assumptions about frontier training costs; the strongest open-weight base model of its moment.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Mixtral, FlashAttention</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-21">Mixtral of Experts</a>, <a class="p-prereq" href="#paper-28">FlashAttention: Fast and Memory-Efficient Exact Attention</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Model architecture and training systems co-designed together beat either optimised alone.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -935,13 +917,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">27</span>
     <span class="p-title">Qwen3 Technical Report</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Yang et al. · Alibaba · May 2025</p>
     <div class="p-field"><b>TL;DR</b><p>Unifies thinking and non-thinking modes inside dense and MoE open-weight models trained up to 36T tokens.</p></div>
     <div class="p-field"><b>Why read this</b><p>Set the mid-2025 open-weight standard across compact edge models and frontier MoE checkpoints with controllable thinking budgets.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Llama 3, DeepSeek-R1</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-29">The Llama 3 Herd of Models</a>, <a class="p-prereq" href="#paper-36">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>A single model can switch cleanly between fast dialogue and deep chain-of-thought reasoning via mode-aware post-training.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -961,13 +942,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">28</span>
     <span class="p-title">Kimi K2: Open Agentic Intelligence</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Kimi Team · Moonshot AI · Jul 2025</p>
     <div class="p-field"><b>TL;DR</b><p>A 1T-total / 32B-active MoE model trained stably with the MuonClip optimizer and synthetic tool-use RL.</p></div>
     <div class="p-field"><b>Why read this</b><p>Marks the shift in open-weight frontier models from pure chat and math to multi-step software and tool-using agents.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Mixtral of Experts, ReAct</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-21">Mixtral of Experts</a>, <a class="p-prereq" href="#paper-23">ReAct: Synergizing Reasoning and Acting in Language Models</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Optimizer stability at trillion-parameter scale paired with verifiable agentic environments unlocks autonomous tool use.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -987,13 +967,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">29</span>
     <span class="p-title">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">DeepSeek-AI · DeepSeek · Dec 2025</p>
     <div class="p-field"><b>TL;DR</b><p>Pairs DeepSeek Sparse Attention with scaled RL compute and large-scale agentic task synthesis to match closed frontier models.</p></div>
     <div class="p-field"><b>Why read this</b><p>Demonstrates how sparse long-context attention and post-training RL scaling push open models to parity with closed systems.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>DeepSeek-V3, DeepSeek-R1</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-33">DeepSeek-V3 Technical Report</a>, <a class="p-prereq" href="#paper-36">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Post-training RL compute and fine-grained sparse attention scale open reasoning and long-context efficiency together.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1025,7 +1004,7 @@ mark{background:var(--primary-soft);color:inherit}
     <p class="p-byline">Wei et al. · Google · Jan 2022</p>
     <div class="p-field"><b>TL;DR</b><p>Adding &quot;let&#x27;s think step by step&quot; exemplars to prompts massively improves multi-step reasoning.</p></div>
     <div class="p-field"><b>Why read this</b><p>The most influential prompting paper; reframes inference-time compute as a useful lever.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-3, few-shot prompting</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-10">Language Models are Few-Shot Learners (GPT-3)</a>, few-shot prompting</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Letting the model show its work makes it correct more often, though only at scale.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1045,13 +1024,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">31</span>
     <span class="p-title">ReAct: Synergizing Reasoning and Acting in Language Models</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Yao et al. · Princeton, Google · Oct 2022</p>
     <div class="p-field"><b>TL;DR</b><p>Interleaves chain-of-thought with tool calls, letting the model think and act in alternating steps.</p></div>
     <div class="p-field"><b>Why read this</b><p>The conceptual spine of every &quot;agent&quot; framework; read this before any agent paper.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought, basic API/tool concepts</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-22">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>, basic API/tool concepts</p></div>
     <div class="p-field"><b>Key takeaway</b><p>Reasoning and acting are stronger together than either alone.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1097,13 +1075,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">33</span>
     <span class="p-title">Self-Consistency Improves Chain of Thought Reasoning</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Wang et al. · Google · Mar 2022</p>
     <div class="p-field"><b>TL;DR</b><p>Sample many CoT trajectories and majority-vote the final answer, instead of greedy decoding.</p></div>
     <div class="p-field"><b>Why read this</b><p>A simple, free win on top of any CoT model, and the conceptual ancestor of test-time scaling.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-22">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Many noisy answers can be aggregated into one good answer.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1123,13 +1100,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">34</span>
     <span class="p-title">Toolformer: Language Models Can Teach Themselves to Use Tools</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Schick et al. · Meta AI · Feb 2023</p>
     <div class="p-field"><b>TL;DR</b><p>Self-supervised annotation teaches an LM when and how to call APIs like calculators and search.</p></div>
     <div class="p-field"><b>Why read this</b><p>The cleanest early statement of tool use as a learned capability rather than a prompt hack.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>GPT-3, ReAct</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-10">Language Models are Few-Shot Learners (GPT-3)</a>, <a class="p-prereq" href="#paper-23">ReAct: Synergizing Reasoning and Acting in Language Models</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>A model can bootstrap its own tool-use training data by checking which calls reduce its loss.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1149,13 +1125,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">35</span>
     <span class="p-title">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Yao et al. · Princeton, Google DeepMind · May 2023</p>
     <div class="p-field"><b>TL;DR</b><p>Generalises chain-of-thought into a search tree with lookahead, backtracking, and self-evaluation.</p></div>
     <div class="p-field"><b>Why read this</b><p>A conceptual bridge from prompting tricks to genuine inference-time search.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought, Self-Consistency</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-22">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>, <a class="p-prereq" href="#paper-25">Self-Consistency Improves Chain of Thought Reasoning</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Reasoning improves when the model can explore and prune alternatives, not just sample forward.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1181,7 +1156,7 @@ mark{background:var(--primary-soft);color:inherit}
     <p class="p-byline">DeepSeek-AI · DeepSeek · Jan 2025</p>
     <div class="p-field"><b>TL;DR</b><p>Pure RL on verifiable rewards elicits long chain-of-thought reasoning, distilled into open models.</p></div>
     <div class="p-field"><b>Why read this</b><p>The open counterpart to o1-style reasoning models; it made test-time-compute training reproducible.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought, PPO/GRPO, DeepSeek-V3</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-22">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>, PPO/GRPO, <a class="p-prereq" href="#paper-33">DeepSeek-V3 Technical Report</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Reasoning behaviour can emerge from RL against checkable answers, without human reasoning traces.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1201,13 +1176,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">37</span>
     <span class="p-title">s1: Simple test-time scaling</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Muennighoff et al. · Stanford, UW · Jan 2025</p>
     <div class="p-field"><b>TL;DR</b><p>Reproduces test-time compute scaling with budget forcing and 1,000 curated reasoning traces via supervised fine-tuning.</p></div>
     <div class="p-field"><b>Why read this</b><p>Shows that strong test-time scaling can emerge from targeted curation and simple decoding control without massive RL.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Chain-of-Thought, DeepSeek-R1</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-22">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>, <a class="p-prereq" href="#paper-36">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Controlling thinking token budgets at inference reliably trades compute for accuracy on hard reasoning tasks.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1227,13 +1201,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">38</span>
     <span class="p-title">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Yu et al. · ByteDance Seed, Tsinghua · Mar 2025</p>
     <div class="p-field"><b>TL;DR</b><p>Opens the full recipe, training code, and dataset for large-scale verifiable reasoning RL beyond DeepSeek-R1-Zero.</p></div>
     <div class="p-field"><b>Why read this</b><p>Unpacks practical failure modes of GRPO at scale, including entropy collapse, clipping bias, and reward noise.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>PPO, DeepSeek-R1</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>PPO, <a class="p-prereq" href="#paper-36">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Decoupled clipping and dynamic sampling keep long-horizon reasoning RL stable and reproducible.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1285,13 +1258,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">40</span>
     <span class="p-title">QLoRA: Efficient Finetuning of Quantized LLMs</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Dettmers et al. · U Washington · May 2023</p>
     <div class="p-field"><b>TL;DR</b><p>Combines 4-bit base model quantization with LoRA adapters and paged optimizers.</p></div>
     <div class="p-field"><b>Why read this</b><p>Brings 65B-parameter fine-tuning to a single consumer GPU.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>LoRA, quantization basics</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-26">LoRA: Low-Rank Adaptation of Large Language Models</a>, quantization basics</p></div>
     <div class="p-field"><b>Key takeaway</b><p>4-bit + low-rank is enough to match full-precision fine-tuning quality.</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -1311,7 +1283,6 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">41</span>
     <span class="p-title">FlashAttention: Fast and Memory-Efficient Exact Attention</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Dao et al. · Stanford · May 2022</p>
@@ -1337,7 +1308,6 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">42</span>
     <span class="p-title">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Gu, Dao · CMU, Princeton · Dec 2023</p>
@@ -1363,13 +1333,12 @@ mark{background:var(--primary-soft);color:inherit}
   <summary>
     <span class="p-num">43</span>
     <span class="p-title">Titans: Learning to Memorize at Test Time</span>
-    
   </summary>
   <div class="p-body">
     <p class="p-byline">Behrouz, Zhong, Mirrokni · Google Research · Dec 2024</p>
     <div class="p-field"><b>TL;DR</b><p>Adds a deep neural long-term memory module updated at test time alongside short-term sliding attention.</p></div>
     <div class="p-field"><b>Why read this</b><p>Moves beyond fixed-size RNN/SSM states toward learnable online memory over multi-million-token contexts.</p></div>
-    <div class="p-field"><b>Prerequisites</b><p>Attention Is All You Need, Mamba</p></div>
+    <div class="p-field"><b>Prerequisites</b><p><a class="p-prereq" href="#paper-4">Attention Is All You Need</a>, <a class="p-prereq" href="#paper-37">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a></p></div>
     <div class="p-field"><b>Key takeaway</b><p>Surprise-driven gradient updates turn test-time memory itself into an adaptive neural network.</p></div>
     <div class="paper-actions">
       <div class="paper-links">

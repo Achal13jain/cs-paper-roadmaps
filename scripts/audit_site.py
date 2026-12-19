@@ -163,6 +163,7 @@ def main() -> int:
                 'class="starter-bar"',
                 'class="related-section"',
                 'aria-live="polite"',
+                '<label for="paper-filter" class="sr-only">Filter papers</label>',
                 "BreadcrumbList",
                 'class="review-panel"',
                 'aria-label="Roadmap feedback"',
@@ -215,6 +216,13 @@ def main() -> int:
                     errors.append(
                         f"{label}: correction link does not pre-fill paper {paper['id']}"
                     )
+                for prereq in paper.get("prerequisites", []):
+                    if isinstance(prereq, int):
+                        expected_href = f'class="p-prereq" href="#paper-{prereq}"'
+                        if expected_href not in text:
+                            errors.append(
+                                f"{label}: prerequisite paper #{prereq} is not linked for paper {paper['id']}"
+                            )
 
     sitemap_text = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     sitemap_urls = {

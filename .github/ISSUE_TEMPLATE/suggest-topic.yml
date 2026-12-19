@@ -1,7 +1,7 @@
 name: Suggest a New Roadmap Topic
 description: Propose an entirely new CS field / roadmap to add
 title: "[New Topic] "
-labels: ["new-roadmap"]
+labels: ["enhancement"]
 body:
   - type: input
     id: topic

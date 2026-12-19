@@ -308,6 +308,7 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
 .p-field{margin:10px 0}
 .p-field b{display:block;font-size:12.5px;font-weight:600;color:var(--primary);margin-bottom:2px}
 .p-field p{margin:0;font-size:15px}
+.p-prereq{color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);font-weight:560}.p-prereq:hover,.p-prereq:focus-visible{border-bottom-color:var(--primary)}
 .p-link{display:inline-block;margin-top:12px;font-size:14.5px;font-weight:650;
   color:var(--primary);text-decoration:none;border-bottom:1px solid var(--primary-dim);transition:color .18s,border-color .18s,transform .18s}
 .p-link:hover{border-bottom-color:var(--primary);transform:translateX(2px)}
@@ -421,10 +422,45 @@ track('roadmap_view',{paper_count:cards.length});
 """
 
 
-def paper_card(p: dict, roadmap_title: str, seq: int) -> str:
-    prereqs = ", ".join(p.get("prerequisites", []))
+def render_prerequisites(
+    prereqs: list,
+    paper_id: int,
+    papers_by_id: dict[int, dict] | None = None,
+) -> str:
+    """Render mixed prerequisite items safely, linking earlier same-roadmap paper IDs."""
+    parts = []
+    for item in prereqs:
+        if isinstance(item, bool):
+            parts.append(e(str(item)))
+        elif isinstance(item, int):
+            target = (papers_by_id or {}).get(item)
+            if target and item < paper_id:
+                parts.append(
+                    f'<a class="p-prereq" href="#paper-{item}">{e(target["title"])}</a>'
+                )
+            elif target:
+                parts.append(e(target["title"]))
+            else:
+                parts.append(e(f"Paper #{item}"))
+        else:
+            parts.append(e(str(item)))
+    return ", ".join(parts)
+
+
+def paper_card(
+    p: dict,
+    roadmap_title: str,
+    seq: int,
+    papers_by_id: dict[int, dict] | None = None,
+) -> str:
+    prereqs_html = render_prerequisites(
+        p.get("prerequisites", []),
+        p.get("id", 0),
+        papers_by_id,
+    )
     inst = f" · {e(p['institution'])}" if p.get("institution") else ""
     mvrp = p.get("minimum_viable_path")
+    flag_html = "\n    <span class=\"p-flag\">MVRP</span>" if mvrp else ""
     report_url = issue_url(
         "correction.yml",
         f"[Correction] {p['title']}",
@@ -438,14 +474,13 @@ def paper_card(p: dict, roadmap_title: str, seq: int) -> str:
 <details class="paper" id="paper-{p['id']}" data-mvrp="{1 if mvrp else 0}" data-text="{search_text}">
   <summary>
     <span class="p-num">{seq:02d}</span>
-    <span class="p-title">{e(p['title'])}</span>
-    {'<span class="p-flag">MVRP</span>' if mvrp else ''}
+    <span class="p-title">{e(p['title'])}</span>{flag_html}
   </summary>
   <div class="p-body">
     <p class="p-byline">{e(p.get('authors',''))}{inst} · {e(p.get('date',''))}</p>
     <div class="p-field"><b>TL;DR</b><p>{e(p.get('tldr',''))}</p></div>
     <div class="p-field"><b>Why read this</b><p>{e(p.get('why',''))}</p></div>
-    {f'<div class="p-field"><b>Prerequisites</b><p>{e(prereqs)}</p></div>' if prereqs else ''}
+    {f'<div class="p-field"><b>Prerequisites</b><p>{prereqs_html}</p></div>' if prereqs_html else ''}
     <div class="p-field"><b>Key takeaway</b><p>{e(p.get('key_takeaway',''))}</p></div>
     <div class="paper-actions">
       <div class="paper-links">
@@ -470,6 +505,7 @@ def roadmap_page(
     roadmaps_by_id: dict[str, dict] | None = None,
 ) -> str:
     papers = sorted(r["papers"], key=lambda p: (p["level"], p["id"]))
+    papers_by_id = {p["id"]: p for p in papers}
     seq_by_id = {p["id"]: idx for idx, p in enumerate(papers, start=1)}
     levels = {l["n"]: l for l in r.get("levels", [])}
     mvrp = sorted(
@@ -485,7 +521,10 @@ def roadmap_page(
     for n in sorted(by_level):
         lv = levels.get(n, {})
         tag = f'<span class="level-tag">{e(lv["tagline"])}</span>' if lv.get("tagline") else ""
-        cards = "\n".join(paper_card(p, r["title"], seq_by_id[p["id"]]) for p in by_level[n])
+        cards = "\n".join(
+            paper_card(p, r["title"], seq_by_id[p["id"]], papers_by_id)
+            for p in by_level[n]
+        )
         level_blocks.append(
             f"""<section class="level-block" id="level-{n}">
   <div class="level-head">
