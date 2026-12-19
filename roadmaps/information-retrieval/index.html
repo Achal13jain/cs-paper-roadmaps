@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Information Retrieval Research Paper Roadmap | Papers in Order</title>
-<meta name="description" content="Information Retrieval reading roadmap: 22 papers across 6 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta name="description" content="Information Retrieval reading roadmap: 26 papers across 6 levels with TL;DRs, prerequisites, and key takeaways.">
 <link rel="canonical" href="https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/information-retrieval/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Papers in Order">
 <meta property="og:title" content="Information Retrieval Research Paper Roadmap">
-<meta property="og:description" content="Information Retrieval reading roadmap: 22 papers across 6 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta property="og:description" content="Information Retrieval reading roadmap: 26 papers across 6 levels with TL;DRs, prerequisites, and key takeaways.">
 <meta property="og:url" content="https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/information-retrieval/">
 <meta property="og:image" content="https://achal13jain.github.io/cs-paper-roadmaps/s.png">
 <meta property="og:image:width" content="1280">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Information Retrieval roadmap from Papers in Order">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Information Retrieval Research Paper Roadmap">
-<meta name="twitter:description" content="Information Retrieval reading roadmap: 22 papers across 6 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta name="twitter:description" content="Information Retrieval reading roadmap: 26 papers across 6 levels with TL;DRs, prerequisites, and key takeaways.">
 <meta name="twitter:image:alt" content="Information Retrieval roadmap from Papers in Order">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQGL8PZC3Z"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -79,6 +79,19 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
 .progress-box progress{grid-column:1/-1;width:100%;height:9px;accent-color:var(--primary)}
 .reset-progress{border:0;background:none;color:var(--primary);font:650 13px var(--font);cursor:pointer;padding:4px}
 .reset-progress:hover{text-decoration:underline}
+.starter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px}
+.starter-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+.starter-pill{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid var(--line-soft);border-radius:99px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:620;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.starter-pill:hover,.starter-pill:focus-visible{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.level-block,.mvrp-box{scroll-margin-top:86px}
+.related-section{margin:40px 0 0}
+.related-section h2{margin:0 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related-card{display:flex;flex-direction:column;padding:15px 16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:transform .16s,border-color .16s,box-shadow .16s}
+.related-card:hover,.related-card:focus-visible{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 10px 22px rgba(19,60,35,.06)}
+.related-card b{font-size:14.5px;color:var(--primary)}
+.related-card span{margin-top:4px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.related-meta{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:650;color:var(--ink-soft)}
 .toolbar{position:sticky;top:68px;z-index:5;background:var(--bg);padding:12px 0;margin-top:26px;
   border-bottom:1px solid var(--line-soft)}
 .toolbar input{width:100%;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink);
@@ -131,6 +144,7 @@ mark{background:var(--primary-soft);color:inherit}
   .paper summary{flex-wrap:wrap}
   .meta-btn{margin-left:0}
   .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
+  .related-grid{grid-template-columns:1fr}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
@@ -138,7 +152,7 @@ mark{background:var(--primary-soft);color:inherit}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Information Retrieval", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/information-retrieval/"}]}, {"@type": "ItemList", "name": "Information Retrieval paper roadmap", "description": "From tf-idf to neural retrievers: how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 22, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A Statistical Interpretation of Term Specificity and its Application in Retrieval", "url": "https://web.archive.org/web/20060703095314/http://www.soi.city.ac.uk/~ser/idfpapers/ksj_orig.pdf"}, {"@type": "ListItem", "position": 2, "name": "A Vector Space Model for Automatic Indexing", "url": "https://dl.acm.org/doi/10.1145/361219.361220"}, {"@type": "ListItem", "position": 3, "name": "Relevance Weighting of Search Terms", "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/asi.4630270302"}, {"@type": "ListItem", "position": 4, "name": "Indexing by Latent Semantic Analysis (LSI)", "url": "https://web.archive.org/web/20240425135259/https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf"}, {"@type": "ListItem", "position": 5, "name": "Okapi at TREC-3 (BM25)", "url": "https://trec.nist.gov/pubs/trec3/papers/city.ps.gz"}, {"@type": "ListItem", "position": 6, "name": "A Language Modeling Approach to Information Retrieval", "url": "https://ciir-publications.cs.umass.edu/getpdf.php?id=82"}, {"@type": "ListItem", "position": 7, "name": "The Anatomy of a Large-Scale Hypertextual Web Search Engine (Google)", "url": "https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf"}, {"@type": "ListItem", "position": 8, "name": "The PageRank Citation Ranking: Bringing Order to the Web", "url": "https://raw.githubusercontent.com/emintham/Papers/master/Google/Page,Brin,Motwani,Winograd-%20The%20PageRank%20Citation%20Ranking:%20Bringing%20Order%20to%20the%20Web.pdf"}, {"@type": "ListItem", "position": 9, "name": "Authoritative Sources in a Hyperlinked Environment (HITS)", "url": "https://www.cs.cornell.edu/home/kleinber/auth.pdf"}, {"@type": "ListItem", "position": 10, "name": "Learning to Rank using Gradient Descent (RankNet)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf"}, {"@type": "ListItem", "position": 11, "name": "From RankNet to LambdaRank to LambdaMART: An Overview", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf"}, {"@type": "ListItem", "position": 12, "name": "Learning Deep Structured Semantic Models (DSSM)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/cikm2013_DSSM_fullversion.pdf"}, {"@type": "ListItem", "position": 13, "name": "A Deep Relevance Matching Model for Ad-hoc Retrieval (DRMM)", "url": "https://arxiv.org/abs/1711.08611"}, {"@type": "ListItem", "position": 14, "name": "Passage Re-ranking with BERT", "url": "https://arxiv.org/abs/1901.04085"}, {"@type": "ListItem", "position": 15, "name": "Dense Passage Retrieval for Open-Domain Question Answering (DPR)", "url": "https://arxiv.org/abs/2004.04906"}, {"@type": "ListItem", "position": 16, "name": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction", "url": "https://arxiv.org/abs/2004.12832"}, {"@type": "ListItem", "position": 17, "name": "SPLADE: Sparse Lexical and Expansion Model for First-Stage Ranking", "url": "https://arxiv.org/abs/2107.05720"}, {"@type": "ListItem", "position": 18, "name": "Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs", "url": "https://arxiv.org/abs/1603.09320"}, {"@type": "ListItem", "position": 19, "name": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models", "url": "https://arxiv.org/abs/2104.08663"}, {"@type": "ListItem", "position": 20, "name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)", "url": "https://arxiv.org/abs/2005.11401"}, {"@type": "ListItem", "position": 21, "name": "Transformer Memory as a Differentiable Search Index (DSI)", "url": "https://arxiv.org/abs/2202.06991"}, {"@type": "ListItem", "position": 22, "name": "Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)", "url": "https://arxiv.org/abs/2212.03533"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Information Retrieval", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/information-retrieval/"}]}, {"@type": "ItemList", "name": "Information Retrieval paper roadmap", "description": "From tf-idf to neural retrievers: how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.", "dateModified": "2026-12-19", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 26, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A Statistical Interpretation of Term Specificity and its Application in Retrieval", "url": "https://web.archive.org/web/20060703095314/http://www.soi.city.ac.uk/~ser/idfpapers/ksj_orig.pdf"}, {"@type": "ListItem", "position": 2, "name": "A Vector Space Model for Automatic Indexing", "url": "https://dl.acm.org/doi/10.1145/361219.361220"}, {"@type": "ListItem", "position": 3, "name": "Relevance Weighting of Search Terms", "url": "https://onlinelibrary.wiley.com/doi/abs/10.1002/asi.4630270302"}, {"@type": "ListItem", "position": 4, "name": "Indexing by Latent Semantic Analysis (LSI)", "url": "https://web.archive.org/web/20240425135259/https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf"}, {"@type": "ListItem", "position": 5, "name": "Okapi at TREC-3 (BM25)", "url": "https://trec.nist.gov/pubs/trec3/papers/city.ps.gz"}, {"@type": "ListItem", "position": 6, "name": "A Language Modeling Approach to Information Retrieval", "url": "https://ciir-publications.cs.umass.edu/getpdf.php?id=82"}, {"@type": "ListItem", "position": 7, "name": "The Anatomy of a Large-Scale Hypertextual Web Search Engine (Google)", "url": "https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf"}, {"@type": "ListItem", "position": 8, "name": "The PageRank Citation Ranking: Bringing Order to the Web", "url": "https://raw.githubusercontent.com/emintham/Papers/master/Google/Page,Brin,Motwani,Winograd-%20The%20PageRank%20Citation%20Ranking:%20Bringing%20Order%20to%20the%20Web.pdf"}, {"@type": "ListItem", "position": 9, "name": "Authoritative Sources in a Hyperlinked Environment (HITS)", "url": "https://www.cs.cornell.edu/home/kleinber/auth.pdf"}, {"@type": "ListItem", "position": 10, "name": "Learning to Rank using Gradient Descent (RankNet)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2005/08/icml_ranking.pdf"}, {"@type": "ListItem", "position": 11, "name": "From RankNet to LambdaRank to LambdaMART: An Overview", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/MSR-TR-2010-82.pdf"}, {"@type": "ListItem", "position": 12, "name": "Learning Deep Structured Semantic Models (DSSM)", "url": "https://www.microsoft.com/en-us/research/wp-content/uploads/2016/02/cikm2013_DSSM_fullversion.pdf"}, {"@type": "ListItem", "position": 13, "name": "A Deep Relevance Matching Model for Ad-hoc Retrieval (DRMM)", "url": "https://arxiv.org/abs/1711.08611"}, {"@type": "ListItem", "position": 14, "name": "Passage Re-ranking with BERT", "url": "https://arxiv.org/abs/1901.04085"}, {"@type": "ListItem", "position": 15, "name": "Dense Passage Retrieval for Open-Domain Question Answering (DPR)", "url": "https://arxiv.org/abs/2004.04906"}, {"@type": "ListItem", "position": 16, "name": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction", "url": "https://arxiv.org/abs/2004.12832"}, {"@type": "ListItem", "position": 17, "name": "SPLADE: Sparse Lexical and Expansion Model for First-Stage Ranking", "url": "https://arxiv.org/abs/2107.05720"}, {"@type": "ListItem", "position": 18, "name": "Efficient and Robust Approximate Nearest Neighbor Search Using HNSW Graphs", "url": "https://arxiv.org/abs/1603.09320"}, {"@type": "ListItem", "position": 19, "name": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models", "url": "https://arxiv.org/abs/2104.08663"}, {"@type": "ListItem", "position": 20, "name": "M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation", "url": "https://arxiv.org/abs/2402.03216"}, {"@type": "ListItem", "position": 21, "name": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)", "url": "https://arxiv.org/abs/2005.11401"}, {"@type": "ListItem", "position": 22, "name": "Transformer Memory as a Differentiable Search Index (DSI)", "url": "https://arxiv.org/abs/2202.06991"}, {"@type": "ListItem", "position": 23, "name": "Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)", "url": "https://arxiv.org/abs/2212.03533"}, {"@type": "ListItem", "position": 24, "name": "Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents", "url": "https://arxiv.org/abs/2304.09542"}, {"@type": "ListItem", "position": 25, "name": "From Local to Global: A Graph RAG Approach to Query-Focused Summarization", "url": "https://arxiv.org/abs/2404.16130"}, {"@type": "ListItem", "position": 26, "name": "ColPali: Efficient Document Retrieval with Vision Language Models", "url": "https://arxiv.org/abs/2407.01449"}]}]}</script>
 </head>
 <body data-roadmap="information-retrieval">
 <a class="skip" href="#main">Skip to main content</a>
@@ -161,20 +175,21 @@ mark{background:var(--primary-soft);color:inherit}
   <h1>Information Retrieval</h1>
   <p class="lede">From tf-idf to neural retrievers: how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.</p>
   <div class="meta-row">
-    <span><b>22</b> papers</span>
+    <span><b>26</b> papers</span>
     <span><b>6</b> levels</span>
     <span>Included papers <b>1972 – 2024</b></span>
     <span>MVRP <b>6</b> papers</span>
-    <span>Reviewed <b>September 2026</b></span>
+    <span>Reviewed <b>December 2026</b></span>
     <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
-    <div class="progress-copy"><strong><span id="progress-count">0</span> of 22</strong> papers read. Progress stays in this browser.</div>
+    <div class="progress-copy"><strong><span id="progress-count">0</span> of 26</strong> papers read. Progress stays in this browser.</div>
     <button class="reset-progress" id="reset-progress" type="button">Reset</button>
-    <progress id="progress-bar" max="22" value="0" aria-label="Reading progress"></progress>
+    <progress id="progress-bar" max="26" value="0" aria-label="Reading progress"></progress>
   </div>
+  <div class="starter-bar" role="navigation" aria-label="Recommended starting points"><span class="starter-label">Where to start:</span><a class="starter-pill" href="#level-0" data-starter="beginner">New to the field (Level 0)</a><a class="starter-pill" href="#level-3" data-starter="intermediate">Know fundamentals (Level 3)</a><a class="starter-pill" href="#level-5" data-starter="practitioner">Frontier / practice (Level 5)</a><a class="starter-pill" href="#mvrp" data-starter="mvrp">Focused MVRP (6 papers)</a></div>
   
-<h2 class="section-title">Minimum viable reading path (MVRP)</h2>
+<h2 class="section-title" id="mvrp">Minimum viable reading path (MVRP)</h2>
 <div class="mvrp-box">
   <p style="margin:0;color:var(--ink-soft);font-size:14.5px">
     The 6 papers that give you most of the field's mental model, in reading order.</p>
@@ -189,7 +204,7 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="toolbar">
       <label for="paper-filter" class="sr-only">Filter papers</label>
       <input id="paper-filter" type="search"
-        placeholder="Filter 22 papers by title, author, or summary…" autocomplete="off">
+        placeholder="Filter 26 papers by title, author, or summary…" autocomplete="off">
       <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
     </div>
     <section class="level-block" id="level-0">
@@ -716,6 +731,32 @@ mark{background:var(--primary-soft);color:inherit}
     </div>
   </div>
 </details>
+
+<details class="paper" id="paper-24" data-mvrp="0" data-text="m3-embedding: multi-linguality, multi-functionality, multi-granularity text embeddings through self-knowledge distillation chen et al. baai trains one multilingual 8k-context encoder (bge-m3) simultaneously for dense, sparse lexical, and multi-vector retrieval. self-knowledge distillation lets dense, lexical, and late-interaction representations reinforce each other cleanly.">
+  <summary>
+    <span class="p-num">20</span>
+    <span class="p-title">M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Chen et al. · BAAI · Feb 2024</p>
+    <div class="p-field"><b>TL;DR</b><p>Trains one multilingual 8K-context encoder (BGE-M3) simultaneously for dense, sparse lexical, and multi-vector retrieval.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Unified hybrid retrieval inside a single open embedding backbone across 100+ languages.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>ColBERT, SPLADE, E5</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Self-knowledge distillation lets dense, lexical, and late-interaction representations reinforce each other cleanly.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2402.03216" target="_blank" rel="noopener"
+          data-paper-id="24" data-paper-title="M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+M3-Embedding%3A+Multi-Linguality%2C+Multi-Functionality%2C+Multi-Granularity+Text+Embeddings+Through+Self-Knowledge+Distillation&amp;paper=M3-Embedding%3A+Multi-Linguality%2C+Multi-Functionality%2C+Multi-Granularity+Text+Embeddings+Through+Self-Knowledge+Distillation+%28Information+Retrieval+roadmap%2C+Level+4%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="24"
+          aria-label="Mark M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
 </section><section class="level-block" id="level-5">
   <div class="level-head">
     <span class="level-badge">Level 5</span>
@@ -725,7 +766,7 @@ mark{background:var(--primary-soft);color:inherit}
   
 <details class="paper" id="paper-18" data-mvrp="1" data-text="retrieval-augmented generation for knowledge-intensive nlp tasks (rag) lewis et al. meta ai combines a transformer generator with a learned dense retriever over a non-parametric memory. external memory beats trying to cram every fact into model weights.">
   <summary>
-    <span class="p-num">20</span>
+    <span class="p-num">21</span>
     <span class="p-title">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (RAG)</span>
     <span class="p-flag">MVRP</span>
   </summary>
@@ -751,7 +792,7 @@ mark{background:var(--primary-soft);color:inherit}
 
 <details class="paper" id="paper-19" data-mvrp="0" data-text="transformer memory as a differentiable search index (dsi) tay et al. google research trains a single transformer to map queries directly to document identifiers: no retriever, no index. a model can memorise an entire corpus into its weights and still retrieve from it.">
   <summary>
-    <span class="p-num">21</span>
+    <span class="p-num">22</span>
     <span class="p-title">Transformer Memory as a Differentiable Search Index (DSI)</span>
     
   </summary>
@@ -777,7 +818,7 @@ mark{background:var(--primary-soft);color:inherit}
 
 <details class="paper" id="paper-20" data-mvrp="0" data-text="text embeddings by weakly-supervised contrastive pre-training (e5) wang et al. microsoft research trains general-purpose text embeddings with multi-stage contrastive training on weakly-supervised pairs. carefully-mined weak supervision is enough to train a top-tier general embedding model.">
   <summary>
-    <span class="p-num">22</span>
+    <span class="p-num">23</span>
     <span class="p-title">Text Embeddings by Weakly-Supervised Contrastive Pre-training (E5)</span>
     
   </summary>
@@ -800,6 +841,84 @@ mark{background:var(--primary-soft);color:inherit}
     </div>
   </div>
 </details>
+
+<details class="paper" id="paper-23" data-mvrp="0" data-text="is chatgpt good at search? investigating large language models as re-ranking agents sun et al. sdu, thu, baidu shows sliding-window listwise prompting lets llms act as strong zero-shot passage re-rankers and distills them into compact rankers. listwise sliding-window comparison captures relative relevance far better than pointwise llm scoring.">
+  <summary>
+    <span class="p-num">24</span>
+    <span class="p-title">Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Sun et al. · SDU, THU, Baidu · Apr 2023</p>
+    <div class="p-field"><b>TL;DR</b><p>Shows sliding-window listwise prompting lets LLMs act as strong zero-shot passage re-rankers and distills them into compact rankers.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Sparked the RankGPT paradigm of using instruction-tuned LLMs and listwise distillation for neural re-ranking.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>Passage Re-ranking with BERT, BEIR</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Listwise sliding-window comparison captures relative relevance far better than pointwise LLM scoring.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2304.09542" target="_blank" rel="noopener"
+          data-paper-id="23" data-paper-title="Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Is+ChatGPT+Good+at+Search%3F+Investigating+Large+Language+Models+as+Re-Ranking+Agents&amp;paper=Is+ChatGPT+Good+at+Search%3F+Investigating+Large+Language+Models+as+Re-Ranking+Agents+%28Information+Retrieval+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="23"
+          aria-label="Mark Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
+
+<details class="paper" id="paper-25" data-mvrp="0" data-text="from local to global: a graph rag approach to query-focused summarization edge et al. microsoft research extracts entity knowledge graphs and hierarchical community summaries to answer global sensemaking queries over large corpora. pre-built graph community summaries bridge local passage lookup and whole-collection reasoning.">
+  <summary>
+    <span class="p-num">25</span>
+    <span class="p-title">From Local to Global: A Graph RAG Approach to Query-Focused Summarization</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Edge et al. · Microsoft Research · Apr 2024</p>
+    <div class="p-field"><b>TL;DR</b><p>Extracts entity knowledge graphs and hierarchical community summaries to answer global sensemaking queries over large corpora.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Solved baseline RAG&#x27;s failure on corpus-wide synthesis questions that cannot be answered from top-k isolated chunks.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>RAG</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Pre-built graph community summaries bridge local passage lookup and whole-collection reasoning.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener"
+          data-paper-id="25" data-paper-title="From Local to Global: A Graph RAG Approach to Query-Focused Summarization">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+From+Local+to+Global%3A+A+Graph+RAG+Approach+to+Query-Focused+Summarization&amp;paper=From+Local+to+Global%3A+A+Graph+RAG+Approach+to+Query-Focused+Summarization+%28Information+Retrieval+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="25"
+          aria-label="Mark From Local to Global: A Graph RAG Approach to Query-Focused Summarization as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
+
+<details class="paper" id="paper-26" data-mvrp="0" data-text="colpali: efficient document retrieval with vision language models faysse et al. illuin, centralesupelec uses vision-language models with colbert-style late interaction directly on pdf page images, skipping brittle ocr and layout parsers. late-interaction multi-vectors over page screenshots preserve layout, tables, and charts lost in plain-text chunking.">
+  <summary>
+    <span class="p-num">26</span>
+    <span class="p-title">ColPali: Efficient Document Retrieval with Vision Language Models</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Faysse et al. · Illuin, CentraleSupelec · Jun 2024</p>
+    <div class="p-field"><b>TL;DR</b><p>Uses vision-language models with ColBERT-style late interaction directly on PDF page images, skipping brittle OCR and layout parsers.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Redefined multimodal document retrieval and introduced the ViDoRe benchmark for visual document search.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>ColBERT, Vision-language models</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Late-interaction multi-vectors over page screenshots preserve layout, tables, and charts lost in plain-text chunking.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2407.01449" target="_blank" rel="noopener"
+          data-paper-id="26" data-paper-title="ColPali: Efficient Document Retrieval with Vision Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+ColPali%3A+Efficient+Document+Retrieval+with+Vision+Language+Models&amp;paper=ColPali%3A+Efficient+Document+Retrieval+with+Vision+Language+Models+%28Information+Retrieval+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="26"
+          aria-label="Mark ColPali: Efficient Document Retrieval with Vision Language Models as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
 </section>
   </div>
   <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
@@ -807,7 +926,7 @@ mark{background:var(--primary-soft);color:inherit}
       <p class="review-kicker">Review provenance</p>
       <h2 id="review-heading">Who checked this roadmap?</h2>
       <dl class="review-facts">
-        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-12-19">December 2026</time></dd></div>
         <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
         <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Information+Retrieval&amp;roadmap=Information+Retrieval">Volunteer for this field</a></dd></div>
       </dl>
@@ -819,9 +938,11 @@ mark{background:var(--primary-soft);color:inherit}
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Information+Retrieval%3A+&amp;roadmap=Information+Retrieval"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Information+Retrieval%3A+ordering&amp;roadmap=Information+Retrieval&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Information+Retrieval+roadmap%3A+&amp;paper=Roadmap-level+issue+%28Information+Retrieval%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=reader-feedback.yml&amp;title=%5BReader+Feedback%5D+Information+Retrieval&amp;roadmap=Information+Retrieval"><span><b>How did you find this roadmap?</b><small>Tell us how you discovered it or what to improve.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
       </nav>
     </div>
   </section>
+  <section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related roadmaps</h2><div class="related-grid"><a class="related-card" href="../llm-transformers/" data-target-roadmap="llm-transformers"><b>LLMs &amp; Transformers</b><span>From the first dense word vectors to frontier reasoning models: the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.</span><div class="related-meta">43 papers · 9 levels</div></a><a class="related-card" href="../database-systems/" data-target-roadmap="database-systems"><b>Database Systems</b><span>From the relational model to learned indexes: the data structures, transaction protocols, and storage architectures that organise the world&#x27;s information.</span><div class="related-meta">24 papers · 7 levels</div></a><a class="related-card" href="../graph-neural-networks/" data-target-roadmap="graph-neural-networks"><b>Graph Neural Networks</b><span>From random-walk embeddings to molecular structure prediction: how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.</span><div class="related-meta">27 papers · 7 levels</div></a></div></section>
   <nav class="pager">
     <a href="../cryptography/"><span class="dir">← Previous roadmap</span>Cryptography</a>
     <a href="../computer-architecture/"><span class="dir">Next roadmap →</span>Computer Architecture</a>
@@ -837,6 +958,8 @@ mark{background:var(--primary-soft);color:inherit}
     <nav class="roadmap-foot-links" aria-label="Footer">
       <a href="../../">Home</a>
       <a href="../../#roadmaps">All roadmaps</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://github.com/Achal13jain/cs-paper-roadmaps">Star on GitHub</a>
       <a class="foot-cta" href="https://github.com/Achal13jain/cs-paper-roadmaps/blob/main/CONTRIBUTING.md">Suggest a paper</a>
     </nav>
   </div>
@@ -886,6 +1009,10 @@ document.getElementById('reset-progress').addEventListener('click',()=>{
   try{localStorage.removeItem(storageKey)}catch(_err){}
   renderProgress();track('reading_progress_reset');
 });
+document.querySelectorAll('.starter-pill').forEach(a=>a.addEventListener('click',()=>
+  track('starter_select',{starter_track:a.dataset.starter})));
+document.querySelectorAll('.related-card').forEach(a=>a.addEventListener('click',()=>
+  track('related_roadmap_click',{target_roadmap:a.dataset.targetRoadmap})));
 document.querySelectorAll('.p-link').forEach(a=>a.addEventListener('click',()=>
   track('paper_open',{paper_id:a.dataset.paperId,paper_title:a.dataset.paperTitle})));
 cards.forEach(d=>d.addEventListener('toggle',()=>{

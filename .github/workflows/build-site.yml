@@ -49,7 +49,7 @@ jobs:
 
       - name: Commit regenerated site files
         run: |
-          git add index.html roadmaps search-index.json sitemap.xml robots.txt
+          git add index.html roadmaps search-index.json feed.xml sitemap.xml robots.txt
           if git diff --cached --quiet; then
             echo "Site files are already up to date."
           else
