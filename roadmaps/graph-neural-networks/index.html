@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Graph Neural Networks Research Paper Roadmap | Papers in Order</title>
-<meta name="description" content="Graph Neural Networks reading roadmap: 23 papers across 7 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta name="description" content="Graph Neural Networks reading roadmap: 27 papers across 7 levels with TL;DRs, prerequisites, and key takeaways.">
 <link rel="canonical" href="https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/graph-neural-networks/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Papers in Order">
 <meta property="og:title" content="Graph Neural Networks Research Paper Roadmap">
-<meta property="og:description" content="Graph Neural Networks reading roadmap: 23 papers across 7 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta property="og:description" content="Graph Neural Networks reading roadmap: 27 papers across 7 levels with TL;DRs, prerequisites, and key takeaways.">
 <meta property="og:url" content="https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/graph-neural-networks/">
 <meta property="og:image" content="https://achal13jain.github.io/cs-paper-roadmaps/s.png">
 <meta property="og:image:width" content="1280">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Graph Neural Networks roadmap from Papers in Order">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Graph Neural Networks Research Paper Roadmap">
-<meta name="twitter:description" content="Graph Neural Networks reading roadmap: 23 papers across 7 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta name="twitter:description" content="Graph Neural Networks reading roadmap: 27 papers across 7 levels with TL;DRs, prerequisites, and key takeaways.">
 <meta name="twitter:image:alt" content="Graph Neural Networks roadmap from Papers in Order">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQGL8PZC3Z"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -79,6 +79,19 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
 .progress-box progress{grid-column:1/-1;width:100%;height:9px;accent-color:var(--primary)}
 .reset-progress{border:0;background:none;color:var(--primary);font:650 13px var(--font);cursor:pointer;padding:4px}
 .reset-progress:hover{text-decoration:underline}
+.starter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px}
+.starter-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+.starter-pill{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid var(--line-soft);border-radius:99px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:620;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.starter-pill:hover,.starter-pill:focus-visible{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.level-block,.mvrp-box{scroll-margin-top:86px}
+.related-section{margin:40px 0 0}
+.related-section h2{margin:0 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related-card{display:flex;flex-direction:column;padding:15px 16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:transform .16s,border-color .16s,box-shadow .16s}
+.related-card:hover,.related-card:focus-visible{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 10px 22px rgba(19,60,35,.06)}
+.related-card b{font-size:14.5px;color:var(--primary)}
+.related-card span{margin-top:4px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.related-meta{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:650;color:var(--ink-soft)}
 .toolbar{position:sticky;top:68px;z-index:5;background:var(--bg);padding:12px 0;margin-top:26px;
   border-bottom:1px solid var(--line-soft)}
 .toolbar input{width:100%;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink);
@@ -131,6 +144,7 @@ mark{background:var(--primary-soft);color:inherit}
   .paper summary{flex-wrap:wrap}
   .meta-btn{margin-left:0}
   .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
+  .related-grid{grid-template-columns:1fr}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
@@ -138,7 +152,7 @@ mark{background:var(--primary-soft);color:inherit}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Graph Neural Networks", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/graph-neural-networks/"}]}, {"@type": "ItemList", "name": "Graph Neural Networks paper roadmap", "description": "From random-walk embeddings to molecular structure prediction: how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 23, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DeepWalk: Online Learning of Social Representations", "url": "https://arxiv.org/abs/1403.6652"}, {"@type": "ListItem", "position": 2, "name": "LINE: Large-scale Information Network Embedding", "url": "https://arxiv.org/abs/1503.03578"}, {"@type": "ListItem", "position": 3, "name": "node2vec: Scalable Feature Learning for Networks", "url": "https://arxiv.org/abs/1607.00653"}, {"@type": "ListItem", "position": 4, "name": "Spectral Networks and Locally Connected Networks on Graphs", "url": "https://arxiv.org/abs/1312.6203"}, {"@type": "ListItem", "position": 5, "name": "Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering (ChebNet)", "url": "https://arxiv.org/abs/1606.09375"}, {"@type": "ListItem", "position": 6, "name": "Semi-Supervised Classification with Graph Convolutional Networks (GCN)", "url": "https://arxiv.org/abs/1609.02907"}, {"@type": "ListItem", "position": 7, "name": "Inductive Representation Learning on Large Graphs (GraphSAGE)", "url": "https://arxiv.org/abs/1706.02216"}, {"@type": "ListItem", "position": 8, "name": "Graph Attention Networks (GAT)", "url": "https://arxiv.org/abs/1710.10903"}, {"@type": "ListItem", "position": 9, "name": "Neural Message Passing for Quantum Chemistry (MPNN)", "url": "https://arxiv.org/abs/1704.01212"}, {"@type": "ListItem", "position": 10, "name": "How Powerful are Graph Neural Networks? (GIN)", "url": "https://arxiv.org/abs/1810.00826"}, {"@type": "ListItem", "position": 11, "name": "Deep Graph Infomax (DGI)", "url": "https://arxiv.org/abs/1809.10341"}, {"@type": "ListItem", "position": 12, "name": "Relational Inductive Biases, Deep Learning, and Graph Networks", "url": "https://arxiv.org/abs/1806.01261"}, {"@type": "ListItem", "position": 13, "name": "Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSAGE)", "url": "https://arxiv.org/abs/1806.01973"}, {"@type": "ListItem", "position": 14, "name": "Cluster-GCN: An Efficient Algorithm for Training Deep and Large GCNs", "url": "https://arxiv.org/abs/1905.07953"}, {"@type": "ListItem", "position": 15, "name": "GraphSAINT: Graph Sampling Based Inductive Learning Method", "url": "https://arxiv.org/abs/1907.04931"}, {"@type": "ListItem", "position": 16, "name": "Modeling Relational Data with Graph Convolutional Networks (R-GCN)", "url": "https://arxiv.org/abs/1703.06103"}, {"@type": "ListItem", "position": 17, "name": "Heterogeneous Graph Attention Network (HAN)", "url": "https://arxiv.org/abs/1903.07293"}, {"@type": "ListItem", "position": 18, "name": "SchNet: A Continuous-Filter Convolutional Neural Network for Modeling Quantum Interactions", "url": "https://arxiv.org/abs/1706.08566"}, {"@type": "ListItem", "position": 19, "name": "Directional Message Passing for Molecular Graphs (DimeNet)", "url": "https://arxiv.org/abs/2003.03123"}, {"@type": "ListItem", "position": 20, "name": "Highly Accurate Protein Structure Prediction with AlphaFold 2", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 21, "name": "Do Transformers Really Perform Bad for Graph Representation? (Graphormer)", "url": "https://arxiv.org/abs/2106.05234"}, {"@type": "ListItem", "position": 22, "name": "Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS)", "url": "https://arxiv.org/abs/2205.12454"}, {"@type": "ListItem", "position": 23, "name": "GFlowNet Foundations", "url": "https://arxiv.org/abs/2111.09266"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Graph Neural Networks", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/graph-neural-networks/"}]}, {"@type": "ItemList", "name": "Graph Neural Networks paper roadmap", "description": "From random-walk embeddings to molecular structure prediction: how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.", "dateModified": "2026-12-19", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 27, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "DeepWalk: Online Learning of Social Representations", "url": "https://arxiv.org/abs/1403.6652"}, {"@type": "ListItem", "position": 2, "name": "LINE: Large-scale Information Network Embedding", "url": "https://arxiv.org/abs/1503.03578"}, {"@type": "ListItem", "position": 3, "name": "node2vec: Scalable Feature Learning for Networks", "url": "https://arxiv.org/abs/1607.00653"}, {"@type": "ListItem", "position": 4, "name": "Spectral Networks and Locally Connected Networks on Graphs", "url": "https://arxiv.org/abs/1312.6203"}, {"@type": "ListItem", "position": 5, "name": "Convolutional Neural Networks on Graphs with Fast Localized Spectral Filtering (ChebNet)", "url": "https://arxiv.org/abs/1606.09375"}, {"@type": "ListItem", "position": 6, "name": "Semi-Supervised Classification with Graph Convolutional Networks (GCN)", "url": "https://arxiv.org/abs/1609.02907"}, {"@type": "ListItem", "position": 7, "name": "Inductive Representation Learning on Large Graphs (GraphSAGE)", "url": "https://arxiv.org/abs/1706.02216"}, {"@type": "ListItem", "position": 8, "name": "Graph Attention Networks (GAT)", "url": "https://arxiv.org/abs/1710.10903"}, {"@type": "ListItem", "position": 9, "name": "Neural Message Passing for Quantum Chemistry (MPNN)", "url": "https://arxiv.org/abs/1704.01212"}, {"@type": "ListItem", "position": 10, "name": "How Powerful are Graph Neural Networks? (GIN)", "url": "https://arxiv.org/abs/1810.00826"}, {"@type": "ListItem", "position": 11, "name": "Deep Graph Infomax (DGI)", "url": "https://arxiv.org/abs/1809.10341"}, {"@type": "ListItem", "position": 12, "name": "Relational Inductive Biases, Deep Learning, and Graph Networks", "url": "https://arxiv.org/abs/1806.01261"}, {"@type": "ListItem", "position": 13, "name": "Graph Convolutional Neural Networks for Web-Scale Recommender Systems (PinSAGE)", "url": "https://arxiv.org/abs/1806.01973"}, {"@type": "ListItem", "position": 14, "name": "Cluster-GCN: An Efficient Algorithm for Training Deep and Large GCNs", "url": "https://arxiv.org/abs/1905.07953"}, {"@type": "ListItem", "position": 15, "name": "GraphSAINT: Graph Sampling Based Inductive Learning Method", "url": "https://arxiv.org/abs/1907.04931"}, {"@type": "ListItem", "position": 16, "name": "Modeling Relational Data with Graph Convolutional Networks (R-GCN)", "url": "https://arxiv.org/abs/1703.06103"}, {"@type": "ListItem", "position": 17, "name": "Heterogeneous Graph Attention Network (HAN)", "url": "https://arxiv.org/abs/1903.07293"}, {"@type": "ListItem", "position": 18, "name": "SchNet: A Continuous-Filter Convolutional Neural Network for Modeling Quantum Interactions", "url": "https://arxiv.org/abs/1706.08566"}, {"@type": "ListItem", "position": 19, "name": "Directional Message Passing for Molecular Graphs (DimeNet)", "url": "https://arxiv.org/abs/2003.03123"}, {"@type": "ListItem", "position": 20, "name": "MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields", "url": "https://arxiv.org/abs/2206.07697"}, {"@type": "ListItem", "position": 21, "name": "Highly Accurate Protein Structure Prediction with AlphaFold 2", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 22, "name": "Do Transformers Really Perform Bad for Graph Representation? (Graphormer)", "url": "https://arxiv.org/abs/2106.05234"}, {"@type": "ListItem", "position": 23, "name": "Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS)", "url": "https://arxiv.org/abs/2205.12454"}, {"@type": "ListItem", "position": 24, "name": "GFlowNet Foundations", "url": "https://arxiv.org/abs/2111.09266"}, {"@type": "ListItem", "position": 25, "name": "GraphCast: Learning skillful medium-range global weather forecasting", "url": "https://arxiv.org/abs/2212.12794"}, {"@type": "ListItem", "position": 26, "name": "EquiformerV2: Improved Equivariant Transformer for Scaling to Higher-Degree Representations", "url": "https://arxiv.org/abs/2306.12059"}, {"@type": "ListItem", "position": 27, "name": "Graph Foundation Models: Concepts, Opportunities and Challenges", "url": "https://arxiv.org/abs/2310.11829"}]}]}</script>
 </head>
 <body data-roadmap="graph-neural-networks">
 <a class="skip" href="#main">Skip to main content</a>
@@ -161,20 +175,21 @@ mark{background:var(--primary-soft);color:inherit}
   <h1>Graph Neural Networks</h1>
   <p class="lede">From random-walk embeddings to molecular structure prediction: how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.</p>
   <div class="meta-row">
-    <span><b>23</b> papers</span>
+    <span><b>27</b> papers</span>
     <span><b>7</b> levels</span>
     <span>Included papers <b>2013 – 2024</b></span>
     <span>MVRP <b>4</b> papers</span>
-    <span>Reviewed <b>September 2026</b></span>
+    <span>Reviewed <b>December 2026</b></span>
     <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
-    <div class="progress-copy"><strong><span id="progress-count">0</span> of 23</strong> papers read. Progress stays in this browser.</div>
+    <div class="progress-copy"><strong><span id="progress-count">0</span> of 27</strong> papers read. Progress stays in this browser.</div>
     <button class="reset-progress" id="reset-progress" type="button">Reset</button>
-    <progress id="progress-bar" max="23" value="0" aria-label="Reading progress"></progress>
+    <progress id="progress-bar" max="27" value="0" aria-label="Reading progress"></progress>
   </div>
+  <div class="starter-bar" role="navigation" aria-label="Recommended starting points"><span class="starter-label">Where to start:</span><a class="starter-pill" href="#level-0" data-starter="beginner">New to the field (Level 0)</a><a class="starter-pill" href="#level-3" data-starter="intermediate">Know fundamentals (Level 3)</a><a class="starter-pill" href="#level-6" data-starter="practitioner">Frontier / practice (Level 6)</a><a class="starter-pill" href="#mvrp" data-starter="mvrp">Focused MVRP (4 papers)</a></div>
   
-<h2 class="section-title">Minimum viable reading path (MVRP)</h2>
+<h2 class="section-title" id="mvrp">Minimum viable reading path (MVRP)</h2>
 <div class="mvrp-box">
   <p style="margin:0;color:var(--ink-soft);font-size:14.5px">
     The 4 papers that give you most of the field's mental model, in reading order.</p>
@@ -187,7 +202,7 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="toolbar">
       <label for="paper-filter" class="sr-only">Filter papers</label>
       <input id="paper-filter" type="search"
-        placeholder="Filter 23 papers by title, author, or summary…" autocomplete="off">
+        placeholder="Filter 27 papers by title, author, or summary…" autocomplete="off">
       <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
     </div>
     <section class="level-block" id="level-0">
@@ -720,6 +735,32 @@ mark{background:var(--primary-soft);color:inherit}
     </div>
   </div>
 </details>
+
+<details class="paper" id="paper-24" data-mvrp="0" data-text="mace: higher order equivariant message passing neural networks for fast and accurate force fields batatia et al. cambridge, warwick combines equivariant message passing with high body-order many-body descriptors in two layers for fast molecular force fields. explicit higher-order many-body features let shallow gnns reach top accuracy without deep message-passing hops.">
+  <summary>
+    <span class="p-num">20</span>
+    <span class="p-title">MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Batatia et al. · Cambridge, Warwick · Jun 2022</p>
+    <div class="p-field"><b>TL;DR</b><p>Combines equivariant message passing with high body-order many-body descriptors in two layers for fast molecular force fields.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Became a leading foundational architecture for neural interatomic potentials in chemistry and materials science.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>MPNN, DimeNet</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Explicit higher-order many-body features let shallow GNNs reach top accuracy without deep message-passing hops.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2206.07697" target="_blank" rel="noopener"
+          data-paper-id="24" data-paper-title="MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+MACE%3A+Higher+Order+Equivariant+Message+Passing+Neural+Networks+for+Fast+and+Accurate+Force+Fields&amp;paper=MACE%3A+Higher+Order+Equivariant+Message+Passing+Neural+Networks+for+Fast+and+Accurate+Force+Fields+%28Graph+Neural+Networks+roadmap%2C+Level+5%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="24"
+          aria-label="Mark MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
 </section><section class="level-block" id="level-6">
   <div class="level-head">
     <span class="level-badge">Level 6</span>
@@ -729,7 +770,7 @@ mark{background:var(--primary-soft);color:inherit}
   
 <details class="paper" id="paper-19" data-mvrp="1" data-text="highly accurate protein structure prediction with alphafold 2 jumper et al. deepmind a geometry-aware transformer/gnn hybrid (evoformer) that predicts protein 3d structure to atomic accuracy. hard scientific problems crack when you bake the right geometric and biological priors into the model.">
   <summary>
-    <span class="p-num">20</span>
+    <span class="p-num">21</span>
     <span class="p-title">Highly Accurate Protein Structure Prediction with AlphaFold 2</span>
     <span class="p-flag">MVRP</span>
   </summary>
@@ -755,7 +796,7 @@ mark{background:var(--primary-soft);color:inherit}
 
 <details class="paper" id="paper-20" data-mvrp="0" data-text="do transformers really perform bad for graph representation? (graphormer) ying et al. microsoft research asia adds graph-aware positional and edge encodings to a vanilla transformer; wins ogb benchmarks. most graph inductive biases can be encoded as biases on attention scores.">
   <summary>
-    <span class="p-num">21</span>
+    <span class="p-num">22</span>
     <span class="p-title">Do Transformers Really Perform Bad for Graph Representation? (Graphormer)</span>
     
   </summary>
@@ -781,7 +822,7 @@ mark{background:var(--primary-soft);color:inherit}
 
 <details class="paper" id="paper-21" data-mvrp="0" data-text="recipe for a general, powerful, scalable graph transformer (graphgps) rampášek et al. mila, valence discovery a modular framework that combines local message passing with global attention and various positional encodings. local and global views of the graph are complementary; combine them explicitly.">
   <summary>
-    <span class="p-num">22</span>
+    <span class="p-num">23</span>
     <span class="p-title">Recipe for a General, Powerful, Scalable Graph Transformer (GraphGPS)</span>
     
   </summary>
@@ -807,7 +848,7 @@ mark{background:var(--primary-soft);color:inherit}
 
 <details class="paper" id="paper-22" data-mvrp="0" data-text="gflownet foundations bengio et al. mila a new generative-modeling framework that samples diverse high-reward objects (e.g. molecules) proportionally to their reward. sometimes you want a sampler, not a maximiser, and the math is different.">
   <summary>
-    <span class="p-num">23</span>
+    <span class="p-num">24</span>
     <span class="p-title">GFlowNet Foundations</span>
     
   </summary>
@@ -830,6 +871,84 @@ mark{background:var(--primary-soft);color:inherit}
     </div>
   </div>
 </details>
+
+<details class="paper" id="paper-25" data-mvrp="0" data-text="graphcast: learning skillful medium-range global weather forecasting lam et al. google deepmind encodes earth weather on an icosahedral multi-mesh graph processor, forecasting 10 days globally in under a minute. multi-scale icosahedral graph meshes let gnns replace expensive pde grids for planetary-scale physics simulation.">
+  <summary>
+    <span class="p-num">25</span>
+    <span class="p-title">GraphCast: Learning skillful medium-range global weather forecasting</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Lam et al. · Google DeepMind · Dec 2022</p>
+    <div class="p-field"><b>TL;DR</b><p>Encodes Earth weather on an icosahedral multi-mesh graph processor, forecasting 10 days globally in under a minute.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Outperformed gold-standard numerical weather prediction on 90% of verification targets using a GNN mesh hierarchy.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>Graph Networks, Message passing</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Multi-scale icosahedral graph meshes let GNNs replace expensive PDE grids for planetary-scale physics simulation.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2212.12794" target="_blank" rel="noopener"
+          data-paper-id="25" data-paper-title="GraphCast: Learning skillful medium-range global weather forecasting">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+GraphCast%3A+Learning+skillful+medium-range+global+weather+forecasting&amp;paper=GraphCast%3A+Learning+skillful+medium-range+global+weather+forecasting+%28Graph+Neural+Networks+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="25"
+          aria-label="Mark GraphCast: Learning skillful medium-range global weather forecasting as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
+
+<details class="paper" id="paper-26" data-mvrp="0" data-text="equiformerv2: improved equivariant transformer for scaling to higher-degree representations liao et al. mit, meta ai scales se(3)-equivariant graph attention to high spherical-harmonic degrees by replacing tensor products with so(2) convolutions. factoring 3d convolutions into so(2) turns high-degree equivariant graph attention practical at scale.">
+  <summary>
+    <span class="p-num">26</span>
+    <span class="p-title">EquiformerV2: Improved Equivariant Transformer for Scaling to Higher-Degree Representations</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Liao et al. · MIT, Meta AI · Jun 2023</p>
+    <div class="p-field"><b>TL;DR</b><p>Scales SE(3)-equivariant graph attention to high spherical-harmonic degrees by replacing tensor products with SO(2) convolutions.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Established how equivariant graph transformers scale efficiently on large 3D catalysis and molecular benchmarks.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>SchNet, Graphormer</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Factoring 3D convolutions into SO(2) turns high-degree equivariant graph attention practical at scale.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2306.12059" target="_blank" rel="noopener"
+          data-paper-id="26" data-paper-title="EquiformerV2: Improved Equivariant Transformer for Scaling to Higher-Degree Representations">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+EquiformerV2%3A+Improved+Equivariant+Transformer+for+Scaling+to+Higher-Degree+Representations&amp;paper=EquiformerV2%3A+Improved+Equivariant+Transformer+for+Scaling+to+Higher-Degree+Representations+%28Graph+Neural+Networks+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="26"
+          aria-label="Mark EquiformerV2: Improved Equivariant Transformer for Scaling to Higher-Degree Representations as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
+
+<details class="paper" id="paper-27" data-mvrp="0" data-text="graph foundation models: concepts, opportunities and challenges liu et al. tsinghua, bupt synthesizes pre-training, graph-prompting, and llm-graph alignment strategies toward transferable graph foundation models. unifying node, link, and graph tasks requires shared structural vocabularies or language-space grounding.">
+  <summary>
+    <span class="p-num">27</span>
+    <span class="p-title">Graph Foundation Models: Concepts, Opportunities and Challenges</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Liu et al. · Tsinghua, BUPT · Oct 2023</p>
+    <div class="p-field"><b>TL;DR</b><p>Synthesizes pre-training, graph-prompting, and LLM-graph alignment strategies toward transferable graph foundation models.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Maps the emerging transition from per-dataset GNN training to cross-domain pre-trained graph backbones.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>GIN, GraphGPS</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Unifying node, link, and graph tasks requires shared structural vocabularies or language-space grounding.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2310.11829" target="_blank" rel="noopener"
+          data-paper-id="27" data-paper-title="Graph Foundation Models: Concepts, Opportunities and Challenges">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Graph+Foundation+Models%3A+Concepts%2C+Opportunities+and+Challenges&amp;paper=Graph+Foundation+Models%3A+Concepts%2C+Opportunities+and+Challenges+%28Graph+Neural+Networks+roadmap%2C+Level+6%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="27"
+          aria-label="Mark Graph Foundation Models: Concepts, Opportunities and Challenges as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
 </section>
   </div>
   <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
@@ -837,7 +956,7 @@ mark{background:var(--primary-soft);color:inherit}
       <p class="review-kicker">Review provenance</p>
       <h2 id="review-heading">Who checked this roadmap?</h2>
       <dl class="review-facts">
-        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-12-19">December 2026</time></dd></div>
         <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
         <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Graph+Neural+Networks&amp;roadmap=Graph+Neural+Networks">Volunteer for this field</a></dd></div>
       </dl>
@@ -849,9 +968,11 @@ mark{background:var(--primary-soft);color:inherit}
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Graph+Neural+Networks%3A+&amp;roadmap=Graph+Neural+Networks"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Graph+Neural+Networks%3A+ordering&amp;roadmap=Graph+Neural+Networks&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Graph+Neural+Networks+roadmap%3A+&amp;paper=Roadmap-level+issue+%28Graph+Neural+Networks%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=reader-feedback.yml&amp;title=%5BReader+Feedback%5D+Graph+Neural+Networks&amp;roadmap=Graph+Neural+Networks"><span><b>How did you find this roadmap?</b><small>Tell us how you discovered it or what to improve.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
       </nav>
     </div>
   </section>
+  <section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related roadmaps</h2><div class="related-grid"><a class="related-card" href="../computational-biology/" data-target-roadmap="computational-biology"><b>Computational Biology</b><span>From dynamic-programming alignment to AlphaFold and protein design: how algorithms went from finding motifs in DNA to predicting and engineering biological structure.</span><div class="related-meta">20 papers · 6 levels</div></a><a class="related-card" href="../computer-vision/" data-target-roadmap="computer-vision"><b>Computer Vision</b><span>From hand-engineered convnets on MNIST to general-purpose vision foundation models: the network designs, the loss functions, and the diffusion processes that built modern visual AI.</span><div class="related-meta">37 papers · 8 levels</div></a><a class="related-card" href="../information-retrieval/" data-target-roadmap="information-retrieval"><b>Information Retrieval</b><span>From tf-idf to neural retrievers: how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.</span><div class="related-meta">26 papers · 6 levels</div></a></div></section>
   <nav class="pager">
     <a href="../distributed-systems/"><span class="dir">← Previous roadmap</span>Distributed Systems</a>
     <a href="../database-systems/"><span class="dir">Next roadmap →</span>Database Systems</a>
@@ -867,6 +988,8 @@ mark{background:var(--primary-soft);color:inherit}
     <nav class="roadmap-foot-links" aria-label="Footer">
       <a href="../../">Home</a>
       <a href="../../#roadmaps">All roadmaps</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://github.com/Achal13jain/cs-paper-roadmaps">Star on GitHub</a>
       <a class="foot-cta" href="https://github.com/Achal13jain/cs-paper-roadmaps/blob/main/CONTRIBUTING.md">Suggest a paper</a>
     </nav>
   </div>
@@ -916,6 +1039,10 @@ document.getElementById('reset-progress').addEventListener('click',()=>{
   try{localStorage.removeItem(storageKey)}catch(_err){}
   renderProgress();track('reading_progress_reset');
 });
+document.querySelectorAll('.starter-pill').forEach(a=>a.addEventListener('click',()=>
+  track('starter_select',{starter_track:a.dataset.starter})));
+document.querySelectorAll('.related-card').forEach(a=>a.addEventListener('click',()=>
+  track('related_roadmap_click',{target_roadmap:a.dataset.targetRoadmap})));
 document.querySelectorAll('.p-link').forEach(a=>a.addEventListener('click',()=>
   track('paper_open',{paper_id:a.dataset.paperId,paper_title:a.dataset.paperTitle})));
 cards.forEach(d=>d.addEventListener('toggle',()=>{

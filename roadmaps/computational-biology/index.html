@@ -79,6 +79,19 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
 .progress-box progress{grid-column:1/-1;width:100%;height:9px;accent-color:var(--primary)}
 .reset-progress{border:0;background:none;color:var(--primary);font:650 13px var(--font);cursor:pointer;padding:4px}
 .reset-progress:hover{text-decoration:underline}
+.starter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px}
+.starter-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+.starter-pill{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid var(--line-soft);border-radius:99px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:620;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.starter-pill:hover,.starter-pill:focus-visible{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.level-block,.mvrp-box{scroll-margin-top:86px}
+.related-section{margin:40px 0 0}
+.related-section h2{margin:0 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related-card{display:flex;flex-direction:column;padding:15px 16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:transform .16s,border-color .16s,box-shadow .16s}
+.related-card:hover,.related-card:focus-visible{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 10px 22px rgba(19,60,35,.06)}
+.related-card b{font-size:14.5px;color:var(--primary)}
+.related-card span{margin-top:4px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.related-meta{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:650;color:var(--ink-soft)}
 .toolbar{position:sticky;top:68px;z-index:5;background:var(--bg);padding:12px 0;margin-top:26px;
   border-bottom:1px solid var(--line-soft)}
 .toolbar input{width:100%;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink);
@@ -131,6 +144,7 @@ mark{background:var(--primary-soft);color:inherit}
   .paper summary{flex-wrap:wrap}
   .meta-btn{margin-left:0}
   .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
+  .related-grid{grid-template-columns:1fr}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
@@ -138,7 +152,7 @@ mark{background:var(--primary-soft);color:inherit}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Computational Biology", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/computational-biology/"}]}, {"@type": "ItemList", "name": "Computational Biology paper roadmap", "description": "From dynamic-programming alignment to AlphaFold and protein design: how algorithms went from finding motifs in DNA to predicting and engineering biological structure.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A General Method Applicable to the Search for Similarities (Needleman–Wunsch)", "url": "https://www.sciencedirect.com/science/article/abs/pii/0022283670900574"}, {"@type": "ListItem", "position": 2, "name": "Identification of Common Molecular Subsequences (Smith–Waterman)", "url": "https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm"}, {"@type": "ListItem", "position": 3, "name": "Basic Local Alignment Search Tool (BLAST)", "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022283605803602"}, {"@type": "ListItem", "position": 4, "name": "Profile HMMs for Biological Sequence Analysis (HMMER)", "url": "https://academic.oup.com/bioinformatics/article/14/9/755/259550"}, {"@type": "ListItem", "position": 5, "name": "Fast and Accurate Short Read Alignment with Burrows–Wheeler Transform (BWA)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705234/"}, {"@type": "ListItem", "position": 6, "name": "Bowtie: Ultrafast and Memory-Efficient Alignment of Short DNA Sequences", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/gb-2009-10-3-r25"}, {"@type": "ListItem", "position": 7, "name": "Velvet: Algorithms for De Novo Short Read Assembly", "url": "https://genome.cshlp.org/content/18/5/821"}, {"@type": "ListItem", "position": 8, "name": "STAR: Ultrafast Universal RNA-seq Aligner", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3530905/"}, {"@type": "ListItem", "position": 9, "name": "Moderated Estimation of Fold Change and Dispersion for RNA-Seq (DESeq2)", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8"}, {"@type": "ListItem", "position": 10, "name": "UMAP: Uniform Manifold Approximation and Projection", "url": "https://arxiv.org/abs/1802.03426"}, {"@type": "ListItem", "position": 11, "name": "Comprehensive Integration of Single-Cell Data (Seurat v3)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6687398/"}, {"@type": "ListItem", "position": 12, "name": "Massively Parallel Digital Transcriptional Profiling of Single Cells (Cell Ranger / 10x)", "url": "https://www.nature.com/articles/ncomms14049"}, {"@type": "ListItem", "position": 13, "name": "Highly Accurate Protein Structure Prediction with AlphaFold", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 14, "name": "Evolutionary-Scale Prediction of Atomic-Level Protein Structure (ESMFold)", "url": "https://www.biorxiv.org/content/10.1101/2022.07.20.500902v1"}, {"@type": "ListItem", "position": 15, "name": "Accurate Prediction of Protein Structures and Interactions Using a 3-Track Network (RoseTTAFold)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612213/"}, {"@type": "ListItem", "position": 16, "name": "Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN", "url": "https://www.biorxiv.org/content/10.1101/2022.06.03.494563v1"}, {"@type": "ListItem", "position": 17, "name": "De Novo Design of Protein Structure and Function with RFdiffusion", "url": "https://www.nature.com/articles/s41586-023-06415-8"}, {"@type": "ListItem", "position": 18, "name": "Transfer Learning Enables Predictions in Network Biology (Geneformer)", "url": "https://www.nature.com/articles/s41586-023-06139-9"}, {"@type": "ListItem", "position": 19, "name": "Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3", "url": "https://www.nature.com/articles/s41586-024-07487-w"}, {"@type": "ListItem", "position": 20, "name": "Language Models Generalize Beyond Natural Proteins", "url": "https://www.biorxiv.org/content/10.1101/2024.07.01.600583v1"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Computational Biology", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/computational-biology/"}]}, {"@type": "ItemList", "name": "Computational Biology paper roadmap", "description": "From dynamic-programming alignment to AlphaFold and protein design: how algorithms went from finding motifs in DNA to predicting and engineering biological structure.", "dateModified": "2026-12-19", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 20, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "A General Method Applicable to the Search for Similarities (Needleman–Wunsch)", "url": "https://www.sciencedirect.com/science/article/abs/pii/0022283670900574"}, {"@type": "ListItem", "position": 2, "name": "Identification of Common Molecular Subsequences (Smith–Waterman)", "url": "https://en.wikipedia.org/wiki/Smith%E2%80%93Waterman_algorithm"}, {"@type": "ListItem", "position": 3, "name": "Basic Local Alignment Search Tool (BLAST)", "url": "https://www.sciencedirect.com/science/article/abs/pii/S0022283605803602"}, {"@type": "ListItem", "position": 4, "name": "Profile HMMs for Biological Sequence Analysis (HMMER)", "url": "https://academic.oup.com/bioinformatics/article/14/9/755/259550"}, {"@type": "ListItem", "position": 5, "name": "Fast and Accurate Short Read Alignment with Burrows–Wheeler Transform (BWA)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2705234/"}, {"@type": "ListItem", "position": 6, "name": "Bowtie: Ultrafast and Memory-Efficient Alignment of Short DNA Sequences", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/gb-2009-10-3-r25"}, {"@type": "ListItem", "position": 7, "name": "Velvet: Algorithms for De Novo Short Read Assembly", "url": "https://genome.cshlp.org/content/18/5/821"}, {"@type": "ListItem", "position": 8, "name": "STAR: Ultrafast Universal RNA-seq Aligner", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3530905/"}, {"@type": "ListItem", "position": 9, "name": "Moderated Estimation of Fold Change and Dispersion for RNA-Seq (DESeq2)", "url": "https://genomebiology.biomedcentral.com/articles/10.1186/s13059-014-0550-8"}, {"@type": "ListItem", "position": 10, "name": "UMAP: Uniform Manifold Approximation and Projection", "url": "https://arxiv.org/abs/1802.03426"}, {"@type": "ListItem", "position": 11, "name": "Comprehensive Integration of Single-Cell Data (Seurat v3)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6687398/"}, {"@type": "ListItem", "position": 12, "name": "Massively Parallel Digital Transcriptional Profiling of Single Cells (Cell Ranger / 10x)", "url": "https://www.nature.com/articles/ncomms14049"}, {"@type": "ListItem", "position": 13, "name": "Highly Accurate Protein Structure Prediction with AlphaFold", "url": "https://www.nature.com/articles/s41586-021-03819-2"}, {"@type": "ListItem", "position": 14, "name": "Evolutionary-Scale Prediction of Atomic-Level Protein Structure (ESMFold)", "url": "https://www.biorxiv.org/content/10.1101/2022.07.20.500902v1"}, {"@type": "ListItem", "position": 15, "name": "Accurate Prediction of Protein Structures and Interactions Using a 3-Track Network (RoseTTAFold)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7612213/"}, {"@type": "ListItem", "position": 16, "name": "Robust Deep Learning–Based Protein Sequence Design Using ProteinMPNN", "url": "https://www.biorxiv.org/content/10.1101/2022.06.03.494563v1"}, {"@type": "ListItem", "position": 17, "name": "De Novo Design of Protein Structure and Function with RFdiffusion", "url": "https://www.nature.com/articles/s41586-023-06415-8"}, {"@type": "ListItem", "position": 18, "name": "Transfer Learning Enables Predictions in Network Biology (Geneformer)", "url": "https://www.nature.com/articles/s41586-023-06139-9"}, {"@type": "ListItem", "position": 19, "name": "Accurate Structure Prediction of Biomolecular Interactions with AlphaFold 3", "url": "https://www.nature.com/articles/s41586-024-07487-w"}, {"@type": "ListItem", "position": 20, "name": "Language Models Generalize Beyond Natural Proteins", "url": "https://www.biorxiv.org/content/10.1101/2024.07.01.600583v1"}]}]}</script>
 </head>
 <body data-roadmap="computational-biology">
 <a class="skip" href="#main">Skip to main content</a>
@@ -165,7 +179,7 @@ mark{background:var(--primary-soft);color:inherit}
     <span><b>6</b> levels</span>
     <span>Included papers <b>1970 – 2024</b></span>
     <span>MVRP <b>5</b> papers</span>
-    <span>Reviewed <b>September 2026</b></span>
+    <span>Reviewed <b>December 2026</b></span>
     <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
@@ -173,8 +187,9 @@ mark{background:var(--primary-soft);color:inherit}
     <button class="reset-progress" id="reset-progress" type="button">Reset</button>
     <progress id="progress-bar" max="20" value="0" aria-label="Reading progress"></progress>
   </div>
+  <div class="starter-bar" role="navigation" aria-label="Recommended starting points"><span class="starter-label">Where to start:</span><a class="starter-pill" href="#level-0" data-starter="beginner">New to the field (Level 0)</a><a class="starter-pill" href="#level-3" data-starter="intermediate">Know fundamentals (Level 3)</a><a class="starter-pill" href="#level-5" data-starter="practitioner">Frontier / practice (Level 5)</a><a class="starter-pill" href="#mvrp" data-starter="mvrp">Focused MVRP (5 papers)</a></div>
   
-<h2 class="section-title">Minimum viable reading path (MVRP)</h2>
+<h2 class="section-title" id="mvrp">Minimum viable reading path (MVRP)</h2>
 <div class="mvrp-box">
   <p style="margin:0;color:var(--ink-soft);font-size:14.5px">
     The 5 papers that give you most of the field's mental model, in reading order.</p>
@@ -754,7 +769,7 @@ mark{background:var(--primary-soft);color:inherit}
       <p class="review-kicker">Review provenance</p>
       <h2 id="review-heading">Who checked this roadmap?</h2>
       <dl class="review-facts">
-        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-12-19">December 2026</time></dd></div>
         <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
         <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Computational+Biology&amp;roadmap=Computational+Biology">Volunteer for this field</a></dd></div>
       </dl>
@@ -766,9 +781,11 @@ mark{background:var(--primary-soft);color:inherit}
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Computational+Biology%3A+&amp;roadmap=Computational+Biology"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Computational+Biology%3A+ordering&amp;roadmap=Computational+Biology&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Computational+Biology+roadmap%3A+&amp;paper=Roadmap-level+issue+%28Computational+Biology%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=reader-feedback.yml&amp;title=%5BReader+Feedback%5D+Computational+Biology&amp;roadmap=Computational+Biology"><span><b>How did you find this roadmap?</b><small>Tell us how you discovered it or what to improve.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
       </nav>
     </div>
   </section>
+  <section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related roadmaps</h2><div class="related-grid"><a class="related-card" href="../graph-neural-networks/" data-target-roadmap="graph-neural-networks"><b>Graph Neural Networks</b><span>From random-walk embeddings to molecular structure prediction: how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.</span><div class="related-meta">27 papers · 7 levels</div></a><a class="related-card" href="../computer-vision/" data-target-roadmap="computer-vision"><b>Computer Vision</b><span>From hand-engineered convnets on MNIST to general-purpose vision foundation models: the network designs, the loss functions, and the diffusion processes that built modern visual AI.</span><div class="related-meta">37 papers · 8 levels</div></a><a class="related-card" href="../llm-transformers/" data-target-roadmap="llm-transformers"><b>LLMs &amp; Transformers</b><span>From the first dense word vectors to frontier reasoning models: the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.</span><div class="related-meta">43 papers · 9 levels</div></a></div></section>
   <nav class="pager">
     <a href="../computer-architecture/"><span class="dir">← Previous roadmap</span>Computer Architecture</a>
     <a href="../programming-languages/"><span class="dir">Next roadmap →</span>Programming Languages</a>
@@ -784,6 +801,8 @@ mark{background:var(--primary-soft);color:inherit}
     <nav class="roadmap-foot-links" aria-label="Footer">
       <a href="../../">Home</a>
       <a href="../../#roadmaps">All roadmaps</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://github.com/Achal13jain/cs-paper-roadmaps">Star on GitHub</a>
       <a class="foot-cta" href="https://github.com/Achal13jain/cs-paper-roadmaps/blob/main/CONTRIBUTING.md">Suggest a paper</a>
     </nav>
   </div>
@@ -833,6 +852,10 @@ document.getElementById('reset-progress').addEventListener('click',()=>{
   try{localStorage.removeItem(storageKey)}catch(_err){}
   renderProgress();track('reading_progress_reset');
 });
+document.querySelectorAll('.starter-pill').forEach(a=>a.addEventListener('click',()=>
+  track('starter_select',{starter_track:a.dataset.starter})));
+document.querySelectorAll('.related-card').forEach(a=>a.addEventListener('click',()=>
+  track('related_roadmap_click',{target_roadmap:a.dataset.targetRoadmap})));
 document.querySelectorAll('.p-link').forEach(a=>a.addEventListener('click',()=>
   track('paper_open',{paper_id:a.dataset.paperId,paper_title:a.dataset.paperTitle})));
 cards.forEach(d=>d.addEventListener('toggle',()=>{

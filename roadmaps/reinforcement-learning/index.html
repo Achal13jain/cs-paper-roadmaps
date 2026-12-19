@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Reinforcement Learning Research Paper Roadmap | Papers in Order</title>
-<meta name="description" content="Reinforcement Learning reading roadmap: 27 papers across 8 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta name="description" content="Reinforcement Learning reading roadmap: 31 papers across 8 levels with TL;DRs, prerequisites, and key takeaways.">
 <link rel="canonical" href="https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/reinforcement-learning/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Papers in Order">
 <meta property="og:title" content="Reinforcement Learning Research Paper Roadmap">
-<meta property="og:description" content="Reinforcement Learning reading roadmap: 27 papers across 8 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta property="og:description" content="Reinforcement Learning reading roadmap: 31 papers across 8 levels with TL;DRs, prerequisites, and key takeaways.">
 <meta property="og:url" content="https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/reinforcement-learning/">
 <meta property="og:image" content="https://achal13jain.github.io/cs-paper-roadmaps/s.png">
 <meta property="og:image:width" content="1280">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="Reinforcement Learning roadmap from Papers in Order">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Reinforcement Learning Research Paper Roadmap">
-<meta name="twitter:description" content="Reinforcement Learning reading roadmap: 27 papers across 8 levels with TL;DRs, prerequisites, and key takeaways.">
+<meta name="twitter:description" content="Reinforcement Learning reading roadmap: 31 papers across 8 levels with TL;DRs, prerequisites, and key takeaways.">
 <meta name="twitter:image:alt" content="Reinforcement Learning roadmap from Papers in Order">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-NQGL8PZC3Z"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
@@ -79,6 +79,19 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
 .progress-box progress{grid-column:1/-1;width:100%;height:9px;accent-color:var(--primary)}
 .reset-progress{border:0;background:none;color:var(--primary);font:650 13px var(--font);cursor:pointer;padding:4px}
 .reset-progress:hover{text-decoration:underline}
+.starter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px}
+.starter-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+.starter-pill{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid var(--line-soft);border-radius:99px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:620;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.starter-pill:hover,.starter-pill:focus-visible{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.level-block,.mvrp-box{scroll-margin-top:86px}
+.related-section{margin:40px 0 0}
+.related-section h2{margin:0 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related-card{display:flex;flex-direction:column;padding:15px 16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:transform .16s,border-color .16s,box-shadow .16s}
+.related-card:hover,.related-card:focus-visible{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 10px 22px rgba(19,60,35,.06)}
+.related-card b{font-size:14.5px;color:var(--primary)}
+.related-card span{margin-top:4px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.related-meta{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:650;color:var(--ink-soft)}
 .toolbar{position:sticky;top:68px;z-index:5;background:var(--bg);padding:12px 0;margin-top:26px;
   border-bottom:1px solid var(--line-soft)}
 .toolbar input{width:100%;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink);
@@ -131,6 +144,7 @@ mark{background:var(--primary-soft);color:inherit}
   .paper summary{flex-wrap:wrap}
   .meta-btn{margin-left:0}
   .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
+  .related-grid{grid-template-columns:1fr}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
@@ -138,7 +152,7 @@ mark{background:var(--primary-soft);color:inherit}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.brand,.head-links a,.mvrp-box,.paper,.p-link,.p-report,.feedback-actions a,.pager a,.roadmap-foot-links a{transition:none}.brand:hover,.head-links a:hover,.paper:hover,.p-link:hover,.feedback-actions a:hover,.pager a:hover,.roadmap-foot-links a:hover{transform:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Reinforcement Learning", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/reinforcement-learning/"}]}, {"@type": "ItemList", "name": "Reinforcement Learning paper roadmap", "description": "From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning: the policies, values, and self-play recipes that built modern decision-making systems.", "dateModified": "2026-09-17", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 27, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learning to Predict by the Methods of Temporal Differences", "url": "http://incompleteideas.net/papers/sutton-88-with-erratum.pdf"}, {"@type": "ListItem", "position": 2, "name": "Learning from Delayed Rewards (Q-Learning)", "url": "http://www.cs.rhul.ac.uk/~chrisw/new_thesis.pdf"}, {"@type": "ListItem", "position": 3, "name": "Simple Statistical Gradient-Following Algorithms (REINFORCE)", "url": "https://link.springer.com/article/10.1007/BF00992696"}, {"@type": "ListItem", "position": 4, "name": "Temporal Difference Learning and TD-Gammon", "url": "https://www.csd.uwo.ca/~xling/cs346a/extra/tdgammon.pdf"}, {"@type": "ListItem", "position": 5, "name": "Policy Gradient Methods for Reinforcement Learning with Function Approximation", "url": "https://homes.cs.washington.edu/~todorov/courses/amath579/reading/PolicyGradient.pdf"}, {"@type": "ListItem", "position": 6, "name": "Playing Atari with Deep Reinforcement Learning (DQN)", "url": "https://arxiv.org/abs/1312.5602"}, {"@type": "ListItem", "position": 7, "name": "Human-Level Control through Deep Reinforcement Learning (Nature DQN)", "url": "https://www.nature.com/articles/nature14236"}, {"@type": "ListItem", "position": 8, "name": "Deep Reinforcement Learning with Double Q-learning", "url": "https://arxiv.org/abs/1509.06461"}, {"@type": "ListItem", "position": 9, "name": "Prioritized Experience Replay", "url": "https://arxiv.org/abs/1511.05952"}, {"@type": "ListItem", "position": 10, "name": "Dueling Network Architectures for Deep RL", "url": "https://arxiv.org/abs/1511.06581"}, {"@type": "ListItem", "position": 11, "name": "Rainbow: Combining Improvements in Deep RL", "url": "https://arxiv.org/abs/1710.02298"}, {"@type": "ListItem", "position": 12, "name": "Asynchronous Methods for Deep Reinforcement Learning (A3C)", "url": "https://arxiv.org/abs/1602.01783"}, {"@type": "ListItem", "position": 13, "name": "Trust Region Policy Optimization (TRPO)", "url": "https://arxiv.org/abs/1502.05477"}, {"@type": "ListItem", "position": 14, "name": "Proximal Policy Optimization (PPO)", "url": "https://arxiv.org/abs/1707.06347"}, {"@type": "ListItem", "position": 15, "name": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE)", "url": "https://arxiv.org/abs/1506.02438"}, {"@type": "ListItem", "position": 16, "name": "Continuous Control with Deep Reinforcement Learning (DDPG)", "url": "https://arxiv.org/abs/1509.02971"}, {"@type": "ListItem", "position": 17, "name": "Soft Actor-Critic (SAC)", "url": "https://arxiv.org/abs/1801.01290"}, {"@type": "ListItem", "position": 18, "name": "Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)", "url": "https://www.nature.com/articles/nature16961"}, {"@type": "ListItem", "position": 19, "name": "Mastering the Game of Go without Human Knowledge (AlphaGo Zero)", "url": "https://www.nature.com/articles/nature24270"}, {"@type": "ListItem", "position": 20, "name": "A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go (AlphaZero)", "url": "https://arxiv.org/abs/1712.01815"}, {"@type": "ListItem", "position": 21, "name": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)", "url": "https://arxiv.org/abs/1911.08265"}, {"@type": "ListItem", "position": 22, "name": "Decision Transformer: Reinforcement Learning via Sequence Modeling", "url": "https://arxiv.org/abs/2106.01345"}, {"@type": "ListItem", "position": 23, "name": "Deep Reinforcement Learning from Human Preferences (RLHF)", "url": "https://arxiv.org/abs/1706.03741"}, {"@type": "ListItem", "position": 24, "name": "Mastering Diverse Domains through World Models (DreamerV3)", "url": "https://arxiv.org/abs/2301.04104"}, {"@type": "ListItem", "position": 25, "name": "Grandmaster Level in StarCraft II (AlphaStar)", "url": "https://www.nature.com/articles/s41586-019-1724-z"}, {"@type": "ListItem", "position": 26, "name": "Discovering Faster Matrix Multiplication Algorithms with RL (AlphaTensor)", "url": "https://www.nature.com/articles/s41586-022-05172-4"}, {"@type": "ListItem", "position": 27, "name": "Conservative Q-Learning for Offline Reinforcement Learning (CQL)", "url": "https://arxiv.org/abs/2006.04779"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Papers in Order", "item": "https://achal13jain.github.io/cs-paper-roadmaps/"}, {"@type": "ListItem", "position": 2, "name": "Reinforcement Learning", "item": "https://achal13jain.github.io/cs-paper-roadmaps/roadmaps/reinforcement-learning/"}]}, {"@type": "ItemList", "name": "Reinforcement Learning paper roadmap", "description": "From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning: the policies, values, and self-play recipes that built modern decision-making systems.", "dateModified": "2026-12-19", "editor": {"@type": "Person", "name": "Achal Jain", "url": "https://github.com/Achal13jain"}, "numberOfItems": 31, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Learning to Predict by the Methods of Temporal Differences", "url": "http://incompleteideas.net/papers/sutton-88-with-erratum.pdf"}, {"@type": "ListItem", "position": 2, "name": "Learning from Delayed Rewards (Q-Learning)", "url": "http://www.cs.rhul.ac.uk/~chrisw/new_thesis.pdf"}, {"@type": "ListItem", "position": 3, "name": "Simple Statistical Gradient-Following Algorithms (REINFORCE)", "url": "https://link.springer.com/article/10.1007/BF00992696"}, {"@type": "ListItem", "position": 4, "name": "Temporal Difference Learning and TD-Gammon", "url": "https://www.csd.uwo.ca/~xling/cs346a/extra/tdgammon.pdf"}, {"@type": "ListItem", "position": 5, "name": "Policy Gradient Methods for Reinforcement Learning with Function Approximation", "url": "https://homes.cs.washington.edu/~todorov/courses/amath579/reading/PolicyGradient.pdf"}, {"@type": "ListItem", "position": 6, "name": "Playing Atari with Deep Reinforcement Learning (DQN)", "url": "https://arxiv.org/abs/1312.5602"}, {"@type": "ListItem", "position": 7, "name": "Human-Level Control through Deep Reinforcement Learning (Nature DQN)", "url": "https://www.nature.com/articles/nature14236"}, {"@type": "ListItem", "position": 8, "name": "Deep Reinforcement Learning with Double Q-learning", "url": "https://arxiv.org/abs/1509.06461"}, {"@type": "ListItem", "position": 9, "name": "Prioritized Experience Replay", "url": "https://arxiv.org/abs/1511.05952"}, {"@type": "ListItem", "position": 10, "name": "Dueling Network Architectures for Deep RL", "url": "https://arxiv.org/abs/1511.06581"}, {"@type": "ListItem", "position": 11, "name": "Rainbow: Combining Improvements in Deep RL", "url": "https://arxiv.org/abs/1710.02298"}, {"@type": "ListItem", "position": 12, "name": "Asynchronous Methods for Deep Reinforcement Learning (A3C)", "url": "https://arxiv.org/abs/1602.01783"}, {"@type": "ListItem", "position": 13, "name": "Trust Region Policy Optimization (TRPO)", "url": "https://arxiv.org/abs/1502.05477"}, {"@type": "ListItem", "position": 14, "name": "Proximal Policy Optimization (PPO)", "url": "https://arxiv.org/abs/1707.06347"}, {"@type": "ListItem", "position": 15, "name": "High-Dimensional Continuous Control Using Generalized Advantage Estimation (GAE)", "url": "https://arxiv.org/abs/1506.02438"}, {"@type": "ListItem", "position": 16, "name": "Continuous Control with Deep Reinforcement Learning (DDPG)", "url": "https://arxiv.org/abs/1509.02971"}, {"@type": "ListItem", "position": 17, "name": "Soft Actor-Critic (SAC)", "url": "https://arxiv.org/abs/1801.01290"}, {"@type": "ListItem", "position": 18, "name": "Mastering the Game of Go with Deep Neural Networks and Tree Search (AlphaGo)", "url": "https://www.nature.com/articles/nature16961"}, {"@type": "ListItem", "position": 19, "name": "Mastering the Game of Go without Human Knowledge (AlphaGo Zero)", "url": "https://www.nature.com/articles/nature24270"}, {"@type": "ListItem", "position": 20, "name": "A General Reinforcement Learning Algorithm that Masters Chess, Shogi, and Go (AlphaZero)", "url": "https://arxiv.org/abs/1712.01815"}, {"@type": "ListItem", "position": 21, "name": "Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model (MuZero)", "url": "https://arxiv.org/abs/1911.08265"}, {"@type": "ListItem", "position": 22, "name": "Decision Transformer: Reinforcement Learning via Sequence Modeling", "url": "https://arxiv.org/abs/2106.01345"}, {"@type": "ListItem", "position": 23, "name": "Deep Reinforcement Learning from Human Preferences (RLHF)", "url": "https://arxiv.org/abs/1706.03741"}, {"@type": "ListItem", "position": 24, "name": "Mastering Diverse Domains through World Models (DreamerV3)", "url": "https://arxiv.org/abs/2301.04104"}, {"@type": "ListItem", "position": 25, "name": "Grandmaster Level in StarCraft II (AlphaStar)", "url": "https://www.nature.com/articles/s41586-019-1724-z"}, {"@type": "ListItem", "position": 26, "name": "Discovering Faster Matrix Multiplication Algorithms with RL (AlphaTensor)", "url": "https://www.nature.com/articles/s41586-022-05172-4"}, {"@type": "ListItem", "position": 27, "name": "Conservative Q-Learning for Offline Reinforcement Learning (CQL)", "url": "https://arxiv.org/abs/2006.04779"}, {"@type": "ListItem", "position": 28, "name": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model", "url": "https://arxiv.org/abs/2305.18290"}, {"@type": "ListItem", "position": 29, "name": "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models", "url": "https://arxiv.org/abs/2402.03300"}, {"@type": "ListItem", "position": 30, "name": "SimPO: Simple Preference Optimization with a Reference-Free Reward", "url": "https://arxiv.org/abs/2405.14734"}, {"@type": "ListItem", "position": 31, "name": "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning", "url": "https://arxiv.org/abs/2501.12948"}]}]}</script>
 </head>
 <body data-roadmap="reinforcement-learning">
 <a class="skip" href="#main">Skip to main content</a>
@@ -161,20 +175,21 @@ mark{background:var(--primary-soft);color:inherit}
   <h1>Reinforcement Learning</h1>
   <p class="lede">From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning: the policies, values, and self-play recipes that built modern decision-making systems.</p>
   <div class="meta-row">
-    <span><b>27</b> papers</span>
+    <span><b>31</b> papers</span>
     <span><b>8</b> levels</span>
-    <span>Included papers <b>1957 – 2024</b></span>
+    <span>Included papers <b>1957 – 2025</b></span>
     <span>MVRP <b>4</b> papers</span>
-    <span>Reviewed <b>September 2026</b></span>
+    <span>Reviewed <b>December 2026</b></span>
     <a class="meta-btn" href="#review-panel">Provenance &amp; feedback</a>
   </div>
   <div class="progress-box">
-    <div class="progress-copy"><strong><span id="progress-count">0</span> of 27</strong> papers read. Progress stays in this browser.</div>
+    <div class="progress-copy"><strong><span id="progress-count">0</span> of 31</strong> papers read. Progress stays in this browser.</div>
     <button class="reset-progress" id="reset-progress" type="button">Reset</button>
-    <progress id="progress-bar" max="27" value="0" aria-label="Reading progress"></progress>
+    <progress id="progress-bar" max="31" value="0" aria-label="Reading progress"></progress>
   </div>
+  <div class="starter-bar" role="navigation" aria-label="Recommended starting points"><span class="starter-label">Where to start:</span><a class="starter-pill" href="#level-0" data-starter="beginner">New to the field (Level 0)</a><a class="starter-pill" href="#level-4" data-starter="intermediate">Know fundamentals (Level 4)</a><a class="starter-pill" href="#level-7" data-starter="practitioner">Frontier / practice (Level 7)</a><a class="starter-pill" href="#mvrp" data-starter="mvrp">Focused MVRP (4 papers)</a></div>
   
-<h2 class="section-title">Minimum viable reading path (MVRP)</h2>
+<h2 class="section-title" id="mvrp">Minimum viable reading path (MVRP)</h2>
 <div class="mvrp-box">
   <p style="margin:0;color:var(--ink-soft);font-size:14.5px">
     The 4 papers that give you most of the field's mental model, in reading order.</p>
@@ -187,7 +202,7 @@ mark{background:var(--primary-soft);color:inherit}
     <div class="toolbar">
       <label for="paper-filter" class="sr-only">Filter papers</label>
       <input id="paper-filter" type="search"
-        placeholder="Filter 27 papers by title, author, or summary…" autocomplete="off">
+        placeholder="Filter 31 papers by title, author, or summary…" autocomplete="off">
       <div id="filter-count" aria-live="polite" style="font-size:13px;color:var(--ink-soft);margin-top:6px"></div>
     </div>
     <section class="level-block" id="level-0">
@@ -940,6 +955,110 @@ mark{background:var(--primary-soft);color:inherit}
     </div>
   </div>
 </details>
+
+<details class="paper" id="paper-28" data-mvrp="0" data-text="direct preference optimization: your language model is secretly a reward model rafailov et al. stanford collapses rlhf reward modeling and policy optimization into one supervised classification loss on preference pairs. a policy implicitly parameterises a reward function, letting preference alignment avoid unstable rl loops.">
+  <summary>
+    <span class="p-num">28</span>
+    <span class="p-title">Direct Preference Optimization: Your Language Model is Secretly a Reward Model</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Rafailov et al. · Stanford · May 2023</p>
+    <div class="p-field"><b>TL;DR</b><p>Collapses RLHF reward modeling and policy optimization into one supervised classification loss on preference pairs.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Replaced multi-stage PPO reward-model pipelines across much of open LLM alignment.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>RLHF, PPO</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>A policy implicitly parameterises a reward function, letting preference alignment avoid unstable RL loops.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener"
+          data-paper-id="28" data-paper-title="Direct Preference Optimization: Your Language Model is Secretly a Reward Model">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Direct+Preference+Optimization%3A+Your+Language+Model+is+Secretly+a+Reward+Model&amp;paper=Direct+Preference+Optimization%3A+Your+Language+Model+is+Secretly+a+Reward+Model+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="28"
+          aria-label="Mark Direct Preference Optimization: Your Language Model is Secretly a Reward Model as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
+
+<details class="paper" id="paper-29" data-mvrp="0" data-text="deepseekmath: pushing the limits of mathematical reasoning in open language models shao et al. deepseek introduces group relative policy optimization (grpo), dropping the value-function critic by normalizing rewards across sampled groups. comparing multiple rollouts per prompt gives a zero-critic baseline that cuts memory and scales cleanly to reasoning rl.">
+  <summary>
+    <span class="p-num">29</span>
+    <span class="p-title">DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Shao et al. · DeepSeek · Feb 2024</p>
+    <div class="p-field"><b>TL;DR</b><p>Introduces Group Relative Policy Optimization (GRPO), dropping the value-function critic by normalizing rewards across sampled groups.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Defined the lightweight RL algorithm powering modern open-weight reasoning models.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>PPO, RLHF</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Comparing multiple rollouts per prompt gives a zero-critic baseline that cuts memory and scales cleanly to reasoning RL.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2402.03300" target="_blank" rel="noopener"
+          data-paper-id="29" data-paper-title="DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+DeepSeekMath%3A+Pushing+the+Limits+of+Mathematical+Reasoning+in+Open+Language+Models&amp;paper=DeepSeekMath%3A+Pushing+the+Limits+of+Mathematical+Reasoning+in+Open+Language+Models+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="29"
+          aria-label="Mark DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
+
+<details class="paper" id="paper-30" data-mvrp="0" data-text="simpo: simple preference optimization with a reference-free reward meng, xia, chen princeton, virginia uses length-normalized average log-probability as the implicit reward, removing the reference model from dpo. matching the training reward directly to generation-time average log-likelihood eliminates reference-policy drift.">
+  <summary>
+    <span class="p-num">30</span>
+    <span class="p-title">SimPO: Simple Preference Optimization with a Reference-Free Reward</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">Meng, Xia, Chen · Princeton, Virginia · May 2024</p>
+    <div class="p-field"><b>TL;DR</b><p>Uses length-normalized average log-probability as the implicit reward, removing the reference model from DPO.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Halves memory overhead in offline preference tuning while preventing verbose length exploitation.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>DPO</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Matching the training reward directly to generation-time average log-likelihood eliminates reference-policy drift.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener"
+          data-paper-id="30" data-paper-title="SimPO: Simple Preference Optimization with a Reference-Free Reward">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+SimPO%3A+Simple+Preference+Optimization+with+a+Reference-Free+Reward&amp;paper=SimPO%3A+Simple+Preference+Optimization+with+a+Reference-Free+Reward+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="30"
+          aria-label="Mark SimPO: Simple Preference Optimization with a Reference-Free Reward as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
+
+<details class="paper" id="paper-31" data-mvrp="0" data-text="deepseek-r1: incentivizing reasoning capability in llms via reinforcement learning deepseek-ai deepseek applies pure rl with verifiable outcomes (rlvr) via grpo, emerging extended search and self-verification behaviour without sft traces. rule-based verifiable rewards let outcome-only rl discover long-horizon problem-solving strategies cleanly.">
+  <summary>
+    <span class="p-num">31</span>
+    <span class="p-title">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</span>
+    
+  </summary>
+  <div class="p-body">
+    <p class="p-byline">DeepSeek-AI · DeepSeek · Jan 2025</p>
+    <div class="p-field"><b>TL;DR</b><p>Applies pure RL with verifiable outcomes (RLVR) via GRPO, emerging extended search and self-verification behaviour without SFT traces.</p></div>
+    <div class="p-field"><b>Why read this</b><p>Demonstrated large-scale RL generalization on open symbolic reasoning tasks without learned reward models.</p></div>
+    <div class="p-field"><b>Prerequisites</b><p>DeepSeekMath (GRPO), RLHF</p></div>
+    <div class="p-field"><b>Key takeaway</b><p>Rule-based verifiable rewards let outcome-only RL discover long-horizon problem-solving strategies cleanly.</p></div>
+    <div class="paper-actions">
+      <div class="paper-links">
+        <a class="p-link" href="https://arxiv.org/abs/2501.12948" target="_blank" rel="noopener"
+          data-paper-id="31" data-paper-title="DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning">Read the paper</a>
+        <a class="p-report" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+DeepSeek-R1%3A+Incentivizing+Reasoning+Capability+in+LLMs+via+Reinforcement+Learning&amp;paper=DeepSeek-R1%3A+Incentivizing+Reasoning+Capability+in+LLMs+via+Reinforcement+Learning+%28Reinforcement+Learning+roadmap%2C+Level+7%29">Report this entry</a>
+      </div>
+      <label class="read-check">
+        <input class="paper-done" type="checkbox" data-paper-id="31"
+          aria-label="Mark DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning as read"> Mark as read
+      </label>
+    </div>
+  </div>
+</details>
 </section>
   </div>
   <section class="review-panel" id="review-panel" aria-labelledby="review-heading">
@@ -947,7 +1066,7 @@ mark{background:var(--primary-soft);color:inherit}
       <p class="review-kicker">Review provenance</p>
       <h2 id="review-heading">Who checked this roadmap?</h2>
       <dl class="review-facts">
-        <div><dt>Last reviewed</dt><dd><time datetime="2026-09-17">September 2026</time></dd></div>
+        <div><dt>Last reviewed</dt><dd><time datetime="2026-12-19">December 2026</time></dd></div>
         <div><dt>Maintainer review</dt><dd><a href="https://github.com/Achal13jain">Achal Jain</a><span>Structure, sources, and wording</span></dd></div>
         <div><dt>Independent subject review</dt><dd><span class="review-open">Reviewer sought</span><a class="review-small-link" href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=subject-review.yml&amp;title=%5BSubject+Review%5D+Reinforcement+Learning&amp;roadmap=Reinforcement+Learning">Volunteer for this field</a></dd></div>
       </dl>
@@ -959,9 +1078,11 @@ mark{background:var(--primary-soft);color:inherit}
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=suggest-paper.yml&amp;title=%5BPaper+Suggestion%5D+Reinforcement+Learning%3A+&amp;roadmap=Reinforcement+Learning"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=roadmap-review.yml&amp;title=%5BRoadmap+Review%5D+Reinforcement+Learning%3A+ordering&amp;roadmap=Reinforcement+Learning&amp;problem=I+disagree+with+the+ordering+around%3A+"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
         <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=correction.yml&amp;title=%5BCorrection%5D+Reinforcement+Learning+roadmap%3A+&amp;paper=Roadmap-level+issue+%28Reinforcement+Learning%29"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
+        <a href="https://github.com/Achal13jain/cs-paper-roadmaps/issues/new?template=reader-feedback.yml&amp;title=%5BReader+Feedback%5D+Reinforcement+Learning&amp;roadmap=Reinforcement+Learning"><span><b>How did you find this roadmap?</b><small>Tell us how you discovered it or what to improve.</small></span><svg class="arrow-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h11M11 6l4 4-4 4"/></svg></a>
       </nav>
     </div>
   </section>
+  <section class="related-section" aria-labelledby="related-heading"><h2 id="related-heading">Related roadmaps</h2><div class="related-grid"><a class="related-card" href="../llm-transformers/" data-target-roadmap="llm-transformers"><b>LLMs &amp; Transformers</b><span>From the first dense word vectors to frontier reasoning models: the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.</span><div class="related-meta">43 papers · 9 levels</div></a><a class="related-card" href="../ml-systems/" data-target-roadmap="ml-systems"><b>Machine Learning Systems</b><span>From mixed-precision arithmetic to trillion-parameter training runs and paged KV caches: the frameworks, parallelism strategies, and serving engines that turn models into products.</span><div class="related-meta">20 papers · 5 levels</div></a><a class="related-card" href="../computer-vision/" data-target-roadmap="computer-vision"><b>Computer Vision</b><span>From hand-engineered convnets on MNIST to general-purpose vision foundation models: the network designs, the loss functions, and the diffusion processes that built modern visual AI.</span><div class="related-meta">37 papers · 8 levels</div></a></div></section>
   <nav class="pager">
     <a href="../computer-vision/"><span class="dir">← Previous roadmap</span>Computer Vision</a>
     <a href="../distributed-systems/"><span class="dir">Next roadmap →</span>Distributed Systems</a>
@@ -977,6 +1098,8 @@ mark{background:var(--primary-soft);color:inherit}
     <nav class="roadmap-foot-links" aria-label="Footer">
       <a href="../../">Home</a>
       <a href="../../#roadmaps">All roadmaps</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="https://github.com/Achal13jain/cs-paper-roadmaps">Star on GitHub</a>
       <a class="foot-cta" href="https://github.com/Achal13jain/cs-paper-roadmaps/blob/main/CONTRIBUTING.md">Suggest a paper</a>
     </nav>
   </div>
@@ -1026,6 +1149,10 @@ document.getElementById('reset-progress').addEventListener('click',()=>{
   try{localStorage.removeItem(storageKey)}catch(_err){}
   renderProgress();track('reading_progress_reset');
 });
+document.querySelectorAll('.starter-pill').forEach(a=>a.addEventListener('click',()=>
+  track('starter_select',{starter_track:a.dataset.starter})));
+document.querySelectorAll('.related-card').forEach(a=>a.addEventListener('click',()=>
+  track('related_roadmap_click',{target_roadmap:a.dataset.targetRoadmap})));
 document.querySelectorAll('.p-link').forEach(a=>a.addEventListener('click',()=>
   track('paper_open',{paper_id:a.dataset.paperId,paper_title:a.dataset.paperTitle})));
 cards.forEach(d=>d.addEventListener('toggle',()=>{
