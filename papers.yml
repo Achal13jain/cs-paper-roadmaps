@@ -51,7 +51,7 @@ roadmaps:
     authors: Pennington, Socher, Manning
     institution: Stanford
     date: Oct 2014
-    link: https://nlp.stanford.edu/pubs/glove.pdf
+    link: https://aclanthology.org/D14-1162.pdf
     tldr: Factorises the global word co-occurrence matrix to learn vectors that capture linear semantic structure.
     why: The other half of the embedding canon, offering a useful contrast to Word2Vec's local-context approach.
     prerequisites:
@@ -1669,7 +1669,7 @@ roadmaps:
     authors: Carbone et al.
     institution: TU Berlin, data Artisans
     date: Apr 2015
-    link: https://www.kth.se/social/files/57e9c8b1f276547a08a6abdb/Apache%20Flink%20Stream%20and%20Batch%20Processing%20in%20a%20Single%20Engine.pdf
+    link: http://sites.computer.org/debull/A15dec/p28.pdf
     tldr: A unified runtime for streaming and batch via consistent checkpointing and asynchronous barrier snapshots.
     why: Best modern reference on what stream processing actually requires.
     prerequisites:
@@ -1778,7 +1778,7 @@ roadmaps:
     authors: Wu, Faleiro, Lin, Hellerstein
     institution: UC Berkeley
     date: Apr 2018
-    link: https://www.cs.berkeley.edu/~chenggangwu/papers/anna_ieee18.pdf
+    link: https://www2.eecs.berkeley.edu/Pubs/TechRpts/2019/Archive/EECS-2019-122.pdf
     tldr: A coordination-free, multi-master KV store that scales linearly across cores, machines, and regions.
     why: A clean modern read on what coordination-free design buys you and where it bites.
     prerequisites:
@@ -2188,7 +2188,7 @@ roadmaps:
     authors: Astrahan et al.
     institution: IBM Research
     date: Jun 1976
-    link: https://dsf.berkeley.edu/cs262/SystemR.pdf
+    link: https://people.eecs.berkeley.edu/~brewer/cs262/SystemR.pdf
     tldr: Reports on the first full implementation of a relational system, including SQL, optimisation, and transactions.
     why: The blueprint of every commercial RDBMS that followed.
     prerequisites:
@@ -2214,7 +2214,7 @@ roadmaps:
     authors: Mohan et al.
     institution: IBM Almaden
     date: Mar 1992
-    link: https://cypress.cs.uchicago.edu/cs23030/papers/aries.pdf
+    link: https://people.eecs.berkeley.edu/~brewer/cs262/Aries.pdf
     tldr: 'Write-ahead logging with redo, undo, and physiological logging: the basis of every modern crash-recovery system.'
     why: The reference for how databases survive crashes; foundational for storage engineers.
     prerequisites:
@@ -2242,7 +2242,7 @@ roadmaps:
     authors: Stonebraker et al.
     institution: MIT, Brandeis, Brown
     date: Sep 2005
-    link: https://web.stanford.edu/class/cs346/2015/cstore-vldb05.pdf
+    link: https://www.cs.umd.edu/~abadi/papers/vldb.pdf
     tldr: Argues that storing data by column, not row, is the right design for analytical workloads.
     why: Read this against System R to see how analytical workloads pulled DB design in a new direction.
     prerequisites:
@@ -2255,7 +2255,7 @@ roadmaps:
     authors: Stonebraker et al.
     institution: MIT, Brown
     date: Sep 2007
-    link: http://nms.csail.mit.edu/~stavros/pubs/hstore.pdf
+    link: https://www.vldb.org/conf/2007/papers/industrial/p1150-stonebraker.pdf
     tldr: A polemic against general-purpose RDBMSs, arguing for specialised in-memory engines.
     why: A bracing critique that anticipates Hekaton, MemSQL, and most modern OLTP engines.
     prerequisites:
@@ -2310,7 +2310,7 @@ roadmaps:
     authors: Cooper et al.
     institution: Yahoo!
     date: Aug 2008
-    link: https://www.cs.umd.edu/~abadi/papers/pnuts.pdf
+    link: https://www.vldb.org/pvldb/vol1/1454167.pdf
     tldr: A geo-replicated database with per-record timeline consistency between strong and eventual.
     why: A pragmatic middle-ground design between Dynamo and Spanner; it clarifies the consistency spectrum.
     prerequisites:
@@ -2379,7 +2379,7 @@ roadmaps:
     authors: Dageville et al.
     institution: Snowflake
     date: May 2016
-    link: https://event.cwi.nl/lsde/papers/p215-dageville-snowflake.pdf
+    link: https://info.snowflake.net/rs/252-RFO-227/images/Snowflake_SIGMOD.pdf
     tldr: Decouples compute and storage in the cloud, with elastic, billed-by-the-second virtual warehouses.
     why: A clean modern reference on the cloud-native warehouse architecture now industry-standard.
     prerequisites:
@@ -2393,7 +2393,7 @@ roadmaps:
     authors: Taft et al.
     institution: Cockroach Labs
     date: Jun 2020
-    link: https://www.cockroachlabs.com/guides/whitepaper-cockroachdb-the-resilient-geo-distributed-sql-database/
+    link: https://www.cockroachlabs.com/docs/stable/architecture/overview
     tldr: An open-source SQL database that approximates Spanner's guarantees without atomic clocks.
     why: A clear case study in re-implementing a research system as production-grade open source.
     prerequisites:
@@ -2420,7 +2420,7 @@ roadmaps:
     authors: Behm et al.
     institution: Databricks
     date: Jun 2022
-    link: https://15721.courses.cs.cmu.edu/spring2024/papers/16-vectorization2/p2326-saxena.pdf
+    link: https://people.eecs.berkeley.edu/~matei/papers/2022/sigmod_photon.pdf
     tldr: A vectorised C++ execution engine for Apache Spark that beats hand-tuned warehouses on TPC-DS.
     why: A modern reference on vectorised execution and the lakehouse architecture.
     prerequisites:
@@ -2571,7 +2571,7 @@ roadmaps:
     authors: ElGamal
     institution: Stanford
     date: Aug 1985
-    link: https://caislab.kaist.ac.kr/lecture/2010/spring/cs548/basic/B02.pdf
+    link: https://web.archive.org/web/20261005150256/https://caislab.kaist.ac.kr/lecture/2010/spring/cs548/basic/B02.pdf
     tldr: A public-key cryptosystem based on the discrete logarithm problem rather than factoring.
     why: The conceptual ancestor of every elliptic-curve-based system in deployed crypto.
     prerequisites:
@@ -2585,7 +2585,7 @@ roadmaps:
     authors: Goldwasser, Micali
     institution: MIT
     date: Apr 1984
-    link: https://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf
+    link: https://web.archive.org/web/20191104201952/http://groups.csail.mit.edu/cis/pubs/shafi/1984-jcss.pdf
     tldr: Defines semantic security and shows that deterministic encryption can't achieve it.
     why: 'The paper that brought rigour to "what does secure mean": the start of modern provable security.'
     prerequisites:
@@ -2808,7 +2808,7 @@ roadmaps:
     authors: Yao
     institution: Princeton
     date: Oct 1986
-    link: https://web.cs.ucdavis.edu/~rogaway/classes/227/spring05/book/yao.pdf
+    link: https://ieeexplore.ieee.org/document/4568207
     tldr: Introduces secure multiparty computation via garbled circuits, allowing joint computation on private inputs.
     why: The foundation of modern MPC; conceptually still under every multi-party private computation.
     prerequisites:
@@ -2861,7 +2861,7 @@ roadmaps:
     authors: Spärck Jones
     institution: Cambridge
     date: Oct 1972
-    link: https://www.staff.city.ac.uk/~sb317/papers/sparck_jones_72.pdf
+    link: https://web.archive.org/web/20060703095314/http://www.soi.city.ac.uk/~ser/idfpapers/ksj_orig.pdf
     tldr: 'Introduces inverse document frequency: rare terms carry more retrieval weight than common ones.'
     why: 'The idf in tf-idf comes from this short paper: IR''s foundational quantitative idea.'
     prerequisites:
@@ -2902,7 +2902,7 @@ roadmaps:
     authors: Deerwester et al.
     institution: Bellcore
     date: Oct 1990
-    link: https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf
+    link: https://web.archive.org/web/20240425135259/https://www.cs.bham.ac.uk/~pxt/IDA/lsa_ind.pdf
     tldr: Uses singular value decomposition on the term-document matrix to capture latent topics.
     why: The first attempt at semantic, dimensionality-reduced retrieval; the lineage to embeddings.
     prerequisites:
@@ -2943,7 +2943,7 @@ roadmaps:
     authors: Brin, Page
     institution: Stanford
     date: Apr 1998
-    link: http://infolab.stanford.edu/pub/papers/google.pdf
+    link: https://snap.stanford.edu/class/cs224w-readings/Brin98Anatomy.pdf
     tldr: 'Describes the original Google: PageRank, anchor text, distributed crawling, repository design.'
     why: A founding document of the modern web. Still the clearest introduction to how a real search engine is built.
     prerequisites:
@@ -2957,7 +2957,7 @@ roadmaps:
     authors: Page, Brin, Motwani, Winograd
     institution: Stanford
     date: Jan 1999
-    link: http://ilpubs.stanford.edu:8090/422/1/1999-66.pdf
+    link: https://raw.githubusercontent.com/emintham/Papers/master/Google/Page,Brin,Motwani,Winograd-%20The%20PageRank%20Citation%20Ranking:%20Bringing%20Order%20to%20the%20Web.pdf
     tldr: Ranks pages by the stationary distribution of a random walk over the link graph.
     why: A timeless trick for ranking by structural authority on any graph.
     prerequisites:
@@ -3206,7 +3206,7 @@ roadmaps:
     authors: Amdahl, Blaauw, Brooks
     institution: IBM
     date: Apr 1964
-    link: https://research.ibm.com/journal/rd/082/ibmrd0802C.pdf
+    link: https://web.archive.org/web/20090326143401/http://www.research.ibm.com/journal/rd/082/ibmrd0802C.pdf
     tldr: Defines the System/360 ISA family with binary compatibility across multiple price-performance points.
     why: The paper that invented the idea of an ISA as an enduring contract; foundation of x86, ARM, RISC-V.
     prerequisites:
@@ -3232,7 +3232,7 @@ roadmaps:
     authors: Tomasulo
     institution: IBM
     date: Jan 1967
-    link: https://www.cs.cmu.edu/~410-f02/lectures/L18_LSE.pdf
+    link: https://ieeexplore.ieee.org/document/5392028
     tldr: A dynamic instruction scheduling algorithm with reservation stations and register renaming.
     why: The conceptual core of every modern out-of-order processor.
     prerequisites:
@@ -3301,7 +3301,7 @@ roadmaps:
     authors: Williams, Waterman, Patterson
     institution: UC Berkeley
     date: Apr 2009
-    link: https://crd.lbl.gov/assets/pubs_presos/parlab08-roofline-talk.pdf
+    link: https://www2.eecs.berkeley.edu/Pubs/TechRpts/2008/Archive/EECS-2008-134.pdf
     tldr: Plots achievable performance vs arithmetic intensity, exposing where memory or compute bounds you.
     why: The single best mental model for "is this fast enough on this hardware".
     prerequisites:
@@ -3328,7 +3328,7 @@ roadmaps:
     authors: Esmaeilzadeh et al.
     institution: U Washington
     date: Jun 2011
-    link: https://users.cs.utah.edu/~rajeev/cs7820/papers/darksilicon-isca2011.pdf
+    link: https://www.cs.wisc.edu/~karu/pubs/dark-silicon-isca2011.pdf
     tldr: Argues that thermal limits force chips to leave huge fractions of silicon dark at any one moment.
     why: The paper that named the wall. Required for understanding the post-Dennard-scaling era.
     prerequisites:
@@ -3398,7 +3398,7 @@ roadmaps:
     authors: Chen, Krishna, Emer, Sze
     institution: MIT
     date: Jan 2016
-    link: https://www.rle.mit.edu/eems/wp-content/uploads/2016/01/eyeriss_isscc_2016.pdf
+    link: https://eyeriss.mit.edu/
     tldr: A spatial accelerator with row-stationary dataflow that minimises off-chip memory accesses.
     why: A canonical academic accelerator paper; teaches you how to think about accelerator dataflow.
     prerequisites:
@@ -3412,7 +3412,7 @@ roadmaps:
     authors: Lie
     institution: Cerebras
     date: Aug 2021
-    link: https://www.cerebras.net/wp-content/uploads/2021/04/Cerebras-CS-2-Whitepaper.pdf
+    link: https://www.cerebras.ai/chip
     tldr: A single-chip processor occupying an entire 300mm wafer with 850k cores and 2.6T transistors.
     why: A radical alternative to chiplets; useful for understanding the design space at the extreme.
     prerequisites:
@@ -3576,7 +3576,7 @@ roadmaps:
     authors: Li, Durbin
     institution: Sanger Institute
     date: Jul 2009
-    link: https://academic.oup.com/bioinformatics/article/25/14/1754/225615
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC2705234/
     tldr: Indexes the reference genome via the Burrows–Wheeler transform for fast NGS read alignment.
     why: One of the most-used aligners in modern genomics; the BWT made it possible.
     prerequisites:
@@ -3618,7 +3618,7 @@ roadmaps:
     authors: Dobin et al.
     institution: CSHL
     date: Oct 2012
-    link: https://academic.oup.com/bioinformatics/article/29/1/15/272537
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC3530905/
     tldr: A spliced aligner that handles RNA-seq reads spanning exon-exon junctions efficiently.
     why: The de facto standard RNA-seq aligner; read it before any expression analysis paper.
     prerequisites:
@@ -3660,7 +3660,7 @@ roadmaps:
     authors: Stuart et al.
     institution: NYGC, Columbia
     date: Jun 2019
-    link: https://www.cell.com/cell/fulltext/S0092-8674(19)30559-8
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC6687398/
     tldr: A statistical framework for integrating single-cell datasets across conditions and modalities.
     why: The standard analysis pipeline for one of the most-active areas of biology.
     prerequisites:
@@ -3701,7 +3701,7 @@ roadmaps:
     authors: Lin et al.
     institution: Meta AI
     date: Mar 2023
-    link: https://www.science.org/doi/10.1126/science.ade2574
+    link: https://www.biorxiv.org/content/10.1101/2022.07.20.500902v1
     tldr: Uses a 15B-parameter protein language model (ESM-2) to predict structure directly from sequence.
     why: Faster, simpler alternative to AlphaFold for many use cases; demonstrates the power of protein LLMs.
     prerequisites:
@@ -3715,7 +3715,7 @@ roadmaps:
     authors: Baek et al.
     institution: U Washington
     date: Jul 2021
-    link: https://www.science.org/doi/10.1126/science.abj8754
+    link: https://pmc.ncbi.nlm.nih.gov/articles/PMC7612213/
     tldr: A three-track network reasoning over sequence, distance, and structure simultaneously.
     why: A useful counterpoint to AlphaFold; same problem, related but distinct architecture.
     prerequisites:
@@ -3729,7 +3729,7 @@ roadmaps:
     authors: Dauparas et al.
     institution: U Washington
     date: Sep 2022
-    link: https://www.science.org/doi/10.1126/science.add2187
+    link: https://www.biorxiv.org/content/10.1101/2022.06.03.494563v1
     tldr: A graph neural network that designs protein sequences to fold into a desired backbone.
     why: A modern reference for inverse folding and the design half of computational protein engineering.
     prerequisites:
@@ -3785,7 +3785,7 @@ roadmaps:
     authors: Hayes et al.
     institution: Meta AI / EvolutionaryScale
     date: Jul 2024
-    link: https://www.science.org/doi/10.1126/science.ado7000
+    link: https://www.biorxiv.org/content/10.1101/2024.07.01.600583v1
     tldr: A protein language model designs novel functional proteins beyond known evolutionary distributions.
     why: A glimpse of foundation-model-driven exploration of biological design space.
     prerequisites:
@@ -3894,7 +3894,7 @@ roadmaps:
     authors: Reynolds
     institution: Argonne
     date: Mar 1974
-    link: https://www.cs.cmu.edu/~jcr/typestructure.pdf
+    link: https://kilthub.cmu.edu/articles/journal_contribution/Towards_a_Theory_of_Type_Structure/6611015
     tldr: Introduces System F (parametric polymorphism) and the underlying theory of polymorphic types.
     why: The theoretical foundation under generics in every modern typed language.
     prerequisites:
@@ -3936,7 +3936,7 @@ roadmaps:
     authors: Wright, Felleisen
     institution: Rice U
     date: Apr 1994
-    link: https://www.cs.cmu.edu/~rwh/courses/refinements/papers/WrightFelleisen94/wf.pdf
+    link: https://doi.org/10.1006/inco.1994.1093
     tldr: A clean technique for proving type soundness via progress and preservation lemmas.
     why: The default proof structure for type soundness in modern PL papers; conceptually essential.
     prerequisites:
@@ -3964,7 +3964,7 @@ roadmaps:
     authors: Reynolds
     institution: Argonne
     date: Aug 1972
-    link: https://www.cs.tufts.edu/~nr/cs257/archive/john-reynolds/definterp.pdf
+    link: https://fermatslibrary.com/p/742e7fc0
     tldr: Introduces continuation-passing style and definitional interpreters as semantic specifications.
     why: A foundational paper for understanding programming-language semantics and continuations.
     prerequisites:
@@ -4034,7 +4034,7 @@ roadmaps:
     authors: Allen, Cocke
     institution: IBM
     date: Jan 1972
-    link: https://www.cse.psu.edu/~gxt29/historical/AllenCockeCatalogue.pdf
+    link: https://raw.githubusercontent.com/tpn/pdfs/master/A%20Catalogue%20of%20Optimizing%20Transformations%20(1971-allen-catalog).pdf
     tldr: 'The original catalogue of compiler optimisations: constant folding, CSE, dead code, code motion.'
     why: Older than most readers, but the optimisation taxonomy is essentially unchanged.
     prerequisites:
@@ -4047,7 +4047,7 @@ roadmaps:
     authors: Rondon, Kawaguchi, Jhala
     institution: UC San Diego
     date: Jun 2008
-    link: https://goto.ucsd.edu/~rjhala/papers/liquid_types.pdf
+    link: https://ranjitjhala.github.io/static/liquid_types.pdf
     tldr: Refinement types with logical predicates inferred via abstract interpretation.
     why: A practical sweet spot between full dependent types and plain Hindley–Milner.
     prerequisites:
@@ -4090,7 +4090,7 @@ roadmaps:
     authors: de Moura, Kong, Avigad, van Doorn, von Raumer
     institution: Microsoft Research
     date: Jul 2015
-    link: https://leanprover.github.io/papers/system.pdf
+    link: https://lean-lang.org/papers/system.pdf
     tldr: A modern dependently-typed proof assistant with a clean elaboration framework and serious automation.
     why: The proof assistant of the future-decade; behind the formalisation of large mathematical results.
     prerequisites:
