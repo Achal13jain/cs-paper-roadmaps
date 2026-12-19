@@ -6,7 +6,9 @@ Meaningful content and product changes are documented here. Routine generated-fi
 
 ### Added
 
-- Global paper search across all 306 papers on the homepage via generated `search-index.json`.
+- Recommended starting-point quick-jump bar (`Where to start:`) and cross-roadmap recommendations (`Related roadmaps`) on every roadmap page.
+- Reader discovery feedback form (`reader-feedback.yml`), GitHub Star links, and generated `feed.xml` RSS feed from `CHANGELOG.md`.
+- Global paper search across all 318 papers on the homepage via generated `search-index.json`.
 - Category filter pills on the homepage catalog (`AI & ML`, `Systems`, `Theory, PL & Bio`).
 - Reading analytics events (`roadmap_select`, `global_search_select`, `paper_mark_read`, `paper_open`, `mvrp_jump`, `progress_reset`).
 - Visible review dates, linked maintainer attribution, and independent subject-review status for every roadmap.
@@ -20,6 +22,7 @@ Meaningful content and product changes are documented here. Routine generated-fi
 
 ### Changed
 
+- Added 12 verified 2022-2025 landmark papers across Reinforcement Learning (+4), Graph Neural Networks (+4), and Information Retrieval (+4), and refreshed review dates (`2026-12-19`) across all remaining 9 roadmaps, bringing the collection to 318 papers across 12 fields.
 - Updated LLMs & Transformers, Computer Vision, and Machine Learning Systems with 15 verified 2022-2025 landmark papers and refreshed review dates (`2026-12-19`), bringing the collection to 306 papers across 12 fields.
 - Standardised per-roadmap reading order numbering (`01..N`) and unified Minimum Viable Reading Path (MVRP) terminology.
 - Expanded the collection from 258 papers across 11 fields to 291 papers across 12 fields.

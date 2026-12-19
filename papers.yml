@@ -1173,8 +1173,8 @@ roadmaps:
   title: Reinforcement Learning
   description: 'From dynamic programming and TD learning to AlphaGo and human-feedback fine-tuning: the policies, values, and self-play recipes that built modern decision-making systems.'
   icon: 🎯
-  timeline: 1957 – 2024
-  last_reviewed: '2026-09-17'
+  timeline: 1957 – 2025
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -1571,12 +1571,67 @@ roadmaps:
     key_takeaway: Offline RL fails from overestimating unseen actions; pessimism is the fix.
     id: 27
     minimum_viable_path: false
+  - id: 28
+    level: 7
+    title: 'Direct Preference Optimization: Your Language Model is Secretly a Reward Model'
+    authors: Rafailov et al.
+    institution: Stanford
+    date: May 2023
+    link: https://arxiv.org/abs/2305.18290
+    tldr: Collapses RLHF reward modeling and policy optimization into one supervised classification loss on preference pairs.
+    why: Replaced multi-stage PPO reward-model pipelines across much of open LLM alignment.
+    prerequisites:
+    - RLHF
+    - PPO
+    key_takeaway: A policy implicitly parameterises a reward function, letting preference alignment avoid unstable RL loops.
+    minimum_viable_path: false
+  - id: 29
+    level: 7
+    title: 'DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'
+    authors: Shao et al.
+    institution: DeepSeek
+    date: Feb 2024
+    link: https://arxiv.org/abs/2402.03300
+    tldr: Introduces Group Relative Policy Optimization (GRPO), dropping the value-function critic by normalizing rewards across sampled groups.
+    why: Defined the lightweight RL algorithm powering modern open-weight reasoning models.
+    prerequisites:
+    - PPO
+    - RLHF
+    key_takeaway: Comparing multiple rollouts per prompt gives a zero-critic baseline that cuts memory and scales cleanly to reasoning RL.
+    minimum_viable_path: false
+  - id: 30
+    level: 7
+    title: 'SimPO: Simple Preference Optimization with a Reference-Free Reward'
+    authors: Meng, Xia, Chen
+    institution: Princeton, Virginia
+    date: May 2024
+    link: https://arxiv.org/abs/2405.14734
+    tldr: Uses length-normalized average log-probability as the implicit reward, removing the reference model from DPO.
+    why: Halves memory overhead in offline preference tuning while preventing verbose length exploitation.
+    prerequisites:
+    - DPO
+    key_takeaway: Matching the training reward directly to generation-time average log-likelihood eliminates reference-policy drift.
+    minimum_viable_path: false
+  - id: 31
+    level: 7
+    title: 'DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning'
+    authors: DeepSeek-AI
+    institution: DeepSeek
+    date: Jan 2025
+    link: https://arxiv.org/abs/2501.12948
+    tldr: Applies pure RL with verifiable outcomes (RLVR) via GRPO, emerging extended search and self-verification behaviour without SFT traces.
+    why: Demonstrated large-scale RL generalization on open symbolic reasoning tasks without learned reward models.
+    prerequisites:
+    - DeepSeekMath (GRPO)
+    - RLHF
+    key_takeaway: Rule-based verifiable rewards let outcome-only RL discover long-horizon problem-solving strategies cleanly.
+    minimum_viable_path: false
 - id: distributed-systems
   title: Distributed Systems
   description: 'From Lamport clocks to globally consistent transactions: the consensus protocols, storage architectures, and coordination primitives that make the cloud actually work.'
   icon: ⚡
   timeline: 1978 – 2022
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -1959,7 +2014,7 @@ roadmaps:
   description: 'From random-walk embeddings to molecular structure prediction: how neural networks learned to operate on graphs and unlocked science applications from drug discovery to AlphaFold.'
   icon: 🕸️
   timeline: 2013 – 2024
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -2295,12 +2350,68 @@ roadmaps:
     key_takeaway: Architecture choices are inductive-bias choices, and graphs encode composability.
     id: 23
     minimum_viable_path: false
+  - id: 24
+    level: 5
+    title: 'MACE: Higher Order Equivariant Message Passing Neural Networks for Fast and Accurate Force Fields'
+    authors: Batatia et al.
+    institution: Cambridge, Warwick
+    date: Jun 2022
+    link: https://arxiv.org/abs/2206.07697
+    tldr: Combines equivariant message passing with high body-order many-body descriptors in two layers for fast molecular force fields.
+    why: Became a leading foundational architecture for neural interatomic potentials in chemistry and materials science.
+    prerequisites:
+    - MPNN
+    - DimeNet
+    key_takeaway: Explicit higher-order many-body features let shallow GNNs reach top accuracy without deep message-passing hops.
+    minimum_viable_path: false
+  - id: 25
+    level: 6
+    title: 'GraphCast: Learning skillful medium-range global weather forecasting'
+    authors: Lam et al.
+    institution: Google DeepMind
+    date: Dec 2022
+    link: https://arxiv.org/abs/2212.12794
+    tldr: Encodes Earth weather on an icosahedral multi-mesh graph processor, forecasting 10 days globally in under a minute.
+    why: Outperformed gold-standard numerical weather prediction on 90% of verification targets using a GNN mesh hierarchy.
+    prerequisites:
+    - Graph Networks
+    - Message passing
+    key_takeaway: Multi-scale icosahedral graph meshes let GNNs replace expensive PDE grids for planetary-scale physics simulation.
+    minimum_viable_path: false
+  - id: 26
+    level: 6
+    title: 'EquiformerV2: Improved Equivariant Transformer for Scaling to Higher-Degree Representations'
+    authors: Liao et al.
+    institution: MIT, Meta AI
+    date: Jun 2023
+    link: https://arxiv.org/abs/2306.12059
+    tldr: Scales SE(3)-equivariant graph attention to high spherical-harmonic degrees by replacing tensor products with SO(2) convolutions.
+    why: Established how equivariant graph transformers scale efficiently on large 3D catalysis and molecular benchmarks.
+    prerequisites:
+    - SchNet
+    - Graphormer
+    key_takeaway: Factoring 3D convolutions into SO(2) turns high-degree equivariant graph attention practical at scale.
+    minimum_viable_path: false
+  - id: 27
+    level: 6
+    title: 'Graph Foundation Models: Concepts, Opportunities and Challenges'
+    authors: Liu et al.
+    institution: Tsinghua, BUPT
+    date: Oct 2023
+    link: https://arxiv.org/abs/2310.11829
+    tldr: Synthesizes pre-training, graph-prompting, and LLM-graph alignment strategies toward transferable graph foundation models.
+    why: Maps the emerging transition from per-dataset GNN training to cross-domain pre-trained graph backbones.
+    prerequisites:
+    - GIN
+    - GraphGPS
+    key_takeaway: Unifying node, link, and graph tasks requires shared structural vocabularies or language-space grounding.
+    minimum_viable_path: false
 - id: database-systems
   title: Database Systems
   description: 'From the relational model to learned indexes: the data structures, transaction protocols, and storage architectures that organise the world''s information.'
   icon: 🗄️
   timeline: 1970 – 2024
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -2655,7 +2766,7 @@ roadmaps:
   description: 'From Shannon''s information-theoretic secrecy to post-quantum lattices: the mathematical primitives, security definitions, and protocols that secure modern systems.'
   icon: 🔐
   timeline: 1948 – 2023
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -2989,7 +3100,7 @@ roadmaps:
   description: 'From tf-idf to neural retrievers: how systems learned to find the right documents (and now the right passages) for a query, and how that became the foundation of modern search and RAG.'
   icon: 🔎
   timeline: 1972 – 2024
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -3314,12 +3425,68 @@ roadmaps:
     key_takeaway: In-domain wins don't transfer; evaluate retrieval zero-shot before believing it.
     id: 22
     minimum_viable_path: false
+  - id: 23
+    level: 5
+    title: 'Is ChatGPT Good at Search? Investigating Large Language Models as Re-Ranking Agents'
+    authors: Sun et al.
+    institution: SDU, THU, Baidu
+    date: Apr 2023
+    link: https://arxiv.org/abs/2304.09542
+    tldr: Shows sliding-window listwise prompting lets LLMs act as strong zero-shot passage re-rankers and distills them into compact rankers.
+    why: Sparked the RankGPT paradigm of using instruction-tuned LLMs and listwise distillation for neural re-ranking.
+    prerequisites:
+    - Passage Re-ranking with BERT
+    - BEIR
+    key_takeaway: Listwise sliding-window comparison captures relative relevance far better than pointwise LLM scoring.
+    minimum_viable_path: false
+  - id: 24
+    level: 4
+    title: 'M3-Embedding: Multi-Linguality, Multi-Functionality, Multi-Granularity Text Embeddings Through Self-Knowledge Distillation'
+    authors: Chen et al.
+    institution: BAAI
+    date: Feb 2024
+    link: https://arxiv.org/abs/2402.03216
+    tldr: Trains one multilingual 8K-context encoder (BGE-M3) simultaneously for dense, sparse lexical, and multi-vector retrieval.
+    why: Unified hybrid retrieval inside a single open embedding backbone across 100+ languages.
+    prerequisites:
+    - ColBERT
+    - SPLADE
+    - E5
+    key_takeaway: Self-knowledge distillation lets dense, lexical, and late-interaction representations reinforce each other cleanly.
+    minimum_viable_path: false
+  - id: 25
+    level: 5
+    title: 'From Local to Global: A Graph RAG Approach to Query-Focused Summarization'
+    authors: Edge et al.
+    institution: Microsoft Research
+    date: Apr 2024
+    link: https://arxiv.org/abs/2404.16130
+    tldr: Extracts entity knowledge graphs and hierarchical community summaries to answer global sensemaking queries over large corpora.
+    why: Solved baseline RAG's failure on corpus-wide synthesis questions that cannot be answered from top-k isolated chunks.
+    prerequisites:
+    - RAG
+    key_takeaway: Pre-built graph community summaries bridge local passage lookup and whole-collection reasoning.
+    minimum_viable_path: false
+  - id: 26
+    level: 5
+    title: 'ColPali: Efficient Document Retrieval with Vision Language Models'
+    authors: Faysse et al.
+    institution: Illuin, CentraleSupelec
+    date: Jun 2024
+    link: https://arxiv.org/abs/2407.01449
+    tldr: Uses vision-language models with ColBERT-style late interaction directly on PDF page images, skipping brittle OCR and layout parsers.
+    why: Redefined multimodal document retrieval and introduced the ViDoRe benchmark for visual document search.
+    prerequisites:
+    - ColBERT
+    - Vision-language models
+    key_takeaway: Late-interaction multi-vectors over page screenshots preserve layout, tables, and charts lost in plain-text chunking.
+    minimum_viable_path: false
 - id: computer-architecture
   title: Computer Architecture
   description: 'From the von Neumann report to AI accelerators and side-channel attacks: the design choices, performance walls, and security boundaries shaping what software actually runs on.'
   icon: 🖥️
   timeline: 1945 – 2023
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -3650,7 +3817,7 @@ roadmaps:
   description: 'From dynamic-programming alignment to AlphaFold and protein design: how algorithms went from finding motifs in DNA to predicting and engineering biological structure.'
   icon: 🧬
   timeline: 1970 – 2024
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -3952,7 +4119,7 @@ roadmaps:
   description: 'From Turing''s computable numbers to verified compilers and dependent types: the type theories, semantics, and verification techniques that decide what counts as a correct program.'
   icon: 🧩
   timeline: 1936 – 2023
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
