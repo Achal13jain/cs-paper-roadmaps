@@ -6,9 +6,13 @@ from __future__ import annotations
 import argparse
 import subprocess
 import sys
+import threading
+import time
+from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Iterable
+from urllib.parse import urlsplit
 
 import requests
 import yaml
@@ -20,6 +24,15 @@ TIMEOUT_SECONDS = 10
 MAX_RETRIES = 2
 DEFAULT_WORKERS = 8
 HEADERS = {"User-Agent": "Mozilla/5.0"}
+RETRY_STATUSES = {429, 502, 503, 504}
+_HOST_LOCKS: dict[str, threading.Lock] = defaultdict(threading.Lock)
+_LOCKS_GUARD = threading.Lock()
+
+
+def _lock_for(url: str) -> threading.Lock:
+    host = urlsplit(url).netloc.lower()
+    with _LOCKS_GUARD:
+        return _HOST_LOCKS[host]
 
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
@@ -101,13 +114,19 @@ def check_url(url: str) -> tuple[bool, str]:
 
     attempts = MAX_RETRIES + 1
     last_error = ""
+    host_lock = _lock_for(url)
     for attempt in range(1, attempts + 1):
         try:
-            response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS, allow_redirects=True)
-            response.close()
+            with host_lock:
+                response = requests.get(url, headers=HEADERS, timeout=TIMEOUT_SECONDS, allow_redirects=True)
+                response.close()
             if 200 <= response.status_code < 300:
                 return True, f"HTTP {response.status_code}"
-            return False, f"HTTP {response.status_code}"
+            last_error = f"HTTP {response.status_code}"
+            if response.status_code in RETRY_STATUSES and attempt < attempts:
+                time.sleep(2 * attempt)
+                continue
+            return False, last_error
         except (requests.Timeout, requests.ConnectionError) as exc:
             last_error = exc.__class__.__name__
             if attempt == attempts:
