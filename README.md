@@ -1,10 +1,10 @@
 # Papers in Order
 
-> The shortest path through computer science research: 291 landmark papers across 12 fields, sequenced by prerequisite with TL;DRs and focused reading paths.
+> The shortest path through computer science research: 306 landmark papers across 12 fields, sequenced by prerequisite with TL;DRs and focused reading paths.
 
 <br/>
 
-[![Papers](https://img.shields.io/badge/total%20papers-291-16a34a?style=flat-square)](https://github.com/Achal13jain/cs-paper-roadmaps)
+[![Papers](https://img.shields.io/badge/total%20papers-306-16a34a?style=flat-square)](https://github.com/Achal13jain/cs-paper-roadmaps)
 [![Roadmaps](https://img.shields.io/badge/roadmaps-12-16a34a?style=flat-square)](https://github.com/Achal13jain/cs-paper-roadmaps)
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0-16a34a?style=flat-square)](LICENSE-CONTENT)
 [![Contributions Welcome](https://img.shields.io/badge/contributions-welcome-brightgreen.svg)](CONTRIBUTING.md)
@@ -65,8 +65,8 @@ Don't have time to read everything? Each roadmap has a curated **minimum viable 
 
 | Roadmap | Papers | Levels | MVRP |
 |---|---:|---:|---:|
-| LLMs & Transformers | 37 | 0-8 | 11 |
-| Computer Vision | 32 | 0-7 | 6 |
+| LLMs & Transformers | 43 | 0-8 | 11 |
+| Computer Vision | 37 | 0-7 | 6 |
 | Reinforcement Learning | 27 | 0-7 | 4 |
 | Distributed Systems | 26 | 0-7 | 4 |
 | Graph Neural Networks | 23 | 0-6 | 4 |
@@ -76,7 +76,7 @@ Don't have time to read everything? Each roadmap has a curated **minimum viable 
 | Computer Architecture | 22 | 0-6 | 5 |
 | Computational Biology | 20 | 0-5 | 5 |
 | Programming Languages | 20 | 0-6 | 7 |
-| Machine Learning Systems | 16 | 0-4 | 5 |
+| Machine Learning Systems | 20 | 0-4 | 5 |
 
 ---
 

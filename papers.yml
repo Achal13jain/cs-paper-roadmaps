@@ -4,7 +4,7 @@ roadmaps:
   description: 'From the first dense word vectors to frontier reasoning models: the architectures, the scaling laws, and the alignment recipes that produced ChatGPT and its descendants.'
   icon: 🧠
   timeline: 2013 – 2025
-  last_reviewed: '2026-09-17'
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -548,12 +548,96 @@ roadmaps:
     key_takeaway: Input-dependent state selection recovers the content-based routing that made attention win.
     id: 37
     minimum_viable_path: false
+  - id: 38
+    level: 8
+    title: 'Titans: Learning to Memorize at Test Time'
+    authors: Behrouz, Zhong, Mirrokni
+    institution: Google Research
+    date: Dec 2024
+    link: https://arxiv.org/abs/2501.00663
+    tldr: Adds a deep neural long-term memory module updated at test time alongside short-term sliding attention.
+    why: Moves beyond fixed-size RNN/SSM states toward learnable online memory over multi-million-token contexts.
+    prerequisites:
+    - Attention Is All You Need
+    - Mamba
+    key_takeaway: Surprise-driven gradient updates turn test-time memory itself into an adaptive neural network.
+    minimum_viable_path: false
+  - id: 39
+    level: 7
+    title: 's1: Simple test-time scaling'
+    authors: Muennighoff et al.
+    institution: Stanford, UW
+    date: Jan 2025
+    link: https://arxiv.org/abs/2501.19393
+    tldr: Reproduces test-time compute scaling with budget forcing and 1,000 curated reasoning traces via supervised fine-tuning.
+    why: Shows that strong test-time scaling can emerge from targeted curation and simple decoding control without massive RL.
+    prerequisites:
+    - Chain-of-Thought
+    - DeepSeek-R1
+    key_takeaway: Controlling thinking token budgets at inference reliably trades compute for accuracy on hard reasoning tasks.
+    minimum_viable_path: false
+  - id: 40
+    level: 7
+    title: 'DAPO: An Open-Source LLM Reinforcement Learning System at Scale'
+    authors: Yu et al.
+    institution: ByteDance Seed, Tsinghua
+    date: Mar 2025
+    link: https://arxiv.org/abs/2503.14476
+    tldr: Opens the full recipe, training code, and dataset for large-scale verifiable reasoning RL beyond DeepSeek-R1-Zero.
+    why: Unpacks practical failure modes of GRPO at scale, including entropy collapse, clipping bias, and reward noise.
+    prerequisites:
+    - PPO
+    - DeepSeek-R1
+    key_takeaway: Decoupled clipping and dynamic sampling keep long-horizon reasoning RL stable and reproducible.
+    minimum_viable_path: false
+  - id: 41
+    level: 6
+    title: Qwen3 Technical Report
+    authors: Yang et al.
+    institution: Alibaba
+    date: May 2025
+    link: https://arxiv.org/abs/2505.09388
+    tldr: Unifies thinking and non-thinking modes inside dense and MoE open-weight models trained up to 36T tokens.
+    why: Set the mid-2025 open-weight standard across compact edge models and frontier MoE checkpoints with controllable thinking budgets.
+    prerequisites:
+    - Llama 3
+    - DeepSeek-R1
+    key_takeaway: A single model can switch cleanly between fast dialogue and deep chain-of-thought reasoning via mode-aware post-training.
+    minimum_viable_path: false
+  - id: 42
+    level: 6
+    title: 'Kimi K2: Open Agentic Intelligence'
+    authors: Kimi Team
+    institution: Moonshot AI
+    date: Jul 2025
+    link: https://arxiv.org/abs/2507.20534
+    tldr: A 1T-total / 32B-active MoE model trained stably with the MuonClip optimizer and synthetic tool-use RL.
+    why: Marks the shift in open-weight frontier models from pure chat and math to multi-step software and tool-using agents.
+    prerequisites:
+    - Mixtral of Experts
+    - ReAct
+    key_takeaway: Optimizer stability at trillion-parameter scale paired with verifiable agentic environments unlocks autonomous tool use.
+    minimum_viable_path: false
+  - id: 43
+    level: 6
+    title: 'DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models'
+    authors: DeepSeek-AI
+    institution: DeepSeek
+    date: Dec 2025
+    link: https://arxiv.org/abs/2512.02556
+    tldr: Pairs DeepSeek Sparse Attention with scaled RL compute and large-scale agentic task synthesis to match closed frontier models.
+    why: Demonstrates how sparse long-context attention and post-training RL scaling push open models to parity with closed systems.
+    prerequisites:
+    - DeepSeek-V3
+    - DeepSeek-R1
+    key_takeaway: Post-training RL compute and fine-grained sparse attention scale open reasoning and long-context efficiency together.
+    minimum_viable_path: false
 - id: computer-vision
   title: Computer Vision
   description: 'From hand-engineered convnets on MNIST to general-purpose vision foundation models: the network designs, the loss functions, and the diffusion processes that built modern visual AI.'
   icon: 👁️
-  timeline: 1998 – 2023
-  last_reviewed: '2026-09-17'
+  timeline: 1998 – 2025
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -1014,6 +1098,76 @@ roadmaps:
     - rasterisation basics
     key_takeaway: An explicit, differentiable primitive can beat an implicit network on both speed and quality.
     id: 32
+    minimum_viable_path: false
+  - id: 33
+    level: 7
+    title: Scalable Diffusion Models with Transformers
+    authors: Peebles, Xie
+    institution: UC Berkeley, NYU
+    date: Dec 2022
+    link: https://arxiv.org/abs/2212.09748
+    tldr: Replaces the diffusion U-Net with a plain Transformer (DiT) operating on latent image patches.
+    why: Established predictable compute-to-FID scaling laws for image and video generation architectures.
+    prerequisites:
+    - ViT
+    - Latent Diffusion
+    key_takeaway: Transformers give generative vision the same clean scaling laws that drove language models.
+    minimum_viable_path: false
+  - id: 34
+    level: 7
+    title: Scaling Rectified Flow Transformers for High-Resolution Image Synthesis
+    authors: Esser et al.
+    institution: Stability AI
+    date: Mar 2024
+    link: https://arxiv.org/abs/2403.03206
+    tldr: Combines straight-line rectified flow training with a multimodal Diffusion Transformer (MMDiT) for text-to-image synthesis.
+    why: Powers Stable Diffusion 3 and influenced the standard architecture behind modern text-to-image and video generators.
+    prerequisites:
+    - DiT
+    - DDPM
+    key_takeaway: Bi-directional joint text-image attention and logit-normal flow weighting outperform standard diffusion U-Nets.
+    minimum_viable_path: false
+  - id: 35
+    level: 7
+    title: 'SAM 2: Segment Anything in Images and Videos'
+    authors: Ravi et al.
+    institution: Meta AI
+    date: Aug 2024
+    link: https://arxiv.org/abs/2408.00714
+    tldr: Extends promptable segmentation to video with a streaming memory attention mechanism running in real time.
+    why: Unifies image and video segmentation into one promptable foundation model backed by a large interactive dataset.
+    prerequisites:
+    - Segment Anything (SAM)
+    - Memory attention
+    key_takeaway: A compact streaming memory bank turns a single-frame segmentation model into a temporally consistent video tracker.
+    minimum_viable_path: false
+  - id: 36
+    level: 7
+    title: 'VGGT: Visual Geometry Grounded Transformer'
+    authors: Wang et al.
+    institution: Oxford, Meta AI
+    date: Mar 2025
+    link: https://arxiv.org/abs/2503.11651
+    tldr: Feed-forward Transformer that directly predicts camera poses, depth maps, point maps, and 3D tracks in under a second.
+    why: Replaces slow iterative structure-from-motion optimization with a single learned forward pass across multi-view images.
+    prerequisites:
+    - ViT
+    - 3D reconstruction basics
+    key_takeaway: One large Transformer trained jointly on 3D attributes solves classical multi-view geometry without test-time optimization.
+    minimum_viable_path: false
+  - id: 37
+    level: 7
+    title: DINOv3
+    authors: Siméoni et al.
+    institution: Meta AI
+    date: Aug 2025
+    link: https://arxiv.org/abs/2508.10104
+    tldr: Scales self-supervised vision pretraining to billions of parameters while preventing dense feature map degradation via Gram anchoring.
+    why: Produces frozen visual backbones that generalize cleanly to dense prediction, depth, and segmentation without fine-tuning.
+    prerequisites:
+    - DINO
+    - DINOv2
+    key_takeaway: Anchoring patch-similarity structure stops long self-supervised training runs from collapsing dense spatial features.
     minimum_viable_path: false
 - id: reinforcement-learning
   title: Reinforcement Learning
@@ -4102,8 +4256,8 @@ roadmaps:
   title: Machine Learning Systems
   description: 'From mixed-precision arithmetic to trillion-parameter training runs and paged KV caches: the frameworks, parallelism strategies, and serving engines that turn models into products.'
   icon: ⚙️
-  timeline: 2016 – 2023
-  last_reviewed: '2026-09-17'
+  timeline: 2016 – 2025
+  last_reviewed: '2026-12-19'
   reviewed_by:
     name: Achal Jain
     url: https://github.com/Achal13jain
@@ -4347,3 +4501,59 @@ roadmaps:
     key_takeaway: Classic OS ideas transplant directly into ML serving.
     minimum_viable_path: true
     id: 16
+  - id: 17
+    level: 4
+    title: 'SGLang: Efficient Execution of Structured Language Model Programs'
+    authors: Zheng et al.
+    institution: UC Berkeley, Stanford
+    date: Dec 2023
+    link: https://arxiv.org/abs/2312.07104
+    tldr: Uses RadixAttention to share KV caches automatically across multi-turn prompts, trees of thought, and constrained JSON decoding.
+    why: Co-designed the serving runtime and language frontend around prefix reuse, cutting redundant prefill across agent workflows.
+    prerequisites:
+    - PagedAttention (vLLM)
+    - Transformer KV cache
+    key_takeaway: Treating the KV cache as an LRU radix tree turns multi-turn and branching LLM programs into fast prefix hits.
+    minimum_viable_path: false
+  - id: 18
+    level: 4
+    title: 'DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving'
+    authors: Zhong et al.
+    institution: Peking University
+    date: Jan 2024
+    link: https://arxiv.org/abs/2401.09670
+    tldr: Places compute-bound prefill and bandwidth-bound decode on separate GPU pools to eliminate inter-phase interference.
+    why: Defined the disaggregated serving architecture adopted across modern high-throughput inference clusters.
+    prerequisites:
+    - Efficiently Scaling Transformer Inference
+    - PagedAttention (vLLM)
+    key_takeaway: Splitting prefill and decode lets each stage choose its own parallelism strategy to meet strict TTFT and TPOT SLOs.
+    minimum_viable_path: false
+  - id: 19
+    level: 4
+    title: 'FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision'
+    authors: Shah et al.
+    institution: Together AI, Princeton, NVIDIA
+    date: Jul 2024
+    link: https://arxiv.org/abs/2407.08608
+    tldr: Exploits Hopper TMA, asynchronous WGMMA tensor cores, and FP8 incoherent processing to overlap softmax with matrix multiplies.
+    why: Bridges algorithmic attention design and modern GPU hardware primitives, approaching 75-85% of Hopper tensor core peak.
+    prerequisites:
+    - FlashAttention-2
+    - GPU architecture
+    key_takeaway: Asynchronous producer-consumer warpgroups hide exponentiation and memory latency behind tensor-core GEMMs.
+    minimum_viable_path: false
+  - id: 20
+    level: 4
+    title: 'FlashInfer: Efficient and Customizable Attention Engine for LLM Inference Serving'
+    authors: Ye et al.
+    institution: UW, NVIDIA, CMU, Perplexity
+    date: Jan 2025
+    link: https://arxiv.org/abs/2501.01005
+    tldr: Unifies heterogeneous KV-cache layouts as block-sparse formats with JIT-compiled templates and load-balanced scheduling.
+    why: Provides the modular kernel backend shared across vLLM, SGLang, and modern CUDA-graph serving runtimes.
+    prerequisites:
+    - FlashAttention-2
+    - PagedAttention (vLLM)
+    key_takeaway: Abstracting paged, ragged, and tree KV caches under block-sparse memory views yields composable fast serving kernels.
+    minimum_viable_path: false
