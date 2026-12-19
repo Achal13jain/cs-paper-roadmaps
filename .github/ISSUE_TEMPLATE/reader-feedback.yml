@@ -1,7 +1,7 @@
 name: Reader feedback
 description: Share how you found Papers in Order and what would help you most
 title: "[Reader Feedback] "
-labels: ["feedback"]
+labels: ["enhancement"]
 body:
   - type: dropdown
     id: discovery

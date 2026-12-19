@@ -12,7 +12,7 @@ abstract: >-
   Computer Vision, Reinforcement Learning, Distributed Systems, Graph Neural
   Networks, Database Systems, Cryptography, Information Retrieval, Computer
   Architecture, Computational Biology, Programming Languages, and Machine
-  Learning Systems. 291 papers across 12 fields.
+  Learning Systems. 318 papers across 12 fields.
 keywords:
   - reading-list
   - computer-science
@@ -23,5 +23,5 @@ keywords:
 license: CC-BY-4.0
 license-url: "https://creativecommons.org/licenses/by/4.0/"
 repository-code: "https://github.com/Achal13jain/cs-paper-roadmaps"
-url: "https://Achal13jain.github.io/cs-paper-roadmaps"
+url: "https://achal13jain.github.io/cs-paper-roadmaps"
 year: 2026

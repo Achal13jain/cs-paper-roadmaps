@@ -1,7 +1,7 @@
 name: ✏️ Correction
 description: Fix a wrong fact, broken link, or misleading summary
 title: "[Correction] <paper or section>"
-labels: ["correction"]
+labels: ["data-quality"]
 body:
   - type: dropdown
     id: type

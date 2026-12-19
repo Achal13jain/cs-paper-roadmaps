@@ -5,12 +5,13 @@ The site is fully static. GitHub Pages is the default production target; Cloudfl
 ## Generate locally
 
 ```bash
-python -m pip install pyyaml
+python -m pip install pyyaml jsonschema requests
 python scripts/validate_papers.py
 python scripts/generate_html.py
+python scripts/audit_site.py
 ```
 
-Generated files are `index.html`, `roadmaps/*/index.html`, `sitemap.xml`, and `robots.txt`.
+Generated files are `index.html`, `roadmaps/*/index.html`, `search-index.json`, `feed.xml`, `sitemap.xml`, and `robots.txt`.
 
 ## Configuration
 
@@ -34,7 +35,7 @@ python scripts/generate_html.py
 Connect the GitHub repository in Workers & Pages and use:
 
 - Framework preset: None
-- Build command: `pip install pyyaml && python scripts/validate_papers.py && python scripts/generate_html.py`
+- Build command: `pip install pyyaml jsonschema && python scripts/validate_papers.py && python scripts/generate_html.py && python scripts/audit_site.py`
 - Build output directory: `.`
 - Production branch: `main`
 - Environment variable: `SITE_URL=https://your-domain.example`
@@ -44,7 +45,7 @@ Add the custom domain in Cloudflare before requesting indexing. Regenerate commi
 ## Search launch checklist
 
 1. Verify the custom-domain property in Google Search Console.
-2. Submit `/sitemap.xml`.
+2. Submit `sitemap.xml` (no leading slash).
 3. Inspect and request indexing for the homepage and the strongest roadmap pages.
 4. Confirm that canonical URLs resolve to the production domain.
 5. Confirm analytics on direct visits to a standalone roadmap page.

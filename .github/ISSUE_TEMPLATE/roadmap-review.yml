@@ -1,7 +1,7 @@
 name: Review a roadmap
 description: Propose an evidence-backed review of a field's ordering, coverage, or wording
 title: "[Roadmap Review] Field: short summary"
-labels: ["roadmap-review", "needs-review"]
+labels: ["research-review", "needs-review"]
 body:
   - type: dropdown
     id: roadmap

@@ -4,9 +4,9 @@ Thanks for helping improve Papers in Order. Curation is the product here: every 
 
 ## The Golden Rule
 
-Contributors edit only `papers.yml`.
+For paper additions and roadmap content changes, contributors edit only `papers.yml`.
 
-Do not edit `index.html` in paper contribution PRs. The site is regenerated from `papers.yml` after merge, and GitHub Actions deploys the updated page automatically.
+Do not edit generated files (`index.html`, `roadmaps/`, `search-index.json`, `feed.xml`, `sitemap.xml`) in paper contribution PRs. The site is regenerated from `papers.yml` after merge, and GitHub Actions deploys the updated site automatically. Tooling or documentation PRs should edit their relevant source files cleanly.
 
 ## How to Add a Paper
 
@@ -84,11 +84,10 @@ The maintainer reviews proposed changes before merge. Reviewer attribution is ad
 
 ## What Happens After You Open a PR
 
-1. Automated checks validate `papers.yml`.
-2. Automated checks verify paper links are accessible.
-3. A bot comments with a short contribution summary and labels the PR `needs-review`.
-4. A maintainer manually reviews paper quality, ordering, and wording.
-5. Once merged, `index.html` is regenerated and GitHub Pages deploys the site.
+1. `validate-pr.yml` validates `papers.yml` against the schema and rules.
+2. `validate-pr.yml` verifies new or changed paper links are reachable.
+3. A maintainer manually reviews paper quality, ordering, and wording.
+4. Once merged to `main`, `build-site.yml` validates `papers.yml`, regenerates `index.html`, `roadmaps/`, `search-index.json`, `feed.xml`, `sitemap.xml`, and `robots.txt`, runs `audit_site.py`, and deploys to GitHub Pages.
 
 ## Local Development
 
@@ -98,9 +97,10 @@ Install dependencies:
 pip install pyyaml jsonschema requests
 ```
 
-Validate the YAML:
+Validate the YAML and run tests:
 
 ```bash
+python -m unittest discover -s tests -v
 python scripts/validate_papers.py
 ```
 
@@ -108,10 +108,11 @@ Preview the generated site locally:
 
 ```bash
 python scripts/generate_html.py
-open index.html   # or: python -m http.server 8080
+python scripts/audit_site.py
+python -m http.server 8080
 ```
 
-If you run `generate_html.py` while preparing a paper PR, do not include the generated `index.html` diff unless you are maintaining the site pipeline itself.
+If you run `generate_html.py` while preparing a paper PR, do not commit generated site outputs unless you are maintaining the site generator itself.
 
 ## License of Contributions
 

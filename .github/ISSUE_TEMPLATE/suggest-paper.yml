@@ -1,7 +1,7 @@
 name: Suggest a Paper
 description: Suggest a research paper to add to a roadmap
 title: "[Paper Suggestion] "
-labels: ["paper-suggestion"]
+labels: ["enhancement", "data-quality"]
 body:
   - type: input
     id: title

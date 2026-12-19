@@ -29,6 +29,12 @@ Meaningful content and product changes are documented here. Routine generated-fi
 - Introduced the site identity "Papers in Order" while retaining the `cs-paper-roadmaps` repository slug.
 - Reframed the collection as a durable learning resource rather than an exhaustive frontier feed.
 
+### Fixed
+
+- Clickable integer prerequisite links (`#paper-<id>`) in `scripts/generate_html.py` and linked earlier paper prerequisites in `llm-transformers`.
+- Bounded streaming HTTP link checking (`stream=True`) and `ChunkedEncodingError` handling in `scripts/check_links.py`.
+- Aligned `README.md`, `CONTRIBUTING.md`, `CITATION.cff`, `docs/DEPLOYMENT.md`, `scripts/README.md`, `ROADMAP.md`, `.github/PULL_REQUEST_TEMPLATE.md`, issue template labels, `.gitignore`, and `audit_site.py` accessibility assertions, and removed unused font assets.
+
 ## 0.1.0 - 2026-06-06
 
 - Added `papers.yml` as the source of truth.
