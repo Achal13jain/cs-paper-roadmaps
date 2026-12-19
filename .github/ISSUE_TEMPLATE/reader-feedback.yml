@@ -1,0 +1,32 @@
+name: Reader feedback
+description: Share how you found Papers in Order and what would help you most
+title: "[Reader Feedback] "
+labels: ["feedback"]
+body:
+  - type: dropdown
+    id: discovery
+    attributes:
+      label: How did you first discover Papers in Order?
+      options:
+        - Course, syllabus, or professor
+        - Friend or study group (WhatsApp, Telegram, Discord)
+        - Search engine (Google, Bing, DuckDuckGo)
+        - GitHub
+        - Hacker News, Reddit, or X
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: roadmap
+    attributes:
+      label: Which roadmap were you using (if any)?
+      placeholder: "e.g. LLMs & Transformers, Machine Learning Systems"
+
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What worked well or what would make it more helpful?
+      placeholder: "Any missing topics, unclear prerequisites, or workflow improvements..."
+    validations:
+      required: true

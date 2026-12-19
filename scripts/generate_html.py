@@ -13,9 +13,11 @@ import json
 import os
 import sys
 from calendar import month_name
-from datetime import date
+from datetime import date, datetime, timezone
+from email.utils import format_datetime
 from pathlib import Path
 from urllib.parse import urlencode
+from xml.sax.saxutils import escape as xml_escape
 
 import yaml
 
@@ -131,6 +133,21 @@ ROADMAP_CATEGORIES = {
     "computational-biology": "theory",
 }
 
+RELATED_ROADMAPS = {
+    "llm-transformers": ["ml-systems", "reinforcement-learning", "information-retrieval"],
+    "computer-vision": ["llm-transformers", "ml-systems", "graph-neural-networks"],
+    "reinforcement-learning": ["llm-transformers", "ml-systems", "computer-vision"],
+    "ml-systems": ["llm-transformers", "distributed-systems", "computer-architecture"],
+    "graph-neural-networks": ["computational-biology", "computer-vision", "information-retrieval"],
+    "distributed-systems": ["database-systems", "ml-systems", "computer-architecture"],
+    "database-systems": ["distributed-systems", "information-retrieval", "programming-languages"],
+    "cryptography": ["distributed-systems", "programming-languages", "database-systems"],
+    "information-retrieval": ["llm-transformers", "database-systems", "graph-neural-networks"],
+    "computer-architecture": ["ml-systems", "distributed-systems", "programming-languages"],
+    "computational-biology": ["graph-neural-networks", "computer-vision", "llm-transformers"],
+    "programming-languages": ["cryptography", "computer-architecture", "database-systems"],
+}
+
 
 def home_page(roadmaps: list[dict], paper_count: int) -> str:
     cat_counts = {"ai": 0, "systems": 0, "theory": 0}
@@ -173,12 +190,16 @@ def home_page(roadmaps: list[dict], paper_count: int) -> str:
         analytics = f"""<script async src="https://www.googletagmanager.com/gtag/js?id={e(GA_MEASUREMENT_ID)}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){{window.dataLayer.push(arguments)}}
 gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true}});</script>"""
+    feedback_issue_url = issue_url(
+        "reader-feedback.yml",
+        "[Reader Feedback] How I found Papers in Order",
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{BRAND_NAME} | Computer Science Papers in Reading Order</title>
 <meta name="description" content="Choose from {len(roadmaps)} curated computer science roadmaps containing {paper_count} papers, ordered to build understanding step by step.">
-<link rel="canonical" href="{SITE_URL}/"><link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="{SITE_URL}/"><link rel="alternate" type="application/rss+xml" title="{BRAND_NAME} Changelog" href="{SITE_URL}/feed.xml"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="{BRAND_NAME}"><meta property="og:title" content="{BRAND_NAME}: computer science research, sequenced"><meta property="og:description" content="{len(roadmaps)} focused reading roadmaps. Choose a field, then read its papers in conceptual order."><meta property="og:url" content="{SITE_URL}/"><meta property="og:image" content="{SITE_URL}/s.png"><meta property="og:image:width" content="1280"><meta property="og:image:height" content="640"><meta property="og:image:alt" content="{BRAND_NAME} computer science paper roadmaps"><meta name="twitter:card" content="summary_large_image">
 {analytics}<style>{HOME_CSS}</style><script type="application/ld+json">{json_ld}</script></head>
 <body><a class="skip" href="#main">Skip to main content</a>
@@ -186,8 +207,8 @@ gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true
 <main id="main"><section class="hero"><div class="wrap"><div class="hero-grid"><div class="hero-content"><p class="eyebrow-pill"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m10 2.5 1.8 4.4 4.7.4-3.6 3.1 1.1 4.6-4-2.5-4 2.5 1.1-4.6-3.6-3.1 4.7-.4L10 2.5Z"/></svg>Curated for learning, not collecting</p><h1>Find the next paper that makes the <span>field click.</span></h1><p class="hero-copy">Start from one clear catalog, choose a field, and continue on a dedicated roadmap page. Every list is bounded, ordered by prerequisite, and changes require human review.</p><div class="actions"><a class="button primary" href="#roadmaps"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 5.2c2.4 0 4.5.6 6.5 2v9.3c-2-1.4-4.1-2-6.5-2V5.2Zm13 0c-2.4 0-4.5.6-6.5 2v9.3c2-1.4 4.1-2 6.5-2V5.2Z"/></svg>Browse all roadmaps {ARROW_ICON}</a><a class="button secondary" href="{REPO_URL}/blob/main/EDITORIAL_POLICY.md"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h14l-5.2 6.2v4.3l-3.6 1.5v-5.8L3 5Z"/></svg>How papers are chosen</a></div><div class="hero-signals"><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2.5 16.5 5v4.5c0 4-2.7 6.5-6.5 8-3.8-1.5-6.5-4-6.5-8V5L10 2.5Z"/><path d="m7.2 10 2 2 3.8-3.8"/></svg>Human reviewed</span><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="8" rx="2"/><path d="M7 9V6.5a3 3 0 0 1 6 0V9"/></svg>Transparent curation</span><span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7.5" cy="7.5" r="2.5"/><path d="M3 16c.5-2.6 2.3-4 4.5-4s4 1.4 4.5 4M14 6.5a2 2 0 1 1 0 4M13.5 12.2c1.8.4 3.1 1.6 3.5 3.8"/></svg>Community driven</span></div></div><aside class="path-preview" aria-label="Example of a sequenced reading path"><div class="preview-head"><span class="preview-title">A roadmap, not a reading dump</span><span class="preview-badge">Concept first</span></div><div class="path-list"><div class="path-item"><span class="path-num">01</span><span class="path-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 5.2c2.4 0 4.5.6 6.5 2v9.3c-2-1.4-4.1-2-6.5-2V5.2Zm13 0c-2.4 0-4.5.6-6.5 2v9.3c2-1.4 4.1-2 6.5-2V5.2Z"/></svg></span><span class="path-copy"><b>Foundation</b><span>Learn the vocabulary and core problem</span></span><svg class="path-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></div><div class="path-item"><span class="path-num">02</span><span class="path-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="m10 3 1.7 4.6L16.3 9.3l-4.6 1.7L10 15.6l-1.7-4.6L3.7 9.3l4.6-1.7L10 3Z"/></svg></span><span class="path-copy"><b>Breakthrough</b><span>See the ideas that changed the field</span></span><svg class="path-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></div><div class="path-item"><span class="path-num">03</span><span class="path-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M10 2.5 16.5 6.2v7.6L10 17.5l-6.5-3.7V6.2L10 2.5Zm0 7.5 6.5-3.8M10 10v7.5M10 10 3.5 6.2"/></svg></span><span class="path-copy"><b>Modern practice</b><span>Connect the concept to today's systems</span></span><svg class="path-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 4 4 4-4 4"/></svg></div></div><div class="preview-foot"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M10 2.5 16.5 5v4.5c0 4-2.7 6.5-6.5 8-3.8-1.5-6.5-4-6.5-8V5L10 2.5Z"/><path d="m7 10 2 2 4-4"/></svg><span>Each addition requires human editorial review</span></div></aside></div><div class="stats"><a class="stat" href="#roadmaps"><div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 6c3 0 5.5.8 8 2.4V19c-2.5-1.6-5-2.4-8-2.4V6Zm16 0c-3 0-5.5.8-8 2.4V19c2.5-1.6 5-2.4 8-2.4V6Z"/></svg></div><div class="stat-copy"><b>{len(roadmaps)}</b><span>standalone roadmaps</span><small>Across ML, systems, theory &amp; bio</small></div></a><a class="stat" href="#roadmaps"><div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M7 3h7l5 5v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></div><div class="stat-copy"><b>{paper_count}</b><span>curated papers</span><small>Carefully selected &amp; ordered</small></div></a><a class="stat" href="#how-it-works"><div class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4ZM8 6H5v2a3 3 0 0 0 3 3M16 6h3v2a3 3 0 0 1-3 3M12 13v4M8 20h8"/></svg></div><div class="stat-copy"><b>1</b><span>MVRP (focused path) per field</span><small>Concise path to core understanding</small></div></a></div></div></section>
 <section class="section" id="roadmaps"><div class="wrap"><div class="section-head"><div><p class="eyebrow">Roadmap catalog</p><h2>Choose a field</h2></div><p>Each card opens a separate page with ordered levels, TL;DRs, prerequisites, saved reading progress, and a Minimum Viable Reading Path (MVRP): the shortest set of papers that captures the field's core mental model.</p></div><div class="global-search" role="search" aria-label="Search all curated papers"><div class="search-bar"><svg class="search-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.8"/><path d="m13.2 13.2 4.3 4.3"/></svg><input id="global-paper-search" class="search-input" type="search" placeholder="Search all {paper_count} papers by title, author, field, or topic (e.g. FlashAttention, Raft, LoRA)..." aria-label="Search all curated papers" autocomplete="off"></div><p id="search-meta" class="search-meta" aria-live="polite"></p><div id="search-results" class="search-results" hidden></div></div><div class="catalog-filters" role="group" aria-label="Filter roadmaps by area"><button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All ({len(roadmaps)})</button><button class="filter-pill" type="button" data-filter="ai" aria-pressed="false">AI &amp; ML ({cat_counts['ai']})</button><button class="filter-pill" type="button" data-filter="systems" aria-pressed="false">Systems ({cat_counts['systems']})</button><button class="filter-pill" type="button" data-filter="theory" aria-pressed="false">Theory, PL &amp; Bio ({cat_counts['theory']})</button></div><div class="roadmap-grid">{''.join(cards)}</div></div></section>
 <section class="section how" id="how-it-works"><div class="wrap"><p class="eyebrow">A calmer way into research</p><h2>From orientation to understanding</h2><div class="steps"><div class="step"><div class="step-head"><span class="step-num">01</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 4h6v5H3V4Zm8 0h6v5h-6V4ZM3 11h6v5H3v-5Zm8 0h6v5h-6v-5Z"/></svg></span></div><h3>Pick one field</h3><p>Use the catalog to compare scope, total papers, and each field's Minimum Viable Reading Path (MVRP).</p></div><div class="step"><div class="step-head"><span class="step-num">02</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15h4v-4h4V7h4"/></svg></span></div><h3>Start at your level</h3><p>Roadmap levels are field-specific. Begin where the prerequisites already feel familiar.</p></div><div class="step"><div class="step-head"><span class="step-num">03</span><span class="step-icon" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 5.2c2.4 0 4.5.6 6.5 2v9.3c-2-1.4-4.1-2-6.5-2V5.2Zm13 0c-2.4 0-4.5.6-6.5 2v9.3c2-1.4 4.1-2 6.5-2V5.2Z"/></svg></span></div><h3>Read with context</h3><p>Open each paper with a concise explanation of what it adds and what should come first.</p></div></div></div></section>
-<section class="section"><div class="wrap"><div class="trust"><div><p class="eyebrow">Trust the path</p><h2>Curation quality is the product.</h2><p>This is not an exhaustive bibliography or a live feed. Additions should close a real conceptual gap, use open primary sources, and receive human editorial review.</p></div><div class="trust-links"><a href="{REPO_URL}/blob/main/EDITORIAL_POLICY.md"><span>Read the editorial policy</span>{ARROW_ICON}</a><a href="{REPO_URL}/blob/main/CONTRIBUTING.md"><span>Improve a roadmap</span>{ARROW_ICON}</a><a href="{REPO_URL}/issues"><span>Report a stale or incorrect link</span>{ARROW_ICON}</a></div></div></div></section></main>
-<footer class="site-foot"><div class="wrap"><div class="footer-shell"><div class="footer-intro"><span class="foot-brand">{product_mark()}<span>{BRAND_NAME}</span></span><p>Curated computer science papers in a sequence that builds understanding.</p></div><nav class="footer-col" aria-label="Explore"><b>Explore</b><a href="#roadmaps"><span>All roadmaps</span>{ARROW_ICON}</a><a href="#how-it-works"><span>How it works</span>{ARROW_ICON}</a></nav><nav class="footer-col" aria-label="Project"><b>Project</b><a href="{REPO_URL}"><span>GitHub</span>{ARROW_ICON}</a><a href="{REPO_URL}/blob/main/CONTRIBUTING.md"><span>Contribute</span>{ARROW_ICON}</a><a href="{REPO_URL}/blob/main/EDITORIAL_POLICY.md"><span>Editorial policy</span>{ARROW_ICON}</a></nav></div><div class="footer-bottom"><span>Content licensed CC BY 4.0</span><span class="footer-status"><span class="status-dot" aria-hidden="true"></span>Static, fast, and account-free</span></div></div></footer><script>document.querySelectorAll('.roadmap-card').forEach(a=>a.addEventListener('click',()=>{{if(typeof window.gtag==='function')window.gtag('event','roadmap_select',{{roadmap_id:a.dataset.roadmapId}});}}));const catBtns=[...document.querySelectorAll('.filter-pill')];const rmCards=[...document.querySelectorAll('.roadmap-card')];catBtns.forEach(b=>b.addEventListener('click',()=>{{const f=b.dataset.filter;catBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rmCards.forEach(c=>c.classList.toggle('is-hidden',f!=='all'&&c.dataset.cat!==f));}}));const sIn=document.getElementById('global-paper-search');const sMeta=document.getElementById('search-meta');const sRes=document.getElementById('search-results');let sIdxPromise=null;let sTimer=null;function loadIndex(){{if(!sIdxPromise)sIdxPromise=fetch('search-index.json').then(r=>{{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}});return sIdxPromise;}}function renderHits(list,q){{sRes.replaceChildren();if(!list.length){{sRes.hidden=true;sMeta.textContent='No papers matched "'+q+'". Try a shorter keyword, author surname, or field name.';return;}}const shown=list.slice(0,12);sMeta.textContent=list.length>12?'Showing top 12 of '+list.length+' matches for "'+q+'"':list.length+(list.length===1?' paper matched "':' papers matched "')+q+'"';const frag=document.createDocumentFragment();shown.forEach(p=>{{const a=document.createElement('a');a.className='search-hit';a.href='roadmaps/'+p.r+'/#paper-'+p.id;a.addEventListener('click',()=>{{if(typeof window.gtag==='function')window.gtag('event','global_search_select',{{roadmap_id:p.r,paper_id:p.id,search_term:q}});}});const top=document.createElement('span');top.className='search-hit-top';const pill=document.createElement('span');pill.className='search-pill';pill.textContent=p.rt;const lvl=document.createElement('span');lvl.className='search-lvl';lvl.textContent='Level '+p.l+' · #'+String(p.seq).padStart(2,'0')+' · '+p.y;top.append(pill,lvl);if(p.m){{const mv=document.createElement('span');mv.className='search-mvrp';mv.textContent='MVRP';top.append(mv);}}const tt=document.createElement('span');tt.className='search-hit-title';tt.textContent=p.t;const au=document.createElement('span');au.className='search-hit-authors';au.textContent=p.a;const td=document.createElement('span');td.className='search-hit-tldr';td.textContent=p.tldr;a.append(top,tt,au,td);frag.append(a);}});sRes.append(frag);sRes.hidden=false;}}async function runSearch(){{const q=sIn.value.trim();if(!q){{sMeta.textContent='';sRes.hidden=true;sRes.replaceChildren();return;}}if(q.length<2){{sMeta.textContent='Type at least 2 characters to search across all papers.';sRes.hidden=true;return;}}try{{const data=await loadIndex();if(sIn.value.trim()!==q)return;const ql=q.toLowerCase();const scored=[];for(const p of data){{const tl=p.t.toLowerCase();const al=p.a.toLowerCase();const rtl=p.rt.toLowerCase();const tdl=p.tldr.toLowerCase();let score=0;if(tl.includes(ql))score+=tl.startsWith(ql)?40:25;if(al.includes(ql))score+=15;if(rtl.includes(ql))score+=10;if(tdl.includes(ql))score+=5;if(score>0)scored.push([score,p]);}}scored.sort((x,y)=>y[0]-x[0]||x[1].l-y[1].l||x[1].seq-y[1].seq);renderHits(scored.map(x=>x[1]),q);clearTimeout(sTimer);sTimer=setTimeout(()=>{{if(typeof window.gtag==='function')window.gtag('event','search',{{search_term:q}});}},600);}}catch(err){{sRes.hidden=true;sMeta.textContent='Search index could not be loaded (serve the site over HTTP to test locally).';}}}}sIn.addEventListener('focus',()=>{{loadIndex().catch(()=>{{}});}},{{once:true}});sIn.addEventListener('input',runSearch);</script></body></html>"""
+<section class="section"><div class="wrap"><div class="trust"><div><p class="eyebrow">Trust the path</p><h2>Curation quality is the product.</h2><p>This is not an exhaustive bibliography or a live feed. Additions should close a real conceptual gap, use open primary sources, and receive human editorial review.</p></div><div class="trust-links"><a href="{REPO_URL}/blob/main/EDITORIAL_POLICY.md"><span>Read the editorial policy</span>{ARROW_ICON}</a><a href="{REPO_URL}/blob/main/CONTRIBUTING.md"><span>Improve a roadmap</span>{ARROW_ICON}</a><a href="{REPO_URL}/issues"><span>Report a stale or incorrect link</span>{ARROW_ICON}</a><a href="{e(feedback_issue_url)}"><span>How did you find this site?</span>{ARROW_ICON}</a></div></div></div></section></main>
+<footer class="site-foot"><div class="wrap"><div class="footer-shell"><div class="footer-intro"><span class="foot-brand">{product_mark()}<span>{BRAND_NAME}</span></span><p>Curated computer science papers in a sequence that builds understanding.</p></div><nav class="footer-col" aria-label="Explore"><b>Explore</b><a href="#roadmaps"><span>All roadmaps</span>{ARROW_ICON}</a><a href="#how-it-works"><span>How it works</span>{ARROW_ICON}</a><a href="feed.xml"><span>What's new (RSS)</span>{ARROW_ICON}</a></nav><nav class="footer-col" aria-label="Project"><b>Project</b><a href="{REPO_URL}"><span>Star on GitHub</span>{ARROW_ICON}</a><a href="{REPO_URL}/blob/main/CONTRIBUTING.md"><span>Contribute</span>{ARROW_ICON}</a><a href="{REPO_URL}/blob/main/EDITORIAL_POLICY.md"><span>Editorial policy</span>{ARROW_ICON}</a></nav></div><div class="footer-bottom"><span>Content licensed CC BY 4.0</span><span class="footer-status"><span class="status-dot" aria-hidden="true"></span>Static, fast, and account-free</span></div></div></footer><script>document.querySelectorAll('.roadmap-card').forEach(a=>a.addEventListener('click',()=>{{if(typeof window.gtag==='function')window.gtag('event','roadmap_select',{{roadmap_id:a.dataset.roadmapId}});}}));const catBtns=[...document.querySelectorAll('.filter-pill')];const rmCards=[...document.querySelectorAll('.roadmap-card')];catBtns.forEach(b=>b.addEventListener('click',()=>{{const f=b.dataset.filter;catBtns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));rmCards.forEach(c=>c.classList.toggle('is-hidden',f!=='all'&&c.dataset.cat!==f));}}));const sIn=document.getElementById('global-paper-search');const sMeta=document.getElementById('search-meta');const sRes=document.getElementById('search-results');let sIdxPromise=null;let sTimer=null;function loadIndex(){{if(!sIdxPromise)sIdxPromise=fetch('search-index.json').then(r=>{{if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}});return sIdxPromise;}}function renderHits(list,q){{sRes.replaceChildren();if(!list.length){{sRes.hidden=true;sMeta.textContent='No papers matched "'+q+'". Try a shorter keyword, author surname, or field name.';return;}}const shown=list.slice(0,12);sMeta.textContent=list.length>12?'Showing top 12 of '+list.length+' matches for "'+q+'"':list.length+(list.length===1?' paper matched "':' papers matched "')+q+'"';const frag=document.createDocumentFragment();shown.forEach(p=>{{const a=document.createElement('a');a.className='search-hit';a.href='roadmaps/'+p.r+'/#paper-'+p.id;a.addEventListener('click',()=>{{if(typeof window.gtag==='function')window.gtag('event','global_search_select',{{roadmap_id:p.r,paper_id:p.id,search_term:q}});}});const top=document.createElement('span');top.className='search-hit-top';const pill=document.createElement('span');pill.className='search-pill';pill.textContent=p.rt;const lvl=document.createElement('span');lvl.className='search-lvl';lvl.textContent='Level '+p.l+' · #'+String(p.seq).padStart(2,'0')+' · '+p.y;top.append(pill,lvl);if(p.m){{const mv=document.createElement('span');mv.className='search-mvrp';mv.textContent='MVRP';top.append(mv);}}const tt=document.createElement('span');tt.className='search-hit-title';tt.textContent=p.t;const au=document.createElement('span');au.className='search-hit-authors';au.textContent=p.a;const td=document.createElement('span');td.className='search-hit-tldr';td.textContent=p.tldr;a.append(top,tt,au,td);frag.append(a);}});sRes.append(frag);sRes.hidden=false;}}async function runSearch(){{const q=sIn.value.trim();if(!q){{sMeta.textContent='';sRes.hidden=true;sRes.replaceChildren();return;}}if(q.length<2){{sMeta.textContent='Type at least 2 characters to search across all papers.';sRes.hidden=true;return;}}try{{const data=await loadIndex();if(sIn.value.trim()!==q)return;const ql=q.toLowerCase();const scored=[];for(const p of data){{const tl=p.t.toLowerCase();const al=p.a.toLowerCase();const rtl=p.rt.toLowerCase();const tdl=p.tldr.toLowerCase();let score=0;if(tl.includes(ql))score+=tl.startsWith(ql)?40:25;if(al.includes(ql))score+=15;if(rtl.includes(ql))score+=10;if(tdl.includes(ql))score+=5;if(score>0)scored.push([score,p]);}}scored.sort((x,y)=>y[0]-x[0]||x[1].l-y[1].l||x[1].seq-y[1].seq);renderHits(scored.map(x=>x[1]),q);clearTimeout(sTimer);sTimer=setTimeout(()=>{{if(typeof window.gtag==='function')window.gtag('event','search',{{search_term:q}});}},600);}}catch(err){{sRes.hidden=true;sMeta.textContent='Search index could not be loaded (serve the site over HTTP to test locally).';}}}}sIn.addEventListener('focus',()=>{{loadIndex().catch(()=>{{}});}},{{once:true}});sIn.addEventListener('input',runSearch);</script></body></html>"""
 
 
 # ----------------------------------------------------------------------------
@@ -249,6 +270,19 @@ h1{font-size:clamp(32px,5vw,43px);font-weight:780;line-height:1.12;letter-spacin
 .progress-box progress{grid-column:1/-1;width:100%;height:9px;accent-color:var(--primary)}
 .reset-progress{border:0;background:none;color:var(--primary);font:650 13px var(--font);cursor:pointer;padding:4px}
 .reset-progress:hover{text-decoration:underline}
+.starter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 0;padding:12px 16px;background:var(--surface);border:1px solid var(--line-soft);border-radius:12px}
+.starter-label{font-size:12.5px;font-weight:700;color:var(--ink-soft);margin-right:4px}
+.starter-pill{display:inline-flex;align-items:center;padding:5px 11px;border:1px solid var(--line-soft);border-radius:99px;background:var(--bg);color:var(--ink);font-size:12.5px;font-weight:620;text-decoration:none;transition:background .16s,border-color .16s,color .16s}
+.starter-pill:hover,.starter-pill:focus-visible{background:var(--primary-soft);border-color:var(--primary);color:var(--primary)}
+.level-block,.mvrp-box{scroll-margin-top:86px}
+.related-section{margin:40px 0 0}
+.related-section h2{margin:0 0 12px;font-size:19px;font-weight:750;letter-spacing:-.02em}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.related-card{display:flex;flex-direction:column;padding:15px 16px;border:1px solid var(--line-soft);border-radius:12px;background:var(--surface);text-decoration:none;color:var(--ink);transition:transform .16s,border-color .16s,box-shadow .16s}
+.related-card:hover,.related-card:focus-visible{transform:translateY(-2px);border-color:var(--primary);box-shadow:0 10px 22px rgba(19,60,35,.06)}
+.related-card b{font-size:14.5px;color:var(--primary)}
+.related-card span{margin-top:4px;font-size:12.5px;color:var(--ink-soft);line-height:1.45}
+.related-meta{margin-top:auto;padding-top:8px;font-size:11.5px;font-weight:650;color:var(--ink-soft)}
 .toolbar{position:sticky;top:68px;z-index:5;background:var(--bg);padding:12px 0;margin-top:26px;
   border-bottom:1px solid var(--line-soft)}
 .toolbar input{width:100%;padding:10px 14px;font:inherit;font-size:15px;color:var(--ink);
@@ -301,6 +335,7 @@ mark{background:var(--primary-soft);color:inherit}
   .paper summary{flex-wrap:wrap}
   .meta-btn{margin-left:0}
   .review-panel{grid-template-columns:1fr}.review-provenance,.feedback-card{padding:19px}.review-facts div{grid-template-columns:1fr;gap:2px}
+  .related-grid{grid-template-columns:1fr}
   .pager{flex-direction:column}
   .pager a{max-width:100%}
   .roadmap-footer{align-items:flex-start;flex-direction:column}
@@ -354,6 +389,10 @@ document.getElementById('reset-progress').addEventListener('click',()=>{
   try{localStorage.removeItem(storageKey)}catch(_err){}
   renderProgress();track('reading_progress_reset');
 });
+document.querySelectorAll('.starter-pill').forEach(a=>a.addEventListener('click',()=>
+  track('starter_select',{starter_track:a.dataset.starter})));
+document.querySelectorAll('.related-card').forEach(a=>a.addEventListener('click',()=>
+  track('related_roadmap_click',{target_roadmap:a.dataset.targetRoadmap})));
 document.querySelectorAll('.p-link').forEach(a=>a.addEventListener('click',()=>
   track('paper_open',{paper_id:a.dataset.paperId,paper_title:a.dataset.paperTitle})));
 cards.forEach(d=>d.addEventListener('toggle',()=>{
@@ -423,7 +462,13 @@ def paper_card(p: dict, roadmap_title: str, seq: int) -> str:
 </details>"""
 
 
-def roadmap_page(r: dict, prev_r: dict, next_r: dict, roadmap_count: int) -> str:
+def roadmap_page(
+    r: dict,
+    prev_r: dict,
+    next_r: dict,
+    roadmap_count: int,
+    roadmaps_by_id: dict[str, dict] | None = None,
+) -> str:
     papers = sorted(r["papers"], key=lambda p: (p["level"], p["id"]))
     seq_by_id = {p["id"]: idx for idx, p in enumerate(papers, start=1)}
     levels = {l["n"]: l for l in r.get("levels", [])}
@@ -458,7 +503,7 @@ def roadmap_page(r: dict, prev_r: dict, next_r: dict, roadmap_count: int) -> str
             f'<li><a href="#paper-{p["id"]}">{e(p["title"])}</a></li>' for p in mvrp
         )
         mvrp_html = f"""
-<h2 class="section-title">Minimum viable reading path (MVRP)</h2>
+<h2 class="section-title" id="mvrp">Minimum viable reading path (MVRP)</h2>
 <div class="mvrp-box">
   <p style="margin:0;color:var(--ink-soft);font-size:14.5px">
     The {len(mvrp)} papers that give you most of the field's mental model, in reading order.</p>
@@ -501,6 +546,58 @@ def roadmap_page(r: dict, prev_r: dict, next_r: dict, roadmap_count: int) -> str
         f"[Correction] {r['title']} roadmap: ",
         paper=f"Roadmap-level issue ({r['title']})",
     )
+    reader_feedback_url = issue_url(
+        "reader-feedback.yml",
+        f"[Reader Feedback] {r['title']}",
+        roadmap=r["title"],
+    )
+
+    sorted_levels = sorted(by_level)
+    starter_links = [
+        f'<a class="starter-pill" href="#level-{sorted_levels[0]}" data-starter="beginner">New to the field (Level {sorted_levels[0]})</a>'
+    ]
+    mid_lv = sorted_levels[len(sorted_levels) // 2]
+    if mid_lv != sorted_levels[0]:
+        starter_links.append(
+            f'<a class="starter-pill" href="#level-{mid_lv}" data-starter="intermediate">Know fundamentals (Level {mid_lv})</a>'
+        )
+    top_lv = sorted_levels[-1]
+    if top_lv not in (sorted_levels[0], mid_lv):
+        starter_links.append(
+            f'<a class="starter-pill" href="#level-{top_lv}" data-starter="practitioner">Frontier / practice (Level {top_lv})</a>'
+        )
+    if mvrp:
+        starter_links.append(
+            f'<a class="starter-pill" href="#mvrp" data-starter="mvrp">Focused MVRP ({len(mvrp)} papers)</a>'
+        )
+    starter_html = (
+        '<div class="starter-bar" role="navigation" aria-label="Recommended starting points">'
+        '<span class="starter-label">Where to start:</span>'
+        + "".join(starter_links)
+        + "</div>"
+    )
+
+    related_html = ""
+    if roadmaps_by_id:
+        rel_cards = []
+        for rel_id in RELATED_ROADMAPS.get(r["id"], []):
+            rel = roadmaps_by_id.get(rel_id)
+            if not rel:
+                continue
+            rel_cards.append(
+                f'<a class="related-card" href="../{e(rel["id"])}/" data-target-roadmap="{e(rel["id"])}">'
+                f'<b>{e(rel["title"])}</b>'
+                f'<span>{e(rel.get("description", ""))}</span>'
+                f'<div class="related-meta">{len(rel.get("papers", []))} papers · {len(rel.get("levels", []))} levels</div>'
+                "</a>"
+            )
+        if rel_cards:
+            related_html = (
+                '<section class="related-section" aria-labelledby="related-heading">'
+                '<h2 id="related-heading">Related roadmaps</h2>'
+                f'<div class="related-grid">{"".join(rel_cards)}</div>'
+                "</section>"
+            )
 
     def pager_link(rm, direction):
         if not rm:
@@ -622,6 +719,7 @@ gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true
     <button class="reset-progress" id="reset-progress" type="button">Reset</button>
     <progress id="progress-bar" max="{len(papers)}" value="0" aria-label="Reading progress"></progress>
   </div>
+  {starter_html}
   {mvrp_html}
   <div class="papers-wrap">
     <div class="toolbar">
@@ -649,9 +747,11 @@ gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true
         <a href="{e(missing_paper_url)}"><span><b>Missing an important paper?</b><small>Suggest evidence for the gap.</small></span>{ARROW_ICON}</a>
         <a href="{e(ordering_url)}"><span><b>Disagree with this ordering?</b><small>Propose a better conceptual sequence.</small></span>{ARROW_ICON}</a>
         <a href="{e(correction_url)}"><span><b>Report a problem</b><small>Flag a broken link or inaccurate claim.</small></span>{ARROW_ICON}</a>
+        <a href="{e(reader_feedback_url)}"><span><b>How did you find this roadmap?</b><small>Tell us how you discovered it or what to improve.</small></span>{ARROW_ICON}</a>
       </nav>
     </div>
   </section>
+  {related_html}
   <nav class="pager">
     {pager_link(prev_r, '← Previous roadmap')}
     {pager_link(next_r, 'Next roadmap →')}
@@ -663,6 +763,8 @@ gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true
     <nav class="roadmap-foot-links" aria-label="Footer">
       <a href="../../">Home</a>
       <a href="../../#roadmaps">All roadmaps</a>
+      <a href="../../feed.xml">RSS</a>
+      <a href="{REPO_URL}">Star on GitHub</a>
       <a class="foot-cta" href="{REPO_URL}/blob/main/CONTRIBUTING.md">Suggest a paper</a>
     </nav>
   </div>
@@ -675,13 +777,15 @@ gtag('js',new Date());gtag('config','{e(GA_MEASUREMENT_ID)}',{{anonymize_ip:true
 def write_roadmap_pages(roadmaps: list[dict]) -> None:
     out_root = ROOT / "roadmaps"
     out_root.mkdir(exist_ok=True)
+    roadmaps_by_id = {rm["id"]: rm for rm in roadmaps}
     for i, r in enumerate(roadmaps):
         prev_r = roadmaps[i - 1] if i > 0 else None
         next_r = roadmaps[i + 1] if i < len(roadmaps) - 1 else None
         page_dir = out_root / r["id"]
         page_dir.mkdir(exist_ok=True)
         (page_dir / "index.html").write_text(
-            roadmap_page(r, prev_r, next_r, len(roadmaps)), encoding="utf-8"
+            roadmap_page(r, prev_r, next_r, len(roadmaps), roadmaps_by_id),
+            encoding="utf-8",
         )
 
 
@@ -725,6 +829,68 @@ def write_search_index(roadmaps: list[dict]) -> None:
     )
 
 
+def write_rss_feed(roadmaps: list[dict]) -> None:
+    """Write an RSS 2.0 feed from CHANGELOG.md sections and recent roadmap reviews."""
+    changelog = ROOT / "CHANGELOG.md"
+    sections: list[tuple[str, str, list[str]]] = []
+    if changelog.exists():
+        heading = ""
+        bullets: list[str] = []
+        for raw_line in changelog.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if line.startswith("## "):
+                if heading and bullets:
+                    sections.append((heading, "changelog", bullets))
+                heading = line[3:].strip()
+                bullets = []
+            elif line.startswith("- ") and heading:
+                bullets.append(line[2:].strip())
+        if heading and bullets:
+            sections.append((heading, "changelog", bullets))
+
+    latest_date = max(
+        (date.fromisoformat(r["last_reviewed"]) for r in roadmaps if r.get("last_reviewed")),
+        default=date.today(),
+    )
+    pub_dt = format_datetime(datetime(latest_date.year, latest_date.month, latest_date.day, tzinfo=timezone.utc))
+
+    items_xml = []
+    for idx, (sec_title, _, lines) in enumerate(sections):
+        sec_dt = pub_dt
+        if " - " in sec_title:
+            maybe_date = sec_title.split(" - ", 1)[1].strip()
+            try:
+                parsed = date.fromisoformat(maybe_date)
+                sec_dt = format_datetime(datetime(parsed.year, parsed.month, parsed.day, tzinfo=timezone.utc))
+            except ValueError:
+                pass
+        summary_html = "".join(f"<li>{e(item)}</li>" for item in lines)
+        item_url = f"{REPO_URL}/blob/main/CHANGELOG.md"
+        items_xml.append(
+            "  <item>\n"
+            f"    <title>{xml_escape(f'{BRAND_NAME}: {sec_title}')}</title>\n"
+            f"    <link>{xml_escape(item_url)}</link>\n"
+            f"    <guid isPermaLink=\"false\">{xml_escape(f'{SITE_URL}/changelog/{idx}-{sec_title}')}</guid>\n"
+            f"    <pubDate>{sec_dt}</pubDate>\n"
+            f"    <description>{xml_escape(f'<ul>{summary_html}</ul>')}</description>\n"
+            "  </item>"
+        )
+
+    rss_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n'
+        "<channel>\n"
+        f"  <title>{xml_escape(BRAND_NAME)} Updates</title>\n"
+        f"  <link>{SITE_URL}/</link>\n"
+        f"  <description>Changelog and roadmap updates for {xml_escape(BRAND_NAME)}.</description>\n"
+        f'  <atom:link href="{SITE_URL}/feed.xml" rel="self" type="application/rss+xml"/>\n'
+        f"  <lastBuildDate>{pub_dt}</lastBuildDate>\n"
+        + "\n".join(items_xml)
+        + "\n</channel>\n</rss>\n"
+    )
+    (ROOT / "feed.xml").write_text(rss_xml, encoding="utf-8")
+
+
 def main() -> int:
     roadmaps, roadmap_count, paper_count = load_data()
     INDEX_FILE.write_text(home_page(roadmaps, paper_count), encoding="utf-8")
@@ -732,10 +898,11 @@ def main() -> int:
     write_roadmap_pages(roadmaps)
     write_sitemap(roadmaps)
     write_search_index(roadmaps)
+    write_rss_feed(roadmaps)
 
     print(
         f"✅ Site regenerated: {roadmap_count} roadmaps, {paper_count} papers, "
-        f"{roadmap_count} roadmap pages, search-index.json, sitemap.xml, robots.txt."
+        f"{roadmap_count} roadmap pages, search-index.json, feed.xml, sitemap.xml, robots.txt."
     )
     return 0
 

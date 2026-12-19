@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlsplit
@@ -159,6 +160,8 @@ def main() -> int:
             required = [
                 "progress-bar",
                 "paper-done",
+                'class="starter-bar"',
+                'class="related-section"',
                 'aria-live="polite"',
                 "BreadcrumbList",
                 'class="review-panel"',
@@ -194,9 +197,9 @@ def main() -> int:
                 query.get("template", [""])[0]: query.get("roadmap", [""])[0]
                 for query in issue_queries
                 if query.get("template", [""])[0]
-                in {"subject-review.yml", "suggest-paper.yml", "roadmap-review.yml"}
+                in {"subject-review.yml", "suggest-paper.yml", "roadmap-review.yml", "reader-feedback.yml"}
             }
-            for template in ("subject-review.yml", "suggest-paper.yml", "roadmap-review.yml"):
+            for template in ("subject-review.yml", "suggest-paper.yml", "roadmap-review.yml", "reader-feedback.yml"):
                 if roadmap_prefills.get(template) != roadmap["title"]:
                     errors.append(f"{label}: {template} does not pre-fill the roadmap title")
             reported_papers = {
@@ -250,6 +253,17 @@ def main() -> int:
                     )
         except json.JSONDecodeError as exc:
             errors.append(f"search-index.json is invalid JSON: {exc}")
+
+    feed_file = ROOT / "feed.xml"
+    if not feed_file.exists():
+        errors.append("feed.xml is missing")
+    else:
+        try:
+            feed_root = ET.fromstring(feed_file.read_text(encoding="utf-8"))
+            if feed_root.tag != "rss" or feed_root.find("./channel/item") is None:
+                errors.append("feed.xml must be valid RSS 2.0 with at least one item")
+        except ET.ParseError as exc:
+            errors.append(f"feed.xml is invalid XML: {exc}")
 
     if errors:
         for error in errors:
